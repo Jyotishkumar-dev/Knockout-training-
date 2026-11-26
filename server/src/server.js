@@ -3,6 +3,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
+import connectDB from './config/db.js';
+import planRoutes from './routes/planRoutes.js';
 
 dotenv.config();
 
@@ -10,7 +12,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 
-// Security and middleware
+// Security and request parsing middleware
 app.use(helmet());
 app.use(
   cors({
@@ -21,6 +23,9 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// API Routes
+app.use('/api/plans', planRoutes);
 
 // Healthcheck route
 app.get('/api/health', (req, res) => {
@@ -42,15 +47,32 @@ app.use((req, res) => {
 
 // Centralized error handling
 app.use((err, req, res, next) => {
-  console.error('Unhandled Server Error:', err);
+  console.error('[Server Error]', err);
   res.status(err.status || 500).json({
     success: false,
     message: err.message || 'Internal Server Error',
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`[Knockout Training API] Server running on http://localhost:${PORT}`);
-});
+/**
+ * Start Express application after establishing database connection.
+ */
+export const startServer = async () => {
+  try {
+    await connectDB();
+    const server = app.listen(PORT, () => {
+      console.log(`[Knockout Training API] Server running on http://localhost:${PORT}`);
+    });
+    return server;
+  } catch (error) {
+    console.error(`[Server Fatal Error] Unable to start server: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+// Auto-start when executed directly
+if (process.argv[1]?.endsWith('server.js')) {
+  startServer();
+}
 
 export default app;
