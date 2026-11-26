@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight, LogIn, LogOut, User, Shield } from 'lucide-react';
 import Logo from './Logo';
-import Button from './Button';
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
@@ -84,42 +83,36 @@ export default function Navbar() {
                   </span>
                 )}
               </div>
-              <Button
-                variant="ghost"
-                size="sm"
+              <button
+                type="button"
                 onClick={logout}
-                className="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-error"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded font-heading text-xs uppercase tracking-wider text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-3.5 h-3.5" />
                 <span>Logout</span>
-              </Button>
+              </button>
             </div>
           ) : (
             <>
-              <Button
+              <Link
                 to="/login"
-                variant="secondary"
-                size="md"
-                className="hidden sm:inline-flex"
+                className="hidden sm:inline-flex px-space-md py-space-sm rounded font-heading text-sm uppercase tracking-wider text-on-surface hover:text-primary-container transition-colors font-medium"
               >
                 Login
-              </Button>
-
-              <Button
+              </Link>
+              <Link
                 to="/membership"
-                variant="primary"
-                size="md"
-                className="hidden sm:inline-flex"
+                className="hidden sm:inline-flex px-space-md py-space-sm rounded font-heading text-sm uppercase tracking-wider bg-primary-container text-on-primary-container hover:bg-[#c00015] transition-colors items-center justify-center font-semibold shadow-[0_0_15px_rgba(227,27,35,0.3)] hover:shadow-[0_0_20px_rgba(227,27,35,0.6)]"
               >
                 Join Now
-              </Button>
+              </Link>
             </>
           )}
 
           {/* Mobile hamburger button */}
           <button
             type="button"
-            className="lg:hidden p-2 text-on-surface hover:text-primary-container focus:outline-none focus:ring-1 focus:ring-primary-container rounded transition-colors"
+            className="lg:hidden p-2 text-on-surface hover:text-primary-container focus:outline-none rounded transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             aria-expanded={mobileMenuOpen}
@@ -136,13 +129,13 @@ export default function Navbar() {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-background/95 backdrop-blur-2xl border-t border-surface-container-high flex flex-col justify-between p-6 overflow-y-auto">
-          <nav className="flex flex-col gap-4 pt-4">
+          <nav className="flex flex-col gap-2 pt-2">
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `font-heading text-2xl uppercase tracking-wider py-3 border-b border-surface-container-high/50 flex items-center justify-between transition-colors ${
+                  `font-heading text-2xl uppercase tracking-wider py-3 border-b border-surface-container-high/40 flex items-center justify-between transition-colors ${
                     isActive
                       ? 'text-primary-container font-bold'
                       : 'text-on-surface hover:text-primary-container'
@@ -150,19 +143,19 @@ export default function Navbar() {
                 }
               >
                 <span>{item.name}</span>
-                <ArrowRight className="w-5 h-5 opacity-50" />
+                <ArrowRight className="w-5 h-5 opacity-40" />
               </NavLink>
             ))}
           </nav>
 
           {/* Mobile Drawer User / CTA actions */}
-          <div className="flex flex-col gap-3 pt-6 border-t border-surface-container-high">
+          <div className="flex flex-col gap-3 pt-6 border-t border-surface-container-high mt-auto">
             {user ? (
               <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between p-3 rounded bg-surface-container border border-surface-container-high">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between p-3.5 rounded bg-surface-container border border-surface-container-high">
+                  <div className="flex items-center gap-2.5">
                     <User className="w-5 h-5 text-primary-container" />
-                    <span className="font-heading uppercase tracking-wider text-sm font-semibold">
+                    <span className="font-heading uppercase tracking-wider text-base font-semibold">
                       {user.name}
                     </span>
                   </div>
@@ -172,36 +165,31 @@ export default function Navbar() {
                     </span>
                   )}
                 </div>
-                <Button
-                  variant="secondary"
-                  size="lg"
+                <button
+                  type="button"
                   onClick={logout}
-                  className="w-full flex items-center justify-center gap-2 text-error hover:text-error"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded bg-surface-container font-heading text-sm uppercase tracking-wider text-error hover:bg-surface-container-high transition-colors"
                 >
-                  <LogOut className="w-5 h-5" />
+                  <LogOut className="w-4 h-4" />
                   <span>Logout from Session</span>
-                </Button>
+                </button>
               </div>
             ) : (
               <>
-                <Button
+                <Link
                   to="/membership"
-                  variant="primary"
-                  size="lg"
-                  className="w-full flex items-center justify-center gap-2"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded bg-primary-container font-heading text-base font-bold uppercase tracking-wider text-on-primary-container hover:bg-[#c00015] shadow-[0_0_20px_rgba(227,27,35,0.4)] transition-all"
                 >
                   <span>Join The Camp Now</span>
                   <ArrowRight className="w-5 h-5" />
-                </Button>
-                <Button
+                </Link>
+                <Link
                   to="/login"
-                  variant="secondary"
-                  size="lg"
-                  className="w-full flex items-center justify-center gap-2"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded bg-surface-container border border-surface-container-high font-heading text-base uppercase tracking-wider text-on-surface hover:text-primary-container transition-colors"
                 >
-                  <LogIn className="w-5 h-5" />
+                  <LogIn className="w-4 h-4" />
                   <span>Login to Account</span>
-                </Button>
+                </Link>
               </>
             )}
           </div>
