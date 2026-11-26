@@ -10,6 +10,7 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || '127.0.0.1';
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 
 // Security and request parsing middleware
@@ -60,8 +61,8 @@ app.use((err, req, res, next) => {
 export const startServer = async () => {
   try {
     await connectDB();
-    const server = app.listen(PORT, () => {
-      console.log(`[Knockout Training API] Server running on http://localhost:${PORT}`);
+    const server = app.listen(PORT, HOST, () => {
+      console.log(`[Knockout Training API] Server running on http://${HOST}:${PORT}`);
     });
     return server;
   } catch (error) {
