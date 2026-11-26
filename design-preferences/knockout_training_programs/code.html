@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "background": "#131313",
+          "primary": "#ffb4ac",
+          "on-background": "#e5e2e1",
+          "primary-fixed": "#ffdad6",
+          "surface-variant": "#353534",
+          "secondary-fixed-dim": "#ffb3ad",
+          "tertiary-fixed-dim": "#c8c6c5",
+          "surface-container-high": "#2a2a2a",
+          "surface-container": "#201f1f",
+          "surface": "#131313",
+          "surface-container-lowest": "#0e0e0e",
+          "on-error": "#690005",
+          "on-tertiary-fixed-variant": "#474746",
+          "on-secondary-fixed": "#410004",
+          "error": "#ffb4ab",
+          "surface-container-low": "#1c1b1b",
+          "on-surface": "#e5e2e1",
+          "on-tertiary": "#313030",
+          "primary-container": "#e31b23",
+          "secondary": "#ffb3ad",
+          "on-primary-container": "#fff9f8",
+          "on-error-container": "#ffdad6",
+          "inverse-on-surface": "#313030",
+          "on-tertiary-fixed": "#1b1b1b",
+          "tertiary-fixed": "#e5e2e1",
+          "on-secondary-fixed-variant": "#930013",
+          "on-primary-fixed-variant": "#93000d",
+          "on-secondary": "#68000a",
+          "inverse-surface": "#e5e2e1",
+          "error-container": "#93000a",
+          "surface-dim": "#131313",
+          "primary-fixed-dim": "#ffb4ac",
+          "outline": "#ae8883",
+          "surface-bright": "#3a3939",
+          "secondary-fixed": "#ffdad7",
+          "tertiary-container": "#747373",
+          "on-secondary-container": "#ffe1df",
+          "inverse-primary": "#c00015",
+          "tertiary": "#c8c6c5",
+          "surface-tint": "#ffb4ac",
+          "on-surface-variant": "#e7bdb8",
+          "surface-container-highest": "#353534",
+          "outline-variant": "#5d3f3c",
+          "secondary-container": "#d20321",
+          "on-tertiary-container": "#fdfaf9",
+          "on-primary-fixed": "#410002",
+          "on-primary": "#690006"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin": "3rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "space-md": "1rem",
+          "space-3xl": "6rem",
+          "margin-mobile": "1.25rem",
+          "space-lg": "1.5rem",
+          "gutter-mobile": "1rem",
+          "space-2xl": "4rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "display-mobile": ["Oswald"],
+          "headline-md-mobile": ["Oswald"],
+          "body-sm": ["Inter"],
+          "label-md": ["Oswald"],
+          "label-lg": ["Oswald"],
+          "headline-md": ["Oswald"],
+          "headline-lg-mobile": ["Oswald"],
+          "headline-lg": ["Oswald"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "display": ["Oswald"],
+          "label-sm": ["Oswald"],
+          "headline-sm": ["Oswald"]
+        },
+        "fontSize": {
+          "display-mobile": ["44px", {"lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "700"}],
+          "headline-md-mobile": ["24px", {"lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "label-lg": ["15px", {"lineHeight": "18px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+          "headline-md": ["32px", {"lineHeight": "38px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "headline-lg": ["48px", {"lineHeight": "54px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "display": ["72px", {"lineHeight": "76px", "letterSpacing": "0.02em", "fontWeight": "700"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.12em", "fontWeight": "600"}],
+          "headline-sm": ["20px", {"lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="KNOCKOUT TRAINING Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDAC4dcLNXsS5ZhA7j70BB7nAZXKsokBF1PWXMl1EZQ0Gutqq9ZSDUo-epTFmoCWFN69vNke3M7Qc0Cg9wFlClTvU6PAjbMN_vetaZ5Z_2o1S258yQBJ-9iDH9_cQuBzZKZf5bfBlMLcqdQ7b8Bi838BbIgDGOd1UYuwi_KQC9KczF1PkVRVQzaR8FSUaeY9_5QCW1C4sPIAN8Rjr6SMfJkWLhEHdQE61RfrfRdtHlO"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">KNOCKOUT TRAINING</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant opacity-80 mt-space-xs">Train Hard. Stay Strong. Never Back Down.</span></div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary-container font-semibold"><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a aria-current="page" class="uppercase tracking-wider transition-colors text-primary-container font-semibold" data-path="programs" href="#">Programs</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="membership" href="#">Membership</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center justify-center h-12 px-space-lg bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface hover:bg-surface-container-high hover:text-on-surface rounded transition-all" data-path="login" href="#">Login</a><a class="inline-flex items-center justify-center h-12 px-space-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all shadow-[0_0_24px_rgba(227,27,35,0.45)] hover:bg-[#ff343b] hover:shadow-[0_0_32px_rgba(227,27,35,0.65)] active:scale-[0.98]" data-path="membership" href="#">Join Now</a><div class="lg:hidden flex items-center"><button aria-label="Open Menu" class="p-space-sm text-on-surface hover:text-primary-container" type="button"><span class="material-symbols-outlined text-2xl">menu</span></button></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow & Section Banner -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest py-space-2xl md:py-space-3xl">
+<div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-primary-container/10 blur-[120px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-80 h-80 rounded-full bg-secondary-container/10 blur-[100px] pointer-events-none"></div>
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin relative z-10">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-xl">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container rounded mb-space-md">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed">CHAMPIONSHIP DISCIPLINE CODES</span>
+</div>
+<h1 class="font-display text-display-mobile md:text-display uppercase text-on-surface tracking-tight leading-none mb-space-md">
+            CHOOSE YOUR <span class="text-primary-container">BATTLEFIELD.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Engineered training regimens designed by elite strength coaches and professional combat athletes. Structured for sheer physical dominance, metabolic threshold expansion, and unwavering mental fortitude.
+          </p>
+</div>
+<!-- Telemetry Quick Readout -->
+<div class="flex items-center gap-space-lg bg-surface-container-low p-space-lg rounded-xl shadow-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Active Regimens</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">14 PROGRAMS</span>
+</div>
+<div class="w-px h-10 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Coach-to-Athlete</span>
+<span class="font-headline-md text-headline-md text-primary-container font-bold">1 : 8 MAX</span>
+</div>
+</div>
+</div>
+<!-- Filter Controls Bar -->
+<div class="mt-space-2xl flex flex-wrap items-center gap-space-sm" id="program-filters">
+<button class="filter-pill active px-space-md py-space-sm rounded font-label-md text-label-md uppercase tracking-wider transition-all bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(227,27,35,0.4)]" data-filter="all" type="button">
+          All Programs
+        </button>
+<button class="filter-pill px-space-md py-space-sm rounded font-label-md text-label-md uppercase tracking-wider transition-all bg-surface-container text-tertiary-fixed hover:bg-surface-container-high" data-filter="strength" type="button">
+          Strength &amp; Power
+        </button>
+<button class="filter-pill px-space-md py-space-sm rounded font-label-md text-label-md uppercase tracking-wider transition-all bg-surface-container text-tertiary-fixed hover:bg-surface-container-high" data-filter="cardio" type="button">
+          Cardiovascular Conditioning
+        </button>
+<button class="filter-pill px-space-md py-space-sm rounded font-label-md text-label-md uppercase tracking-wider transition-all bg-surface-container text-tertiary-fixed hover:bg-surface-container-high" data-filter="combat" type="button">
+          Combat &amp; Boxing
+        </button>
+<button class="filter-pill px-space-md py-space-sm rounded font-label-md text-label-md uppercase tracking-wider transition-all bg-surface-container text-tertiary-fixed hover:bg-surface-container-high" data-filter="personal" type="button">
+          1-on-1 Coaching
+        </button>
+</div>
+</div>
+</section>
+<!-- Featured 4 Core Program Matrix -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter" id="programs-grid">
+<!-- Program 1: Strength Training -->
+<article class="program-card group flex flex-col justify-between bg-surface-container-low rounded-xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(227,27,35,0.2)]" data-category="strength">
+<div>
+<div class="relative h-72 w-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Championship athlete performing a heavy barbell back squat in an elite dark gym with red ambient spotlighting, muscular tension, intense cinematic athletic photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8A5gnza-M8IFE4KF-rDYECG1cawMPktaj--3FN0USLcKTgwS6fGbpqF_ixZbTfXTby17_tDD6gLsUo9IaV9_yXa-R85db1G9PBaUtkXEAhJD2z3hB833cg9LzzLZLSRc7sbx9CTiyHKozTMWsHjA_DfpR9Ktrvci4l2zr04WYzF8vvyK4mmBrId0qlJtprl72EFwTc60oAVh2JnwfNM77E6b_8BShczz5fi2Agm4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-1 bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed rounded">
+                POWER &amp; HYPERTROPHY
+              </span>
+<span class="px-space-sm py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-wider rounded">
+                Tier-01
+              </span>
+</div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-widest">Discipline 01</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Strength Training</h2>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Phase Block</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold">12 WEEKS</p>
+</div>
+</div>
+</div>
+<!-- Specs Matrix -->
+<div class="p-space-lg">
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container p-space-sm rounded-lg mb-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Intensity</span>
+<span class="font-label-md text-label-md text-primary font-bold">MAXIMUM</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Focus</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">BARBELL 1RM</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Level</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">INTERMEDIATE+</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+              Master barbell mechanics, compound lifts (Squat, Bench, Deadlift, Overhead Press), and explosive power generation with progressive overload tracking. Built for lifters seeking real, non-negotiable structural force.
+            </p>
+<div class="space-y-space-xs mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Arsenal Inclusions</span>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Bi-weekly 1RM power assessments &amp; kinetic bar path reviews
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Accessory hypertrophy protocol to protect joints and tendon integrity
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Velocity-based transducer bar tracking telemetry
+                </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="px-space-lg pb-space-lg pt-0 flex flex-col sm:flex-row items-center gap-space-sm">
+<a class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all hover:bg-[#ff343b] shadow-[0_0_20px_rgba(227,27,35,0.4)]" href="#">
+            Explore Program
+          </a>
+<button class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface hover:bg-surface-container-high rounded transition-all" onclick="scrollToSchedule('Strength')" type="button">
+            View Schedule
+          </button>
+</div>
+</article>
+<!-- Program 2: Weight Training -->
+<article class="program-card group flex flex-col justify-between bg-surface-container-low rounded-xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(227,27,35,0.2)]" data-category="strength">
+<div>
+<div class="relative h-72 w-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Female and male athletes working with heavy dumbbells and cable machines in an architectural athletic facility with dramatic rim lighting and moody dark aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ-oGQWcAq2y5iXlXfloFrpzRWUu5o1CO5duOdtkYbwlkrHWP_SMwoxa9f9FqChI4SDCqGAsGY3XpR2W-nvplV12uQW7BoQqpcuBUbkRYODcEAWSbbml8bD2dIhA3Rq-GdYrjsmZG_rV0rjvsXaAanxtBlN8HB9BqBD3qnVKSW97JBZ9KJk_6P6T5EpxPCeMgu55Sa0OI6WgnYCFuLU5XLbOPOThe80jdY2GCGwDQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-1 bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed rounded">
+                LEAN MUSCLE ARCHITECTURE
+              </span>
+<span class="px-space-sm py-1 bg-surface-container-highest text-on-surface font-label-sm text-label-sm uppercase tracking-wider rounded">
+                All-Levels
+              </span>
+</div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-widest">Discipline 02</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Weight Training</h2>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Format</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold">MODULAR</p>
+</div>
+</div>
+</div>
+<!-- Specs Matrix -->
+<div class="p-space-lg">
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container p-space-sm rounded-lg mb-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Intensity</span>
+<span class="font-label-md text-label-md text-primary font-bold">HIGH</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Focus</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">HYPERTROPHY</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Level</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">OPEN ROSTER</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+              Sculpt definition, enhance functional mobility, and eliminate imbalances through targeted resistance training, cable mechanics, and free weight mastery. Reconstruct your physique with clinical precision.
+            </p>
+<div class="space-y-space-xs mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Arsenal Inclusions</span>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Active biomechanics &amp; joint alignment clinics
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Periodized push-pull-legs volume splits
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Monthly Dexa / InBody body composition analytics
+                </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="px-space-lg pb-space-lg pt-0 flex flex-col sm:flex-row items-center gap-space-sm">
+<a class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all hover:bg-[#ff343b] shadow-[0_0_20px_rgba(227,27,35,0.4)]" href="#">
+            Explore Program
+          </a>
+<button class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface hover:bg-surface-container-high rounded transition-all" onclick="scrollToSchedule('Weight')" type="button">
+            View Schedule
+          </button>
+</div>
+</article>
+<!-- Program 3: Cardio Training -->
+<article class="program-card group flex flex-col justify-between bg-surface-container-low rounded-xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(227,27,35,0.2)]" data-category="cardio">
+<div>
+<div class="relative h-72 w-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Athletic training floor with athletes slamming heavy battle ropes and sprinting on air bikes in a sleek black and red gym facility with atmospheric steam and high-intensity sweat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjmV_drRDQGqOQ63udYGrbDvgI8pOtlGpPdmw9Mo33b2BzXneEg3mlE0pZaGYkyf94am2GYqn6kD0OU1l40i2GFXbtKv6yfJ-Tty0lc5_xByM-Rs4mBWER2v5BhATWNEBsUZ4xZMQpp2Y-wH7Dk8IyVAa9ixs8PWI0PLDn06IKhKZufrdbMLRTvkATtYUmbGbEwCT2Qt-GRHM8ZDdSBHSQFmqTza9E8j5m-IdAsAQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-1 bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed rounded">
+                METABOLIC CONDITIONING
+              </span>
+<span class="px-space-sm py-1 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider rounded">
+                High Calorie
+              </span>
+</div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-widest">Discipline 03</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Cardio Training</h2>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Session</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold">45 MINUTES</p>
+</div>
+</div>
+</div>
+<!-- Specs Matrix -->
+<div class="p-space-lg">
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container p-space-sm rounded-lg mb-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Burn</span>
+<span class="font-label-md text-label-md text-primary font-bold">800+ KCAL</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Target</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">VO2 PEAK</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Level</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">SCALABLE</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+              High-intensity interval training, assault air bikes, Concept2 rowers, battle ropes, and turf sprint ladders engineered to shred body fat and push your lactate clearance threshold beyond comfort zones.
+            </p>
+<div class="space-y-space-xs mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Arsenal Inclusions</span>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Live chest-strap telemetry visualizer on arena ring displays
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Sprint interval benchmarks &amp; anaerobic capacity tracking
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  EPOC post-workout metabolic elevation protocols
+                </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="px-space-lg pb-space-lg pt-0 flex flex-col sm:flex-row items-center gap-space-sm">
+<a class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all hover:bg-[#ff343b] shadow-[0_0_20px_rgba(227,27,35,0.4)]" href="#">
+            Explore Program
+          </a>
+<button class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface hover:bg-surface-container-high rounded transition-all" onclick="scrollToSchedule('Cardio')" type="button">
+            View Schedule
+          </button>
+</div>
+</article>
+<!-- Program 4: Personal Training -->
+<article class="program-card group flex flex-col justify-between bg-surface-container-low rounded-xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(227,27,35,0.2)]" data-category="personal">
+<div>
+<div class="relative h-72 w-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Master combat conditioning coach coaching a fighter 1-on-1 with focus mitts in a high-end luxury dark gym setting, sharp focused intensity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMPe4oydgtMOMF2YhAVzWFMqlqCpZjvs3Mn8RCuy7w5WCIUznEKV4qdTvUyPEhA7bSLE0KhVomTBqHRjCO1kijJKZI9SW7Vp7z0JU2u4NqOy8l4NQueznB_-YoMXfRWMcychj1frwRik2DS2qLY4uhyff02MU9KVTuPweRNSHKRp7KLqgmEQcLlOIETasJlxLzzbTB29AdPw5To04RYAIVXmtQ2g6XN-OMNSb2xUA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-1 bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed rounded">
+                ELITE 1-ON-1 COACHING
+              </span>
+<span class="px-space-sm py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-wider rounded">
+                Custom Blueprint
+              </span>
+</div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-widest">Discipline 04</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Personal Training</h2>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Format</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold">1-ON-1 ONLY</p>
+</div>
+</div>
+</div>
+<!-- Specs Matrix -->
+<div class="p-space-lg">
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container p-space-sm rounded-lg mb-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Intensity</span>
+<span class="font-label-md text-label-md text-primary font-bold">BESPOKE</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Access</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">24/7 DIRECT</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Target</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">ANY GOAL</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+              Dedicated mentorship with certified master strength and conditioning specialists. Custom tailored workout design, nutrition profiling, weekly body metric checks, and uncompromising accountability.
+            </p>
+<div class="space-y-space-xs mb-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Arsenal Inclusions</span>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Dedicated coach 24/7 direct encrypted mobile access
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Quarterly 3D postural scans and recovery load analytics
+                </li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-base">check_circle</span>
+                  Micro-nutrient roadmapping mapped to combat weight classes
+                </li>
+</ul>
+</div>
+</div>
+</div>
+<div class="px-space-lg pb-space-lg pt-0 flex flex-col sm:flex-row items-center gap-space-sm">
+<a class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all hover:bg-[#ff343b] shadow-[0_0_20px_rgba(227,27,35,0.4)]" href="#">
+            Book Consultation
+          </a>
+<button class="w-full sm:w-1/2 h-12 flex items-center justify-center bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface hover:bg-surface-container-high rounded transition-all" type="button">
+            Match With Coach
+          </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Interactive Weekly Timetable Grid -->
+<section class="w-full bg-surface-container-low py-space-3xl relative" id="arena-schedule">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-bold">GRID DISPATCH</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Arena Class Schedule</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+            Live occupancy tracking. Filter by day to secure your combat training slot.
+          </p>
+</div>
+<!-- Day Selector Segmented Control -->
+<div class="flex items-center overflow-x-auto pb-2 md:pb-0 gap-1 bg-surface-container p-1 rounded-lg" id="day-selector">
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider bg-primary-container text-on-primary-container" data-day="Mon" type="button">Mon</button>
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider text-on-surface hover:bg-surface-container-high" data-day="Tue" type="button">Tue</button>
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider text-on-surface hover:bg-surface-container-high" data-day="Wed" type="button">Wed</button>
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider text-on-surface hover:bg-surface-container-high" data-day="Thu" type="button">Thu</button>
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider text-on-surface hover:bg-surface-container-high" data-day="Fri" type="button">Fri</button>
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider text-on-surface hover:bg-surface-container-high" data-day="Sat" type="button">Sat</button>
+<button class="day-tab px-3 py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider text-on-surface hover:bg-surface-container-high" data-day="Sun" type="button">Sun</button>
+</div>
+</div>
+<!-- Schedule Table / Stack -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
+<div class="hidden md:grid grid-cols-12 gap-gutter px-space-lg py-space-md bg-surface-container-high text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<div class="col-span-2">Time Slot</div>
+<div class="col-span-3">Discipline &amp; Focus</div>
+<div class="col-span-3">Lead Specialist</div>
+<div class="col-span-2">Status / Capacity</div>
+<div class="col-span-2 text-right">Action</div>
+</div>
+<div class="divide-y divide-surface-container-highest" id="schedule-rows">
+<!-- Row 1 -->
+<div class="schedule-row p-space-md md:px-space-lg md:py-space-md grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-gutter items-center hover:bg-surface-container-high/60 transition-colors">
+<div class="md:col-span-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg">alarm</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">06:00 - 07:15</span>
+</div>
+<div class="md:col-span-3 flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">Strength &amp; Heavy Barbell</span>
+<span class="font-body-sm text-body-sm text-outline">Lifting Floor A • Squat Dynamics</span>
+</div>
+<div class="md:col-span-3 flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-on-surface font-bold">MG</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Coach Marcus Gray</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Olympic Weightlifting Lead</span>
+</div>
+</div>
+<div class="md:col-span-2 flex items-center gap-space-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">4 Slots Remaining</span>
+</div>
+<div class="md:col-span-2 flex justify-start md:justify-end">
+<button class="w-full md:w-auto px-space-md h-10 bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider rounded hover:bg-[#ff343b] transition-all" type="button">
+                Reserve Bench
+              </button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="schedule-row p-space-md md:px-space-lg md:py-space-md grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-gutter items-center hover:bg-surface-container-high/60 transition-colors">
+<div class="md:col-span-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg">alarm</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">08:00 - 08:45</span>
+</div>
+<div class="md:col-span-3 flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">Metabolic Cardio Shred</span>
+<span class="font-body-sm text-body-sm text-outline">Turf Track • Assault Engine &amp; Ropes</span>
+</div>
+<div class="md:col-span-3 flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-on-surface font-bold">EV</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Elena Vance</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Conditioning Specialist</span>
+</div>
+</div>
+<div class="md:col-span-2 flex items-center gap-space-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">8 Slots Open</span>
+</div>
+<div class="md:col-span-2 flex justify-start md:justify-end">
+<button class="w-full md:w-auto px-space-md h-10 bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider rounded hover:bg-[#ff343b] transition-all" type="button">
+                Reserve Turf
+              </button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="schedule-row p-space-md md:px-space-lg md:py-space-md grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-gutter items-center hover:bg-surface-container-high/60 transition-colors">
+<div class="md:col-span-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg">alarm</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">12:15 - 13:15</span>
+</div>
+<div class="md:col-span-3 flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">Weight Architecture</span>
+<span class="font-body-sm text-body-sm text-outline">Strength Pit • Upper Body Power Split</span>
+</div>
+<div class="md:col-span-3 flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-on-surface font-bold">DK</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Darius Kane</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Hypertrophy Director</span>
+</div>
+</div>
+<div class="md:col-span-2 flex items-center gap-space-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-variant"></div>
+<span class="font-body-sm text-body-sm text-outline font-medium">Waitlist Only</span>
+</div>
+<div class="md:col-span-2 flex justify-start md:justify-end">
+<button class="w-full md:w-auto px-space-md h-10 bg-surface-container-high text-on-surface font-label-md text-label-md uppercase tracking-wider rounded hover:bg-surface-bright transition-all" type="button">
+                Join Waitlist
+              </button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="schedule-row p-space-md md:px-space-lg md:py-space-md grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-gutter items-center hover:bg-surface-container-high/60 transition-colors">
+<div class="md:col-span-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg">alarm</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">18:00 - 19:30</span>
+</div>
+<div class="md:col-span-3 flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">Combat Sparring &amp; Conditioning</span>
+<span class="font-body-sm text-body-sm text-outline">Main Ring • Heavy Bag Clashes &amp; Mitts</span>
+</div>
+<div class="md:col-span-3 flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-on-surface font-bold">TB</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Tariq 'The Anvil' Bradley</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase">Pro Combat Head Coach</span>
+</div>
+</div>
+<div class="md:col-span-2 flex items-center gap-space-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">2 Slots Remaining</span>
+</div>
+<div class="md:col-span-2 flex justify-start md:justify-end">
+<button class="w-full md:w-auto px-space-md h-10 bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider rounded hover:bg-[#ff343b] transition-all" type="button">
+                Claim Corner
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Performance Comparison Metric Feature -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center bg-surface-container-low p-space-lg md:p-space-2xl rounded-xl">
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">DATA-DRIVEN METHODOLOGY</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">PROGRESSION METRIC ARCHITECTURE</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          We don't guess; we quantify. Every discipline at KNOCKOUT TRAINING connects with biometric telemetry and progressive overload tracking to ensure peak athletic outcome.
+        </p>
+<div class="flex items-center gap-space-lg pt-space-sm">
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold">+28%</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Average 12-wk 1RM Gain</p>
+</div>
+<div class="w-px h-10 bg-surface-container-highest"></div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold">-6.2%</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Average Bodyfat Drop</p>
+</div>
+<div class="w-px h-10 bg-surface-container-highest"></div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold">99.4%</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Retention Rate</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 bg-surface-container p-space-lg rounded-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b border-surface-container-highest pb-space-sm">
+<span class="font-label-md text-label-md uppercase text-on-surface tracking-wider">Metabolic Thresholds by Discipline</span>
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase">Telemetry Live Sample</span>
+</div>
+<!-- Inline SVG Visualization -->
+<div class="w-full flex flex-col gap-space-sm">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface uppercase">
+<span>Strength &amp; Heavy Barbell</span>
+<span class="text-primary-container font-bold">94% Force Output</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 94%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface uppercase mt-2">
+<span>Weight Architecture</span>
+<span class="text-primary-container font-bold">82% Volume Load</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 82%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface uppercase mt-2">
+<span>Metabolic Cardio</span>
+<span class="text-primary-container font-bold">98% VO2 Peak</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 98%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface uppercase mt-2">
+<span>1-on-1 Personalized Coaching</span>
+<span class="text-primary-container font-bold">100% Customized Efficacy</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between font-body-sm text-body-sm text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">verified</span>
+            Calibrated on Olympic &amp; Pro Combat Testing Protocols
+          </span>
+<a class="text-on-surface hover:text-primary-container font-label-sm text-label-sm uppercase tracking-wider underline" href="#">Audit Documentation →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Program FAQ Accordion Section -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl">
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-2xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-bold">INTEL &amp; PREPARATION</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Frequently Asked Questions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+        Everything you need to know before stepping foot on the training floor.
+      </p>
+</div>
+<div class="max-w-3xl mx-auto space-y-space-sm" id="faq-accordion">
+<!-- FAQ 1 -->
+<div class="faq-item bg-surface-container-low rounded-lg overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" type="button">
+<span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wide">
+            Can beginners join the Strength Training program?
+          </span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-300 transform faq-icon">
+            expand_more
+          </span>
+</button>
+<div class="faq-content hidden px-space-lg pb-space-lg pt-0 text-on-surface-variant font-body-md text-body-md">
+<p>
+            Yes. While the core barbell regimen carries high-intensity progression, all prospective athletes undergo a mandatory movement evaluation prior to heavy loads. Coaches provide customized regressions (such as safety-bar squats or hex-bar pulls) until neuromuscular motor patterns meet our safety benchmark.
+          </p>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="faq-item bg-surface-container-low rounded-lg overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" type="button">
+<span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wide">
+            What gear and apparel do I need for my first session?
+          </span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-300 transform faq-icon">
+            expand_more
+          </span>
+</button>
+<div class="faq-content hidden px-space-lg pb-space-lg pt-0 text-on-surface-variant font-body-md text-body-md">
+<p>
+            Athletes are required to bring flat-sole lifting shoes or clean cross-trainers, hydration canisters, and workout apparel. For combat modules, 14oz or 16oz sparring gloves and standard wraps are compulsory (sanitized loaners and custom wraps available in the facility gear shop).
+          </p>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="faq-item bg-surface-container-low rounded-lg overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" type="button">
+<span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wide">
+            How does nutrition coaching integrate with the programs?
+          </span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-300 transform faq-icon">
+            expand_more
+          </span>
+</button>
+<div class="faq-content hidden px-space-lg pb-space-lg pt-0 text-on-surface-variant font-body-md text-body-md">
+<p>
+            Every athlete registered in our modular or 12-week strength phases receives access to macronutrient targets tailored to their body mass and training output. Athletes on 1-on-1 Personal Training receive full meal plan roadmapping, glycemic fueling windows around training, and bi-weekly diet adjustments.
+          </p>
+</div>
+</div>
+<!-- FAQ 4 -->
+<div class="faq-item bg-surface-container-low rounded-lg overflow-hidden transition-all duration-200">
+<button class="faq-toggle w-full p-space-lg flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" type="button">
+<span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wide">
+            Can I switch or combine different programs?
+          </span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-300 transform faq-icon">
+            expand_more
+          </span>
+</button>
+<div class="faq-content hidden px-space-lg pb-space-lg pt-0 text-on-surface-variant font-body-md text-body-md">
+<p>
+            Absolutely. Our multi-discipline All-Access pass allows seamless crossover between heavy strength blocks, morning metabolic conditioning, and evening striking classes. Speak with a performance advisor to construct an optimal hybrid recovery schedule.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Call to Action Strip -->
+<section class="w-full bg-surface-container-lowest border-t border-surface-container-high py-space-2xl">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs text-center md:text-left">
+<h3 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">NOT SURE WHICH PROGRAM FITS?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Book a complimentary 20-minute movement diagnostic with our Head Coach.</p>
+</div>
+<div class="flex items-center gap-space-md">
+<a class="px-space-xl h-12 flex items-center justify-center bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all hover:bg-[#ff343b] shadow-[0_0_24px_rgba(227,27,35,0.45)]" href="#">
+          Schedule Free Assessment
+        </a>
+</div>
+</div>
+</section>
+<!-- Micro-interactions Script -->
+<script>
+    // FAQ Accordion Logic
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        const isHidden = content.classList.contains('hidden');
+
+        // Close all other faqs
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+        if (isHidden) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // Program Filters Logic
+    const filterButtons = document.querySelectorAll('#program-filters .filter-pill');
+    const cards = document.querySelectorAll('#programs-grid .program-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_16px_rgba(227,27,35,0.4)]');
+          b.classList.add('bg-surface-container', 'text-tertiary-fixed');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_16px_rgba(227,27,35,0.4)]');
+        btn.classList.remove('bg-surface-container', 'text-tertiary-fixed');
+
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Day Selector in Schedule
+    const dayButtons = document.querySelectorAll('#day-selector .day-tab');
+    dayButtons.forEach(dayBtn => {
+      dayBtn.addEventListener('click', () => {
+        dayButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('text-on-surface');
+        });
+        dayBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+        dayBtn.classList.remove('text-on-surface');
+      });
+    });
+
+    // Smooth Scroll Helper to Schedule
+    function scrollToSchedule(programName) {
+      const scheduleEl = document.getElementById('arena-schedule');
+      if (scheduleEl) {
+        scheduleEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-3xl mt-space-2xl"><div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-space-2xl gap-x-gutter mb-space-2xl"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="KNOCKOUT TRAINING Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDAC4dcLNXsS5ZhA7j70BB7nAZXKsokBF1PWXMl1EZQ0Gutqq9ZSDUo-epTFmoCWFN69vNke3M7Qc0Cg9wFlClTvU6PAjbMN_vetaZ5Z_2o1S258yQBJ-9iDH9_cQuBzZKZf5bfBlMLcqdQ7b8Bi838BbIgDGOd1UYuwi_KQC9KczF1PkVRVQzaR8FSUaeY9_5QCW1C4sPIAN8Rjr6SMfJkWLhEHdQE61RfrfRdtHlO"/><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider">KNOCKOUT TRAINING</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Championship-grade athletic conditioning, elite combat sports, and relentless dedication to human performance. Forged in grit, refined in power.</p><div class="flex items-center gap-space-md mt-space-sm"><a aria-label="Training Community" class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-primary-container hover:bg-primary-container transition-all" href="#"><span class="material-symbols-outlined text-xl">sports_mma</span></a><a aria-label="Arena Location" class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-primary-container hover:bg-primary-container transition-all" href="#"><span class="material-symbols-outlined text-xl">pin_drop</span></a><a aria-label="Championship Media" class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-primary-container hover:bg-primary-container transition-all" href="#"><span class="material-symbols-outlined text-xl">videocam</span></a></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-xs">Navigation</span><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About Us</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="programs" href="#">Disciplines &amp; Programs</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="membership" href="#">Membership Tiers</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact &amp; Location</a></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-xs">Arena Schedule</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><div class="flex justify-between"><span class="font-semibold text-on-surface">Monday - Saturday:</span><span>05:00 - 23:00</span></div><div class="flex justify-between"><span class="font-semibold text-on-surface">Sunday:</span><span>06:00 - 21:00</span></div><div class="mt-space-sm pt-space-sm"><p class="text-on-surface font-semibold">Main Facility &amp; Rings</p><p>480 Ring St, Combat District</p><p class="text-primary-fixed">contact@knockouttraining.com</p></div></div></div><div class="lg:col-span-3 flex flex-col gap-space-md"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider">The Inner Ring</span><p class="font-body-sm text-body-sm text-on-surface-variant">Receive exclusive masterclasses, fight card prep schedules, and facility announcements.</p><form class="flex flex-col gap-space-xs"><div class="flex"><input class="h-12 w-full px-space-md bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/60 rounded-l focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Enter athlete email" type="email"/><button class="h-12 px-space-md bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider rounded-r hover:bg-[#ff343b] transition-all flex items-center justify-center" type="button"><span class="material-symbols-outlined text-lg">arrow_forward</span></button></div><span class="font-label-sm text-label-sm uppercase text-on-surface-variant opacity-70">Zero spam. Championship discipline only.</span></form></div></div><div class="pt-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant"><p>© 2024 KNOCKOUT TRAINING. All Rights Reserved. Train Hard. Stay Strong. Never Back Down.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Athletic Service</a><a class="hover:text-on-surface transition-colors" href="#">Member Conduct</a></div></div></div></footer></body></html>

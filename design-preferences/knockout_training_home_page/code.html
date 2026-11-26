@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "background": "#131313",
+          "primary": "#ffb4ac",
+          "on-background": "#e5e2e1",
+          "primary-fixed": "#ffdad6",
+          "surface-variant": "#353534",
+          "secondary-fixed-dim": "#ffb3ad",
+          "tertiary-fixed-dim": "#c8c6c5",
+          "surface-container-high": "#2a2a2a",
+          "surface-container": "#201f1f",
+          "surface": "#131313",
+          "surface-container-lowest": "#0e0e0e",
+          "on-error": "#690005",
+          "on-tertiary-fixed-variant": "#474746",
+          "on-secondary-fixed": "#410004",
+          "error": "#ffb4ab",
+          "surface-container-low": "#1c1b1b",
+          "on-surface": "#e5e2e1",
+          "on-tertiary": "#313030",
+          "primary-container": "#e31b23",
+          "secondary": "#ffb3ad",
+          "on-primary-container": "#fff9f8",
+          "on-error-container": "#ffdad6",
+          "inverse-on-surface": "#313030",
+          "on-tertiary-fixed": "#1b1b1b",
+          "tertiary-fixed": "#e5e2e1",
+          "on-secondary-fixed-variant": "#930013",
+          "on-primary-fixed-variant": "#93000d",
+          "on-secondary": "#68000a",
+          "inverse-surface": "#e5e2e1",
+          "error-container": "#93000a",
+          "surface-dim": "#131313",
+          "primary-fixed-dim": "#ffb4ac",
+          "outline": "#ae8883",
+          "surface-bright": "#3a3939",
+          "secondary-fixed": "#ffdad7",
+          "tertiary-container": "#747373",
+          "on-secondary-container": "#ffe1df",
+          "inverse-primary": "#c00015",
+          "tertiary": "#c8c6c5",
+          "surface-tint": "#ffb4ac",
+          "on-surface-variant": "#e7bdb8",
+          "surface-container-highest": "#353534",
+          "outline-variant": "#5d3f3c",
+          "secondary-container": "#d20321",
+          "on-tertiary-container": "#fdfaf9",
+          "on-primary-fixed": "#410002",
+          "on-primary": "#690006"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin": "3rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "space-md": "1rem",
+          "space-3xl": "6rem",
+          "margin-mobile": "1.25rem",
+          "space-lg": "1.5rem",
+          "gutter-mobile": "1rem",
+          "space-2xl": "4rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "display-mobile": ["Oswald"],
+          "headline-md-mobile": ["Oswald"],
+          "body-sm": ["Inter"],
+          "label-md": ["Oswald"],
+          "label-lg": ["Oswald"],
+          "headline-md": ["Oswald"],
+          "headline-lg-mobile": ["Oswald"],
+          "headline-lg": ["Oswald"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "display": ["Oswald"],
+          "label-sm": ["Oswald"],
+          "headline-sm": ["Oswald"]
+        },
+        "fontSize": {
+          "display-mobile": ["44px", {"lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "700"}],
+          "headline-md-mobile": ["24px", {"lineHeight": "30px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "label-lg": ["15px", {"lineHeight": "18px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+          "headline-md": ["32px", {"lineHeight": "38px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "headline-lg": ["48px", {"lineHeight": "54px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "display": ["72px", {"lineHeight": "76px", "letterSpacing": "0.02em", "fontWeight": "700"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.12em", "fontWeight": "600"}],
+          "headline-sm": ["20px", {"lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="KNOCKOUT TRAINING Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDAC4dcLNXsS5ZhA7j70BB7nAZXKsokBF1PWXMl1EZQ0Gutqq9ZSDUo-epTFmoCWFN69vNke3M7Qc0Cg9wFlClTvU6PAjbMN_vetaZ5Z_2o1S258yQBJ-9iDH9_cQuBzZKZf5bfBlMLcqdQ7b8Bi838BbIgDGOd1UYuwi_KQC9KczF1PkVRVQzaR8FSUaeY9_5QCW1C4sPIAN8Rjr6SMfJkWLhEHdQE61RfrfRdtHlO"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">KNOCKOUT TRAINING</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant opacity-80 mt-space-xs">Train Hard. Stay Strong. Never Back Down.</span></div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary-container font-semibold"><a aria-current="page" class="uppercase tracking-wider transition-colors text-primary-container font-semibold" data-path="home" href="#">Home</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="programs" href="#">Programs</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="membership" href="#">Membership</a><a class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center justify-center h-12 px-space-lg bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface hover:bg-surface-container-high hover:text-on-surface rounded transition-all" data-path="login" href="#">Login</a><a class="inline-flex items-center justify-center h-12 px-space-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all shadow-[0_0_24px_rgba(227,27,35,0.45)] hover:bg-[#ff343b] hover:shadow-[0_0_32px_rgba(227,27,35,0.65)] active:scale-[0.98]" data-path="membership" href="#">Join Now</a><div class="lg:hidden flex items-center"><button aria-label="Open Menu" class="p-space-sm text-on-surface hover:text-primary-container" type="button"><span class="material-symbols-outlined text-2xl">menu</span></button></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest -mt-20 pt-28 pb-space-3xl flex flex-col justify-between min-h-[92vh]">
+<div class="absolute inset-0 bg-cover bg-center mix-blend-luminosity opacity-35 scale-105 pointer-events-none transition-transform duration-1000 ease-out" data-alt="Championship boxer with wrapped hands standing beneath dramatic overhead stadium spotlight in a dark moody athletic training arena, atmospheric gym mist, cinematic chiaroscuro shadows, crimson subtle edge highlights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBupdaWhrvwsKegdZk9uNOO7m0RsWdX-VHeW7rwCCxWMTXjn4wF_s1xgynAGjeHU2heSP5gI093gm6oVMTUSA9v_oF88PLMDTdKc_sjssbICHKhQzgWNKlGN_n_AdAWJkOyWdqGUL8j-tgq_evpeLDxX3LxKWe2P-GRQQmP4h7T5E_997Hdk5wHJzQbnttGPWyMW9g-46gs3qH3f3q2dUbOsmu91tMWdqU9wbunFDQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-surface-container-lowest/80 pointer-events-none"></div>
+<div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-container/20 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute top-1/2 -left-32 w-80 h-80 bg-primary-container/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="relative w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin z-10 my-auto py-space-xl">
+<div class="max-w-4xl flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-space-xs bg-surface-container-high/90 backdrop-blur-md px-space-md py-1.5 rounded-full w-fit">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface">ARENA CAMP ACTIVE • ADMISSIONS OPEN</span>
+</div>
+<h1 class="font-display text-display uppercase tracking-tight text-on-surface leading-[0.92]">
+          BUILT THROUGH <br/>
+<span class="text-primary-container relative inline-block">
+            DISCIPLINE.
+            <span class="absolute -bottom-2 left-0 w-full h-[6px] bg-primary-container opacity-80"></span>
+</span>
+</h1>
+<p class="font-body-lg text-body-lg text-tertiary-fixed max-w-2xl mt-space-xs">
+          Push beyond your limits. Build raw explosive strength. Refine uncompromising combat discipline and become unstoppable under elite championship guidance.
+        </p>
+<div class="flex flex-wrap items-center gap-space-md mt-space-lg">
+<a class="h-12 px-space-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded flex items-center justify-center shadow-[0_0_28px_rgba(227,27,35,0.55)] hover:bg-[#ff343b] hover:shadow-[0_0_36px_rgba(227,27,35,0.75)] active:scale-[0.98] transition-all" href="#membership-matrix">
+            Join Now
+          </a>
+<a class="h-12 px-space-xl bg-surface-container font-label-lg text-label-lg uppercase tracking-wider text-on-surface rounded flex items-center justify-center gap-space-xs hover:bg-surface-container-high transition-colors group" href="#programs-grid">
+<span>Explore Programs</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Live Counter Metrics Bar -->
+<div class="relative w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin z-10 pt-space-xl">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter bg-surface-container-low/95 backdrop-blur-xl p-space-lg rounded-xl shadow-2xl">
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-normal" id="metric-members">15,000</span>
+<span class="font-headline-md text-headline-md text-primary-container">+</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Active Fighters &amp; Athletes</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-normal">45</span>
+<span class="font-headline-md text-headline-md text-primary-container">+</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Master Combat Trainers</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-normal">99.4</span>
+<span class="font-headline-md text-headline-md text-primary-container">%</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Target Milestone Rate</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-normal">24/7</span>
+<span class="font-headline-sm text-headline-sm text-primary-container ml-1 uppercase">Unlimited</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Biometric Facility Access</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 1: ABOUT KNOCKOUT TRAINING -->
+<section class="w-full bg-background py-space-3xl relative overflow-hidden">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin grid grid-cols-1 lg:grid-cols-12 gap-y-space-2xl gap-x-gutter items-center">
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs text-primary-container font-label-md text-label-md uppercase tracking-widest">
+<span class="w-6 h-[2px] bg-primary-container"></span>
+<span>The Knockout Ethos</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface leading-tight">
+          WHERE BRUTE STRENGTH MEETS <span class="text-primary-container">COMBAT MASTERY</span>.
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Born out of subterranean fight clubs and Olympic training facilities, Knockout Training exists for those who demand transformation without compromise. We stripped away fitness gimmicks to build a temple of heavy iron, calibrated ring canvas, and science-backed recovery protocols.
+        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Every drill is engineered by champion corner-men and sports physiologists to sharpen reflexes, develop explosive kinetic punching chain power, and build psychological grit that holds under intense pressure.
+        </p>
+<!-- Dynamic Stat Sparkline Visual -->
+<div class="bg-surface-container p-space-md rounded-lg flex items-center justify-between mt-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Power Output Curve (12-Week Prep)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">+34.8% Torque Transfer</span>
+</div>
+<svg class="w-32 h-10 text-primary-container" fill="none" viewbox="0 0 120 40">
+<path d="M0 35 L20 28 L40 31 L60 18 L80 22 L100 8 L120 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<circle cx="120" cy="4" fill="currentColor" r="3"></circle>
+</svg>
+</div>
+</div>
+<div class="lg:col-span-7 grid grid-cols-2 gap-gutter relative">
+<div class="relative overflow-hidden rounded-lg aspect-[3/4] shadow-xl group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Muscular male athlete training with heavy chain resistance in a darkened gym with high contrast edge lights, chalk dust hovering in the air, dramatic intense expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzZ2pcKlElWwm5_-Pt1bXUJZ1N81rR2zz9zLhH_4YaaOp1ytAIKqyc3di1OkmQctns4588GxnNP5Zyk71JI58MLB-KdikHHrXEYYxLfSMt07V3suhM79eWHQW93gcS0pxjD2CU4b05Z2ILVlpzIXxI9JlilNih1jwW3gdH-m0ktUF-m9D2MofeYpmrb7wXUFK2XppKLdBCl6IEHCkmW3QZRc-U6W_MMvalVlm5d1M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<span class="absolute bottom-4 left-4 font-label-md text-label-md uppercase tracking-wider text-on-surface bg-surface-container-high/80 px-2.5 py-1 rounded backdrop-blur">Pure Conditioning</span>
+</div>
+<div class="relative overflow-hidden rounded-lg aspect-[3/4] shadow-xl group -mt-8">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Female boxer throwing a powerful hook against a heavy leather punching bag in a moody gym setting, motion blur on gloves, crimson lighting ambiance, sweat flying" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArIuobdRHh-Pq1V0LFTlzdIRT9YfXzX0kuQc3FaH97PwnJ2QNQKNkEFMe1l4cCVngmkK7BlN_XNMuALMshXg2OUSjmYKrizL3ZWkgq9l7dKSNPJKIa-r3QI-CBoTDmfd1b7nCMjqRto2_RCLagT0dJXQliUxqvY2osePIslp4W1-6rP_aRjlj53m9VGyGIPuA6vEcsyWD8y_TXf3Q-FaKZSNjUgUAnwt8gzoDj0d4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<span class="absolute bottom-4 left-4 font-label-md text-label-md uppercase tracking-wider text-on-surface bg-surface-container-high/80 px-2.5 py-1 rounded backdrop-blur">Fight Mechanics</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: WHY CHOOSE US -->
+<section class="w-full bg-surface-container-lowest py-space-3xl relative">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-2xl">
+<div class="flex flex-col gap-space-xs max-w-xl">
+<span class="text-primary-container font-label-md text-label-md uppercase tracking-widest">Uncompromising Standards</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface">WHY ATHLETES CHOOSE US</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Standard health clubs cater to casual crowds. We engineered an athletic sanctum calibrated strictly for measurable human progression.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Feature 1 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between hover:bg-surface-container transition-all group duration-300">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary-container mb-space-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-all shadow-md">
+<span class="material-symbols-outlined text-2xl">fitness_center</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-space-xs">Olympic Grade Equipment</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Eleiko competition calibrated barbell sets, custom Hammer Strength ISO-lateral machinery, and modular Rogue monster rigs built for maximum load capacity.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase tracking-wider">
+<span>Calibrated to ±10g</span>
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between hover:bg-surface-container transition-all group duration-300">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary-container mb-space-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-all shadow-md">
+<span class="material-symbols-outlined text-2xl">sports_mma</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-space-xs">Master Fight Coaches</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Every instructor is a retired international titleholder, Olympiad strength coach, or certified master ring tactician committed to your technique.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase tracking-wider">
+<span>Pro-Corner Qualified</span>
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between hover:bg-surface-container transition-all group duration-300">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary-container mb-space-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-all shadow-md">
+<span class="material-symbols-outlined text-2xl">monitor_heart</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-space-xs">Biometrics &amp; Nutrition</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              InBody metabolic indexing, real-time HRV monitoring, and tailored macro fueling charts synchronized directly to your training volume.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase tracking-wider">
+<span>Biometric Sync</span>
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between hover:bg-surface-container transition-all group duration-300">
+<div>
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary-container mb-space-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-all shadow-md">
+<span class="material-symbols-outlined text-2xl">ac_unit</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface mb-space-xs">24/7 Cryo &amp; Recovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Sub-zero nitrogen cryotherapy chambers, cedarwood infrared heat suites, and filtered 4°C cold plunge baths to accelerate CNS rejuvenation.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase tracking-wider">
+<span>Unlimited Access</span>
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: FEATURED TRAINING PROGRAMS -->
+<section class="w-full bg-background py-space-3xl" id="programs-grid">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-2xl">
+<div>
+<span class="text-primary-container font-label-md text-label-md uppercase tracking-widest">Targeted Disciplines</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface">FEATURED TRAINING PROGRAMS</h2>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider bg-primary-container text-on-primary-container" type="button">All Disciplines</button>
+<button class="px-space-md py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider bg-surface-container text-on-surface-variant hover:text-on-surface" type="button">Combat</button>
+<button class="px-space-md py-1.5 rounded font-label-sm text-label-sm uppercase tracking-wider bg-surface-container text-on-surface-variant hover:text-on-surface" type="button">Hypertrophy</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Program 1 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col group transition-all duration-300 hover:bg-surface-container">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Heavy powerlifter completing a maximal deadlift inside a dark gritty strength gym with chalk dust illuminated by spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCTcxN_AMQ748flbNh5oGUyFrdN34SEgjMW97IiCqPM_4SeKtM4Hdv4nJDfmPViQ04rpDpVgb1dusa_7DfxK9mH4QacaPwYaIWASQIU3sRPoB329Utrgqe7t15P0sIzLffnQX1Y0FsLdPPpcegv69d_n6A2o7AamHvvkZSZEP29qhXTl3ownwjyHYja53uHGhVpyPGrp436BPmLlLtWvqrIxtqW_HDqTq6IEoo-rM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<span class="absolute top-3 left-3 bg-surface-container-lowest/80 text-on-surface font-label-sm text-label-sm uppercase tracking-wider px-2 py-1 rounded backdrop-blur">POWER &amp; LOAD</span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface">Strength Conditioning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Compound periodization, CNS potentiation, and explosive velocity lifts to forge raw unyielding power.
+              </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-container uppercase font-semibold">60 MIN • INTENSITY 5/5</span>
+<a class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#membership-matrix">
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Program 2 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col group transition-all duration-300 hover:bg-surface-container">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Intense bodybuilder doing cable curls in front of gym mirrors with razor-sharp definition and crimson overhead studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw_Xi7xAD65uuVOPCpgyHGG3RAzhzWCvivjOI3Czzf0sqAkBGazyEvCT_UTswubdwMYh_jn_tlT9INmSR95zYXFKG3DOJ6rdpxR2iXyouHArvKF0fmOMXdh2yj0N3fsrCzMzR9YVJP5T3EGYHJXcVBmHMnEEC-cNxFJOXjcAtB8T1kBcVfLfkcjYCRiNgys4BdzXaNwhbx4dPl_KnviGpoU67OWOuBeKNsJAK9rAM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<span class="absolute top-3 left-3 bg-surface-container-lowest/80 text-on-surface font-label-sm text-label-sm uppercase tracking-wider px-2 py-1 rounded backdrop-blur">HYPERTROPHY</span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface">Weight &amp; Hypertrophy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Time-under-tension overload, aesthetic sculpting, and mechanical drop-sets designed for elite muscle density.
+              </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-container uppercase font-semibold">50 MIN • INTENSITY 4/5</span>
+<a class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#membership-matrix">
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Program 3 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col group transition-all duration-300 hover:bg-surface-container">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Athletic woman sprinting on an air runner curved treadmill with intense sweat and determination in dark red atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu1ciKv9FPuNVrpBZOjKnRT4ZtjIQNfht1x8GbUWoNhaavDa0lMpQol7Antsfbh_IKwjo5hAe81cLjqSIESTPrgWehf7EUoJZIhIGHrE2n5S8c44yyYhqrvPxExbqhAawhEZBSlSCu4V0N26wmUldWBJFbaEFmdGpYc4Q7M6KNxLAp0mFNl4DDPnk_K5Hn9IU_6Nh24rGXJDfR1afsxQqBd48tn-jGPNUoilhxaa8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<span class="absolute top-3 left-3 bg-surface-container-lowest/80 text-on-surface font-label-sm text-label-sm uppercase tracking-wider px-2 py-1 rounded backdrop-blur">VO2 MAX ACCEL</span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface">Cardio &amp; Fight Rounds</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Anaerobic lactic threshold sprints, assault bikes, and boxing round timers that burn through metabolic limits.
+              </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-container uppercase font-semibold">45 MIN • INTENSITY 5/5</span>
+<a class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#membership-matrix">
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Program 4 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col group transition-all duration-300 hover:bg-surface-container">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Personal coach holding punch mitts for an athlete throwing a precision jab inside an illuminated dark boxing ring" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Nj8ecWuVk6MZqz8zuentZaVZEw5MmHwMGGhsJjuw_m9v9r5yzOeQeZKmyFr96hsomqQFKcXEHtu11OGEdKZ4dqggzbXu0OkmKpQ6ldJm6qHLePpUqy5YvS_H-4MaqfY1NUHbLLe9AJHCAY0Bk_py_V1CxOhAw60V6_8GTDYyTnkQGCzEGf-ZJ7g6SYNxb51i7kHu8tSIsJGRhjSYgD8B9tUJ0lFOkC6yiRXU2A4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<span class="absolute top-3 left-3 bg-surface-container-lowest/80 text-on-surface font-label-sm text-label-sm uppercase tracking-wider px-2 py-1 rounded backdrop-blur">1-ON-1 ELITE</span>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface">Personal Fight Camp</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                Bespoke technical coaching, video biomechanical breakdown, pad work, and custom weekly athletic regimens.
+              </p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-container uppercase font-semibold">PRIVATE • CUSTOM</span>
+<a class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#membership-matrix">
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: GYM FACILITIES BENTO -->
+<section class="w-full bg-surface-container-lowest py-space-3xl">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="max-w-2xl mb-space-2xl">
+<span class="text-primary-container font-label-md text-label-md uppercase tracking-widest">Built For Combat</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface">CHAMPIONSHIP TRAINING ARENA</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          Over 25,000 square feet of high-contrast athletic architecture divided into precision-engineered combat and strength zones.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-gutter">
+<!-- Main Arena Large Tile -->
+<div class="md:col-span-3 lg:col-span-7 relative h-96 lg:h-[480px] rounded-xl overflow-hidden group shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Grand panoramic dark athletic training facility with professional elevated boxing ring in center, red LED floor lights, rows of heavy bags, industrial black iron racks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDonfmMtBiOJWxl8ASIIPovYx-jpFitVi_F9gnUdudA09mAq9q1dndCqRvpzQBL4WJ9c_WShY8QFTpGbPVagS7YlPdMQKA0UIUnY343xB0BtIFOkIIq-1bVKK6X0WKfjEgQgkkgfPzq5QipzP5OCU9phxOW81c4emIPfY2dDUNVnmhGjEvv2QBh7uBw6hCx__XlGax7bo5XoksR1D_fTbb37vNjSjb9henZi7ekTBI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase px-2.5 py-1 rounded inline-block mb-space-xs">Core Arena</span>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">The Elevated Octagonal Ring</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Official regulatory dimensions with tournament-grade canvas, shock-dampening flooring, and high-intensity overhead stadium lighting.</p>
+</div>
+</div>
+<!-- Heavy Bag Lane -->
+<div class="md:col-span-3 lg:col-span-5 relative h-96 lg:h-[480px] rounded-xl overflow-hidden group shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dramatic row of thirty heavy tear-drop leather boxing bags hanging from black steel tracks under focused red ceiling spotlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1gQ7d225K94f-iAHwtt9w-Kwp8S8UGITEODKk-KCnDWXOsCdIZ7nfbg5hh4kFvSgWWKZKS-SanXGsvoyUtyzUnfZYEjYpvH8OBJlL4z1AvWXjAbqmHiCykd-46K7LwdM0f2dsGlY91a7uSVgbWUHDYAL-Dm41kOr6nF51G6Kw3OYazd5zrk6fsoiqPVK7_eyGeuW244d-kuCYsqQ_rGRYMvJ7uciS9ujGgX49TsQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase px-2.5 py-1 rounded inline-block mb-space-xs">Impact Quarter</span>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Heavy Bag Strike Lanes</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Custom Fairtex and Cleto Reyes water &amp; leather bags spaced for full rotation strike combinations.</p>
+</div>
+</div>
+<!-- Free Weights Arena -->
+<div class="md:col-span-3 lg:col-span-6 relative h-80 rounded-xl overflow-hidden group shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Rows of precision steel calibrated dumbbells and heavy rubber-coated Olympic plates arranged in immaculate alignment on dark matte flooring" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6W-GaVCZ77er3SurWEk4EkChZvAcaypyd86SbXM6o1G1qMiI0Zm9O0d6ipZm9oaBMb9SLQSOMFaRFU3KU_eUpRmzohIRlv7vw7vwKlmKkj3OIY-I-Lv-_nYMyyCV7PEBvs6GUqyWi3C6DfXv9Ot1VHiUb7cSRsIiBtR0X1hYQ4f3VZ_W2IZIRGDuteCqajVckRFnh3ucThMReB8LfqslW4BD6wwR5iVZntiX1W-Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase px-2.5 py-1 rounded inline-block mb-space-xs">Load Sector</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface">Free Weights &amp; Power Racks</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dumbbells up to 150 lbs, competition benches, and deadlift platforms with acoustic damping.</p>
+</div>
+</div>
+<!-- Cryo & Hydration Lounge -->
+<div class="md:col-span-3 lg:col-span-6 relative h-80 rounded-xl overflow-hidden group shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="High tech dark modern recovery room with stainless steel cold plunge tubs, vapor mist, red infrared light panels, minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1kRw7bcXh94aIyNp_Oz481w2wKJruq-ktfYujmysRRbfLZgbCmNp6PWWoUJa3s2bkFKvQqJwmyZgEOwfRGpxOihU212jkFe9j3yF-kUHa6rjtKeT_vbudsjIrJbc-y5C2i0XR5Ia4nvbHiLZ1os7RxHxlvb0MF1MGh1I27Cd5uRk72J4TadWmRNl8B7nZf1N8TB0MJxO9-xcIPtIKjX5jfbm3fXrwLE6bEkDEe8o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase px-2.5 py-1 rounded inline-block mb-space-xs">Bio Regeneration</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-on-surface">Cold Plunge &amp; Cryo Suites</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rapid hyper-recovery zones optimized for immediate inflammation reduction and tissue repair.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: MEMBERSHIP PLANS MATRIX -->
+<section class="w-full bg-background py-space-3xl relative" id="membership-matrix">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="text-center max-w-2xl mx-auto mb-space-2xl">
+<span class="text-primary-container font-label-md text-label-md uppercase tracking-widest">Transparent Commitments</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface mt-space-xs">MEMBERSHIP TIERS</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          Choose the level of intensity that aligns with your ambition. No hidden initiation fees, cancel anytime after your cycle.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
+<!-- Tier 1: Monthly -->
+<div class="bg-surface-container-low p-space-xl rounded-xl flex flex-col justify-between hover:bg-surface-container transition-all">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">STANDARD ATHLETE</span>
+<div class="flex items-baseline gap-1 mt-space-md mb-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">₹999</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ month</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">Full access to the arena floor, iron equipment, and open ring rounds during regular hours.</p>
+<div class="flex flex-col gap-space-sm pt-space-md">
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Full Open Gym &amp; Free Weights Access</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Locker &amp; Shower Facility Privileges</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Standard Biometric Induction Scan</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant opacity-50">
+<span class="material-symbols-outlined text-lg">remove</span>
+<span>Cryo &amp; Cold Plunge Suites</span>
+</div>
+</div>
+</div>
+<button class="mt-space-xl h-12 w-full bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-lg text-label-lg uppercase tracking-wider rounded transition-colors flex items-center justify-center" type="button">
+            Claim Monthly Pass
+          </button>
+</div>
+<!-- Tier 2: 6 Months (Featured / Most Popular) -->
+<div class="bg-surface-container p-space-xl rounded-xl flex flex-col justify-between relative shadow-[0_0_40px_rgba(227,27,35,0.2)] md:-mt-4 md:mb-[-1rem]">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
+            MOST POPULAR
+          </div>
+<div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container">COMBAT CONTENDER</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">SAVE 20%</span>
+</div>
+<div class="flex items-baseline gap-1 mt-space-md mb-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">₹4,999</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 6 months</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">Our premier championship trajectory program with group combat drills and recovery access.</p>
+<div class="flex flex-col gap-space-sm pt-space-md">
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>All Standard Access Privileges</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Unlimited Boxing &amp; HIIT Group Classes</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Bi-Weekly Infrared Sauna &amp; Cold Plunge</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Quarterly Nutrition Consultation</span>
+</div>
+</div>
+</div>
+<button class="mt-space-xl h-12 w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded transition-all shadow-[0_0_24px_rgba(227,27,35,0.45)] hover:bg-[#ff343b] hover:shadow-[0_0_32px_rgba(227,27,35,0.65)] flex items-center justify-center" type="button">
+            Start 6-Month Camp
+          </button>
+</div>
+<!-- Tier 3: 1 Year -->
+<div class="bg-surface-container-low p-space-xl rounded-xl flex flex-col justify-between hover:bg-surface-container transition-all">
+<div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">CHAMPION'S RING</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">BEST VALUE</span>
+</div>
+<div class="flex items-baseline gap-1 mt-space-md mb-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">₹8,999</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ year</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">The total VIP transformation immersion. Full 24/7 keycard access with personal guidance.</p>
+<div class="flex flex-col gap-space-sm pt-space-md">
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Unlimited 24/7 Priority Arena Access</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Unlimited Cryotherapy &amp; Recovery Suites</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>4 Private 1-on-1 Fight Coach Sessions</span>
+</div>
+<div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+<span>Official Knockout Pro Sparring Gear Kit</span>
+</div>
+</div>
+</div>
+<button class="mt-space-xl h-12 w-full bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-lg text-label-lg uppercase tracking-wider rounded transition-colors flex items-center justify-center" type="button">
+            Join For 1 Year
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: TESTIMONIALS -->
+<section class="w-full bg-surface-container-lowest py-space-3xl">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-2xl">
+<div>
+<span class="text-primary-container font-label-md text-label-md uppercase tracking-widest">Real Fighters, Real Results</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface">PROVEN IN THE RING</h2>
+</div>
+<div class="flex items-center gap-1 text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-sm text-body-sm text-on-surface ml-2">4.9/5 from 820+ verified athletes</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Review 1 -->
+<div class="bg-surface-container-low p-space-xl rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+              "The coaching here changes how you perceive pain and endurance. Dropped 14kg of fat and went from zero ring experience to winning my first amateur boxing championship bout in 8 months."
+            </p>
+</div>
+<div class="flex items-center gap-space-md mt-space-xl pt-space-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait headshot of an athletic male boxer with intense gaze under studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh5ZZ97YhO_awSUIpohoDIb9CDGZvjFkQrE3Xz7cctqSKlszJHn7MBetz9LV9urvijmqDoZAzvsKVW7gvr7jqRc3hCYh1bHv9glHnMd6nyKH0EWHKOH05l_RdqU8jJM6tEGupVxT7UWam7WQBK8QSzsmhi6K95kqKshFMd0N5V0Esww8fHJmyLe6FECyZtxVDz2V9hfEuIAbWQ6nkrARRLHrNVTz4IBSj_B1A65SA"/>
+<div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface leading-none">Marcus Vance</h4>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-container">Amateur Middleweight • 14 Mo Member</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-low p-space-xl rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+              "Standard commercial gyms felt sterile and unfocused. Knockout has a ferocious culture of accountability. The cold plunges and Eleiko rigs are simply unmatched anywhere in the region."
+            </p>
+</div>
+<div class="flex items-center gap-space-md mt-space-xl pt-space-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait headshot of a fit female cross-training athlete with braided hair looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjQOCCsIaz3Fj8_D8scjwN8Dq_mHQdfSm87xIHyMP2DolUSvGQcZU8Z9GsPWIUTR-bqrCKwj-xxQfnd8AZ_ff6204ApLX4sxFkRh4vKmI64xvTdpodJHKKEvqs6f_pcgvPsGa_v_2wI4aIzX00X-QbQbRkHqaVYCrRkJ9AFAbxhRRe5nncaf4yMad_p5mSzg9n6vRN8ChLDx6yYouEGyN-bzxleiS544oYPY3yeo8"/>
+<div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface leading-none">Dr. Elena Rostova</h4>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-container">Powerlifter &amp; Surgeon • 2 Yr Member</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container-low p-space-xl rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex gap-1 text-primary-container mb-space-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+              "The 1-on-1 camp dialed my kinetic punching chain and mobility after a severe knee surgery. Their coaches understand true athletic rehabilitation better than private clinics."
+            </p>
+</div>
+<div class="flex items-center gap-space-md mt-space-xl pt-space-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait headshot of a rugged athletic man with disciplined posture in gym attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuesyjX9dzY6UDh9lPXmm8qCrqbvOJU6boSAQq0__1r-RFSBctJcVGW3jrNW8kwvwZswlBPMpPBf-caeDTgDBzblRumL2bN9ErhcJshXYIl_G6lU6qYMEOIUiBLsgrXTJcPNYZ6qDxMPaG_ZtpuzRDFz2Vumyo-1f4QYHEE0F_vSIIfw5BVZgpRssP_pJEci6zE7BbLNJBgx0apXTLvPNEW4OBGdcUo1GANJbzjmk"/>
+<div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-on-surface leading-none">Devin Thorne</h4>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-container">Combat Camp Alum • 9 Mo Member</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: FINAL HIGH-VOLTAGE CALL TO ACTION -->
+<section class="w-full bg-background py-space-3xl relative overflow-hidden">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="relative rounded-2xl overflow-hidden bg-surface-container p-space-xl md:p-space-3xl shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-space-2xl">
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-25" data-alt="Athlete wrapping hands fiercely with red fabric in a gritty dark gym arena, cinematic rim lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQHV71_NaqH4e11NssrPDFNDDSGs7kgaYgpGqQX2kddiPCK8_vFtmDdecwx0NBRkyoSIBwrUpHxHh32LPp4litO2QzhH2Gs4J353rmuEBbb7Um2s0mApLJNDRIg3ucHWzD0JouTeEMARxB548NUrKFVAIek2HefspTwkJjmKFquQwHRU82E1ChF30OUGG8pi6gafNlMJHedSenNfk27GqWCKmhhYHMG1etEI4b9OA')"></div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container/30 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative z-10 max-w-2xl flex flex-col gap-space-sm text-center lg:text-left">
+<span class="font-label-md text-label-md uppercase tracking-widest text-primary-container">Immediate Enlistment</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface leading-tight">
+            STOP WAITING. <br/>
+<span class="text-primary-container">START CONQUERING.</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Your first step onto the canvas begins today. Claim your introductory assessment, step inside the ring, and unlock your true physical peak.
+          </p>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row items-center gap-space-md w-full lg:w-auto">
+<a class="h-14 px-space-2xl w-full sm:w-auto bg-primary-container text-on-primary-container font-label-lg text-label-lg uppercase tracking-wider rounded flex items-center justify-center shadow-[0_0_30px_rgba(227,27,35,0.55)] hover:bg-[#ff343b] hover:shadow-[0_0_40px_rgba(227,27,35,0.8)] active:scale-[0.98] transition-all" href="#membership-matrix">
+            Join The Camp Now
+          </a>
+<a class="h-14 px-space-xl w-full sm:w-auto bg-surface-container-high text-on-surface font-label-lg text-label-lg uppercase tracking-wider rounded flex items-center justify-center hover:bg-surface-bright transition-colors" data-path="contact" href="#">
+            Book Arena Tour
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Script for micro-interaction counter -->
+<script>
+    (function() {
+      const el = document.getElementById('metric-members');
+      if (!el) return;
+      let target = 15000;
+      let count = 13800;
+      const step = Math.ceil((target - count) / 40);
+      const timer = setInterval(() => {
+        count += step;
+        if (count >= target) {
+          count = target;
+          clearInterval(timer);
+        }
+        el.textContent = count.toLocaleString();
+      }, 35);
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-3xl mt-space-2xl"><div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-space-2xl gap-x-gutter mb-space-2xl"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="KNOCKOUT TRAINING Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDAC4dcLNXsS5ZhA7j70BB7nAZXKsokBF1PWXMl1EZQ0Gutqq9ZSDUo-epTFmoCWFN69vNke3M7Qc0Cg9wFlClTvU6PAjbMN_vetaZ5Z_2o1S258yQBJ-9iDH9_cQuBzZKZf5bfBlMLcqdQ7b8Bi838BbIgDGOd1UYuwi_KQC9KczF1PkVRVQzaR8FSUaeY9_5QCW1C4sPIAN8Rjr6SMfJkWLhEHdQE61RfrfRdtHlO"/><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider">KNOCKOUT TRAINING</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Championship-grade athletic conditioning, elite combat sports, and relentless dedication to human performance. Forged in grit, refined in power.</p><div class="flex items-center gap-space-md mt-space-sm"><a aria-label="Training Community" class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-primary-container hover:bg-primary-container transition-all" href="#"><span class="material-symbols-outlined text-xl">sports_mma</span></a><a aria-label="Arena Location" class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-primary-container hover:bg-primary-container transition-all" href="#"><span class="material-symbols-outlined text-xl">pin_drop</span></a><a aria-label="Championship Media" class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-primary-container hover:bg-primary-container transition-all" href="#"><span class="material-symbols-outlined text-xl">videocam</span></a></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-xs">Navigation</span><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About Us</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="programs" href="#">Disciplines &amp; Programs</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="membership" href="#">Membership Tiers</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact &amp; Location</a></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider mb-space-xs">Arena Schedule</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><div class="flex justify-between"><span class="font-semibold text-on-surface">Monday - Saturday:</span><span>05:00 - 23:00</span></div><div class="flex justify-between"><span class="font-semibold text-on-surface">Sunday:</span><span>06:00 - 21:00</span></div><div class="mt-space-sm pt-space-sm"><p class="text-on-surface font-semibold">Main Facility &amp; Rings</p><p>480 Ring St, Combat District</p><p class="text-primary-fixed">contact@knockouttraining.com</p></div></div></div><div class="lg:col-span-3 flex flex-col gap-space-md"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider">The Inner Ring</span><p class="font-body-sm text-body-sm text-on-surface-variant">Receive exclusive masterclasses, fight card prep schedules, and facility announcements.</p><form class="flex flex-col gap-space-xs"><div class="flex"><input class="h-12 w-full px-space-md bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/60 rounded-l focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Enter athlete email" type="email"/><button class="h-12 px-space-md bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider rounded-r hover:bg-[#ff343b] transition-all flex items-center justify-center" type="button"><span class="material-symbols-outlined text-lg">arrow_forward</span></button></div><span class="font-label-sm text-label-sm uppercase text-on-surface-variant opacity-70">Zero spam. Championship discipline only.</span></form></div></div><div class="pt-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant"><p>© 2024 KNOCKOUT TRAINING. All Rights Reserved. Train Hard. Stay Strong. Never Back Down.</p><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Athletic Service</a><a class="hover:text-on-surface transition-colors" href="#">Member Conduct</a></div></div></div></footer></body></html>
