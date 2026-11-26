@@ -1,17 +1,39 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { LogIn, Lock, Mail, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { LogIn, Lock, Mail, AlertCircle, Loader2 } from 'lucide-react';
 import Logo from '../components/Logo';
 import Button from '../components/Button';
+import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e) => {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || '/';
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // UI placeholder for Phase 2 (Authentication implementation happens in Phase 5)
-    alert('Authentication API will be integrated in Phase 5. Layout & Navigation verified!');
+    setErrorMessage('');
+    setSubmitting(true);
+
+    try {
+      const res = await login(email, password);
+      if (res.success) {
+        navigate(from, { replace: true });
+      } else {
+        setErrorMessage(res.error || 'Failed to sign in. Please verify your credentials.');
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -28,6 +50,13 @@ export default function LoginPage() {
             Access your membership status, training passes &amp; records
           </p>
         </div>
+
+        {errorMessage && (
+          <div className="mb-6 p-4 rounded-lg bg-error-container/20 border border-error/40 flex items-start gap-3 text-error">
+            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+            <p className="text-xs font-sans leading-relaxed">{errorMessage}</p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -91,10 +120,20 @@ export default function LoginPage() {
             type="submit"
             variant="primary"
             size="lg"
+            disabled={submitting}
             className="w-full flex items-center justify-center gap-2 mt-4"
           >
-            <LogIn className="w-5 h-5" />
-            <span>Enter The Arena</span>
+            {submitting ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Authenticating...</span>
+              </>
+            ) : (
+              <>
+                <LogIn className="w-5 h-5" />
+                <span>Enter The Arena</span>
+              </>
+            )}
           </Button>
         </form>
 

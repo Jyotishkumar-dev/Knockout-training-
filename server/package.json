@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "seed:plans": "node src/utils/seedPlans.js"
+    "seed:plans": "node src/utils/seedPlans.js",
+    "test:auth": "node src/utils/verifyPhase4.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -22,6 +23,7 @@
     "razorpay": "^2.9.5"
   },
   "devDependencies": {
+    "mongodb-memory-server": "^11.4.0",
     "nodemon": "^3.1.9"
   }
 }

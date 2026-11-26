@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { User, Mail, Phone, Lock, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { User, Mail, Phone, Lock, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
 import Logo from '../components/Logo';
 import Button from '../components/Button';
+import { useAuth } from '../context/AuthContext';
 
 export default function RegisterPage() {
   const [formData, setFormData] = useState({
@@ -10,13 +11,35 @@ export default function RegisterPage() {
     email: '',
     phone: '',
     password: '',
-    confirmPassword: '',
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e) => {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // UI placeholder for Phase 2 (Authentication implementation happens in Phase 5)
-    alert('User registration API will be integrated in Phase 5. Layout & Navigation verified!');
+    setErrorMessage('');
+
+    if (formData.password.length < 6) {
+      setErrorMessage('Password must be at least 6 characters long.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await register(formData);
+      if (res.success) {
+        navigate('/', { replace: true });
+      } else {
+        setErrorMessage(res.error || 'Registration failed. Please review your details.');
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'An unexpected error occurred during registration.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -33,6 +56,13 @@ export default function RegisterPage() {
             Create your account to unlock memberships &amp; arena facilities
           </p>
         </div>
+
+        {errorMessage && (
+          <div className="mb-6 p-4 rounded-lg bg-error-container/20 border border-error/40 flex items-start gap-3 text-error">
+            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+            <p className="text-xs font-sans leading-relaxed">{errorMessage}</p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -124,10 +154,20 @@ export default function RegisterPage() {
               type="submit"
               variant="primary"
               size="lg"
+              disabled={submitting}
               className="w-full flex items-center justify-center gap-2"
             >
-              <span>Create Athlete Account</span>
-              <ArrowRight className="w-5 h-5" />
+              {submitting ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <span>Enrolling Athlete...</span>
+                </>
+              ) : (
+                <>
+                  <span>Create Athlete Account</span>
+                  <ArrowRight className="w-5 h-5" />
+                </>
+              )}
             </Button>
           </div>
         </form>

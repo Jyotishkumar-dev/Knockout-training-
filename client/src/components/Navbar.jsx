@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, LogIn } from 'lucide-react';
+import { Menu, X, ArrowRight, LogIn, LogOut, User, Shield } from 'lucide-react';
 import Logo from './Logo';
 import Button from './Button';
+import { useAuth } from '../context/AuthContext';
 
 const navItems = [
   { name: 'Home', path: '/' },
@@ -15,6 +16,7 @@ const navItems = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   // Close mobile menu whenever location changes
   useEffect(() => {
@@ -61,25 +63,58 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Actions & Mobile Trigger */}
+        {/* Actions & User State */}
         <div className="flex items-center gap-space-md">
-          <Button
-            to="/login"
-            variant="secondary"
-            size="md"
-            className="hidden sm:inline-flex"
-          >
-            Login
-          </Button>
+          {user ? (
+            <div className="hidden sm:flex items-center gap-3">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container border border-surface-container-high text-xs">
+                <div className="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed">
+                  {user.role === 'admin' ? (
+                    <Shield className="w-3.5 h-3.5 text-primary-container" />
+                  ) : (
+                    <User className="w-3.5 h-3.5" />
+                  )}
+                </div>
+                <span className="font-heading font-semibold uppercase tracking-wider text-on-surface">
+                  {user.name}
+                </span>
+                {user.role === 'admin' && (
+                  <span className="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container text-[9px] font-heading font-bold uppercase tracking-wider">
+                    Admin
+                  </span>
+                )}
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={logout}
+                className="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-error"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>Logout</span>
+              </Button>
+            </div>
+          ) : (
+            <>
+              <Button
+                to="/login"
+                variant="secondary"
+                size="md"
+                className="hidden sm:inline-flex"
+              >
+                Login
+              </Button>
 
-          <Button
-            to="/membership"
-            variant="primary"
-            size="md"
-            className="hidden sm:inline-flex"
-          >
-            Join Now
-          </Button>
+              <Button
+                to="/membership"
+                variant="primary"
+                size="md"
+                className="hidden sm:inline-flex"
+              >
+                Join Now
+              </Button>
+            </>
+          )}
 
           {/* Mobile hamburger button */}
           <button
@@ -120,26 +155,55 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Mobile Drawer CTA actions */}
+          {/* Mobile Drawer User / CTA actions */}
           <div className="flex flex-col gap-3 pt-6 border-t border-surface-container-high">
-            <Button
-              to="/membership"
-              variant="primary"
-              size="lg"
-              className="w-full flex items-center justify-center gap-2"
-            >
-              <span>Join The Camp Now</span>
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button
-              to="/login"
-              variant="secondary"
-              size="lg"
-              className="w-full flex items-center justify-center gap-2"
-            >
-              <LogIn className="w-5 h-5" />
-              <span>Login to Account</span>
-            </Button>
+            {user ? (
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between p-3 rounded bg-surface-container border border-surface-container-high">
+                  <div className="flex items-center gap-2">
+                    <User className="w-5 h-5 text-primary-container" />
+                    <span className="font-heading uppercase tracking-wider text-sm font-semibold">
+                      {user.name}
+                    </span>
+                  </div>
+                  {user.role === 'admin' && (
+                    <span className="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[10px] font-heading font-bold uppercase">
+                      Admin
+                    </span>
+                  )}
+                </div>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  onClick={logout}
+                  className="w-full flex items-center justify-center gap-2 text-error hover:text-error"
+                >
+                  <LogOut className="w-5 h-5" />
+                  <span>Logout from Session</span>
+                </Button>
+              </div>
+            ) : (
+              <>
+                <Button
+                  to="/membership"
+                  variant="primary"
+                  size="lg"
+                  className="w-full flex items-center justify-center gap-2"
+                >
+                  <span>Join The Camp Now</span>
+                  <ArrowRight className="w-5 h-5" />
+                </Button>
+                <Button
+                  to="/login"
+                  variant="secondary"
+                  size="lg"
+                  className="w-full flex items-center justify-center gap-2"
+                >
+                  <LogIn className="w-5 h-5" />
+                  <span>Login to Account</span>
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

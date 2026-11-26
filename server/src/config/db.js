@@ -19,6 +19,7 @@ export const connectDB = async (uri) => {
   try {
     const conn = await mongoose.connect(connectionString, {
       serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of hanging indefinitely
+      family: 4, // Force IPv4 connection to Atlas
     });
 
     console.log(`[MongoDB] Connected successfully to host: ${conn.connection.host}`);
