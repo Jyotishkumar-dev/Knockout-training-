@@ -6,6 +6,8 @@ import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import planRoutes from './routes/planRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import membershipRoutes from './routes/membershipRoutes.js';
 
 dotenv.config();
 
@@ -29,6 +31,8 @@ app.use(cookieParser());
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/plans', planRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/memberships', membershipRoutes);
 
 // Healthcheck route
 app.get('/api/health', (req, res) => {

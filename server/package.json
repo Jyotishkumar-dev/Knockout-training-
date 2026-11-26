@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed:plans": "node src/utils/seedPlans.js",
-    "test:auth": "node src/utils/verifyPhase4.js"
+    "test:auth": "node src/utils/verifyPhase4.js",
+    "test:membership": "node src/utils/verifyPhase5.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

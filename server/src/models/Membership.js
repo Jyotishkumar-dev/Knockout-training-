@@ -17,7 +17,7 @@ const membershipSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Order',
       required: [true, 'Order reference is required for a membership'],
-      unique: true, // One membership per verified order
+      unique: true, // Prevent duplicate membership activation for the same successful order
     },
     startDate: {
       type: Date,
@@ -38,8 +38,8 @@ const membershipSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: {
-        values: ['active', 'expired', 'cancelled'],
-        message: 'Membership status must be active, expired, or cancelled',
+        values: ['pending', 'active', 'expired', 'cancelled'],
+        message: 'Membership status must be pending, active, expired, or cancelled',
       },
       default: 'active',
       index: true,
@@ -52,6 +52,7 @@ const membershipSchema = new mongoose.Schema(
 
 // Compound indexes for frequent queries
 membershipSchema.index({ user: 1, status: 1 });
+membershipSchema.index({ user: 1, startDate: 1, endDate: 1 });
 membershipSchema.index({ status: 1, endDate: 1 });
 membershipSchema.index({ user: 1, createdAt: -1 });
 
