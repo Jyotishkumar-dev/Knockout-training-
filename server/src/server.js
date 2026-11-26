@@ -8,6 +8,7 @@ import planRoutes from './routes/planRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import membershipRoutes from './routes/membershipRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
 
 dotenv.config();
 
@@ -38,7 +39,14 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      // Preserve raw body buffer for cryptographically verifying Razorpay webhook signature
+      req.rawBody = buf;
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
@@ -47,6 +55,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/plans', planRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/memberships', membershipRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // Healthcheck route
 app.get('/api/health', (req, res) => {

@@ -14,10 +14,13 @@ import {
   Award,
   CheckCircle2,
   Clock,
-  Sparkles
+  Sparkles,
+  CreditCard,
+  RefreshCw
 } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { loadRazorpayScript } from '../utils/razorpay';
 
 const guaranteeItems = [
   {
@@ -100,10 +103,12 @@ export default function MembershipPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   
-  // Order initialization state
-  const [orderProcessingId, setOrderProcessingId] = useState(null);
-  const [createdOrder, setCreatedOrder] = useState(null);
-  const [orderError, setOrderError] = useState('');
+  // Payment and Checkout state
+  const [processingPlanId, setProcessingPlanId] = useState(null);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [paymentSuccessData, setPaymentSuccessData] = useState(null);
+  const [paymentError, setPaymentError] = useState('');
+  const [paymentCancelledNotice, setPaymentCancelledNotice] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
   const { user } = useAuth();
@@ -131,8 +136,19 @@ export default function MembershipPage() {
     fetchPlans();
   }, []);
 
-  const handleSelectPlan = async (plan) => {
-    setOrderError('');
+  /**
+   * Complete Razorpay Standard Checkout Flow:
+   * 1. Check user authentication.
+   * 2. Create internal order: POST /api/orders/create.
+   * 3. Create Razorpay order: POST /api/payments/create-order.
+   * 4. Load Razorpay Checkout SDK.
+   * 5. Open Checkout modal.
+   * 6. On payment callback, send credentials to: POST /api/payments/verify.
+   * 7. Display success banner only after verified backend activation.
+   */
+  const handleCheckout = async (plan) => {
+    setPaymentError('');
+    setPaymentCancelledNotice(false);
 
     // If visitor is not authenticated, redirect to login with intent
     if (!user) {
@@ -140,24 +156,102 @@ export default function MembershipPage() {
       return;
     }
 
-    setOrderProcessingId(plan._id);
+    setProcessingPlanId(plan._id);
+
     try {
-      const res = await api.post('/orders/create', { planId: plan._id });
-      if (res.data?.success && res.data.order) {
-        setCreatedOrder(res.data.order);
-      } else {
-        setOrderError(res.data?.message || 'Failed to initialize order.');
+      // Step 1: Create internal order
+      const orderRes = await api.post('/orders/create', { planId: plan._id });
+      if (!orderRes.data?.success || !orderRes.data.order) {
+        throw new Error(orderRes.data?.message || 'Failed to initialize internal order');
       }
+      const internalOrder = orderRes.data.order;
+
+      // Step 2: Create Razorpay order
+      const paymentOrderRes = await api.post('/payments/create-order', {
+        internalOrderId: internalOrder._id,
+      });
+
+      if (!paymentOrderRes.data?.success || !paymentOrderRes.data.data) {
+        throw new Error(paymentOrderRes.data?.message || 'Failed to generate Razorpay checkout order');
+      }
+      const checkoutData = paymentOrderRes.data.data;
+
+      // Step 3: Ensure Razorpay SDK is loaded
+      const isSdkLoaded = await loadRazorpayScript();
+      if (!isSdkLoaded || !window.Razorpay) {
+        throw new Error('Razorpay Checkout SDK failed to load. Please verify your internet connection.');
+      }
+
+      // Step 4: Configure Razorpay Checkout options
+      const options = {
+        key: checkoutData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: checkoutData.amount,
+        currency: checkoutData.currency || 'INR',
+        name: 'Knockout Training',
+        description: `${checkoutData.planName} Membership`,
+        image: '/images/gym/brand/logo.png',
+        order_id: checkoutData.orderId,
+        prefill: {
+          name: checkoutData.customer?.name || user.name || '',
+          email: checkoutData.customer?.email || user.email || '',
+          contact: checkoutData.customer?.phone || user.phone || '',
+        },
+        theme: {
+          color: '#E31B23', // Championship crimson brand color
+        },
+        handler: async function (response) {
+          // Callback received from Razorpay Checkout modal
+          setProcessingPlanId(null);
+          setIsVerifying(true);
+          try {
+            const verifyRes = await api.post('/payments/verify', {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              internalOrderId: internalOrder._id,
+            });
+
+            if (verifyRes.data?.success && verifyRes.data.data) {
+              setPaymentSuccessData(verifyRes.data.data);
+              // Scroll to confirmation view
+              window.scrollTo({ top: 120, behavior: 'smooth' });
+            } else {
+              setPaymentError(verifyRes.data?.message || 'Payment verification failed');
+            }
+          } catch (err) {
+            setPaymentError(
+              err.response?.data?.message || 'Payment verification could not be completed'
+            );
+          } finally {
+            setIsVerifying(false);
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            setProcessingPlanId(null);
+            setPaymentCancelledNotice(true);
+          },
+        },
+      };
+
+      const razorpayInstance = new window.Razorpay(options);
+      razorpayInstance.on('payment.failed', function (response) {
+        setProcessingPlanId(null);
+        setPaymentError(
+          response.error?.description || 'Payment was declined or failed by your financial institution'
+        );
+      });
+
+      // Step 5: Open Checkout Modal
+      razorpayInstance.open();
     } catch (err) {
-      setOrderError(
-        err.response?.data?.message || 'An error occurred while creating your order.'
+      setProcessingPlanId(null);
+      setPaymentError(
+        err.response?.data?.message || err.message || 'An error occurred during checkout initialization'
       );
-    } finally {
-      setOrderProcessingId(null);
     }
   };
 
-  // Helper fallback features for plans if DB features array is basic
   const getPlanDetails = (planSlug) => {
     switch (planSlug) {
       case 'monthly':
@@ -233,7 +327,7 @@ export default function MembershipPage() {
           <div className="inline-flex items-center gap-space-xs px-3 py-1 bg-surface-container rounded-full mb-space-md border border-surface-container-high/40">
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
             <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-              TRANSPARENT COMMITMENTS &bull; NO HIDDEN CHARGES
+              TRANSPARENT COMMITMENTS &bull; SECURE RAZORPAY CHECKOUT
             </span>
           </div>
 
@@ -249,46 +343,115 @@ export default function MembershipPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 2: MEMBERSHIP PRICING CARDS
+          SECTION 2: MEMBERSHIP PRICING CARDS & PAYMENT STATUS
       ========================================================================= */}
       <section className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pb-space-3xl" id="plans">
-        {/* Order success notification modal banner */}
-        {createdOrder && (
-          <div className="mb-space-xl p-space-lg rounded-xl bg-surface-container-high border-2 border-primary-container flex flex-col md:flex-row items-center justify-between gap-space-md shadow-2xl">
-            <div className="flex items-start gap-space-md">
-              <div className="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container shrink-0">
-                <CheckCircle2 className="w-6 h-6" />
+        {/* Verification in progress modal/banner */}
+        {isVerifying && (
+          <div className="mb-space-xl p-space-lg rounded-xl bg-surface-container-high border-2 border-primary-container flex items-center justify-center gap-space-md shadow-2xl animate-pulse">
+            <Loader2 className="w-7 h-7 text-primary-container animate-spin" />
+            <div>
+              <h3 className="font-heading text-xl uppercase text-on-surface font-bold">
+                Verifying Cryptographic Payment Signature...
+              </h3>
+              <p className="font-sans text-xs text-on-surface-variant">
+                Authenticating with Razorpay and initializing membership in database. Please do not close this window.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Verified Payment Success Card */}
+        {paymentSuccessData && (
+          <div className="mb-space-xl p-space-lg md:p-space-xl rounded-2xl bg-surface-container-high border-2 border-primary-container shadow-[0_0_40px_rgba(227,27,35,0.35)] relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+              <div className="flex items-start gap-space-md">
+                <div className="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 shadow-[0_0_20px_rgba(227,27,35,0.7)]">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded bg-primary-container font-heading text-[10px] uppercase font-bold tracking-wider text-on-primary-container">
+                      Verified & Active
+                    </span>
+                    <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant">
+                      Payment Ref: {paymentSuccessData.order?.razorpayPaymentId || 'Verified'}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-3xl uppercase text-on-surface font-bold mt-1">
+                    WELCOME TO KNOCKOUT TRAINING CAMP
+                  </h3>
+                  <p className="font-sans text-sm text-tertiary-fixed mt-1 max-w-2xl leading-relaxed">
+                    Your membership has been verified and activated in MongoDB. Present your registered email or active phone number at the arena entrance.
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-sans text-on-surface-variant">
+                    <div>
+                      <span className="text-on-surface font-semibold font-heading uppercase mr-1">Status:</span>
+                      <span className="uppercase text-primary-container font-bold">{paymentSuccessData.membership?.status}</span>
+                    </div>
+                    <div>
+                      <span className="text-on-surface font-semibold font-heading uppercase mr-1">Valid Until:</span>
+                      <span className="text-on-surface font-medium">
+                        {paymentSuccessData.membership?.endDate
+                          ? new Date(paymentSuccessData.membership.endDate).toLocaleDateString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })
+                          : 'Active'}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-on-surface font-semibold font-heading uppercase mr-1">Amount Paid:</span>
+                      <span className="text-on-surface font-bold">₹{paymentSuccessData.order?.amount?.toLocaleString()}</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div>
-                <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                  Order Initialized Successfully
-                </span>
-                <h3 className="font-heading text-2xl uppercase text-on-surface font-bold">
-                  Order ID: #{createdOrder._id?.slice(-8).toUpperCase()}
-                </h3>
-                <p className="font-sans text-xs text-on-surface-variant mt-1">
-                  Plan: <strong className="text-on-surface uppercase font-heading">{createdOrder.planName}</strong> &bull; Amount: <strong className="text-primary-container">₹{createdOrder.amount?.toLocaleString()}</strong> &bull; Status: <span className="uppercase text-primary-fixed">{createdOrder.orderStatus}</span>
-                </p>
-                <p className="font-sans text-xs text-tertiary-fixed mt-1">
-                  Razorpay payment gateway activation is in progress. Present this Order ID at front desk for instant activation.
-                </p>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => setPaymentSuccessData(null)}
+                className="px-6 py-3 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container border border-surface-container-highest transition-colors font-semibold shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Payment Error Alert */}
+        {paymentError && (
+          <div className="mb-space-lg p-space-md rounded-xl bg-error-container/20 border border-error/50 flex items-center justify-between gap-space-md text-error text-xs font-sans">
+            <div className="flex items-center gap-space-md">
+              <AlertCircle className="w-5 h-5 shrink-0" />
+              <span>{paymentError}</span>
             </div>
             <button
               type="button"
-              onClick={() => setCreatedOrder(null)}
-              className="px-5 py-2 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container border border-surface-container-highest transition-colors"
+              onClick={() => setPaymentError('')}
+              className="p-1 hover:text-white transition-colors"
             >
-              Dismiss
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
-        {/* Global Error message */}
-        {orderError && (
-          <div className="mb-space-lg p-space-md rounded-lg bg-error-container/30 border border-error/50 flex items-center gap-space-md text-error text-xs font-sans">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{orderError}</span>
+        {/* Cancellation Notice */}
+        {paymentCancelledNotice && (
+          <div className="mb-space-lg p-space-md rounded-xl bg-surface-container border border-surface-container-high flex items-center justify-between gap-space-md text-on-surface-variant text-xs font-sans">
+            <div className="flex items-center gap-space-sm">
+              <Clock className="w-4 h-4 text-primary-container shrink-0" />
+              <span>Checkout was closed before completion. You can retry anytime when you are ready.</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPaymentCancelledNotice(false)}
+              className="p-1 hover:text-white transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
         )}
 
@@ -325,7 +488,7 @@ export default function MembershipPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-stretch">
             {plans.map((plan) => {
               const details = getPlanDetails(plan.slug);
-              const isProcessing = orderProcessingId === plan._id;
+              const isProcessing = processingPlanId === plan._id;
 
               return (
                 <div
@@ -385,27 +548,35 @@ export default function MembershipPage() {
                     </ul>
                   </div>
 
-                  {/* Action CTA */}
+                  {/* Action CTA: Razorpay Checkout Trigger */}
                   <div className="pt-space-md border-t border-surface-container-high/30">
                     <button
                       type="button"
-                      disabled={isProcessing}
-                      onClick={() => handleSelectPlan(plan)}
+                      disabled={isProcessing || isVerifying}
+                      onClick={() => handleCheckout(plan)}
                       className={`w-full py-3.5 rounded font-heading text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-2 ${
                         details.popular
                           ? 'bg-primary-container text-on-primary-container hover:bg-[#ff343b] shadow-[0_0_20px_rgba(227,27,35,0.4)]'
                           : 'bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container'
-                      }`}
+                      } ${isProcessing || isVerifying ? 'opacity-70 cursor-not-allowed' : ''}`}
                     >
                       {isProcessing ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Initializing Order...</span>
+                          <span>Opening Razorpay Checkout...</span>
+                        </>
+                      ) : isVerifying ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Verifying Payment...</span>
                         </>
                       ) : (
-                        <span>
-                          {user ? 'Select This Plan' : 'Login & Join Camp'}
-                        </span>
+                        <>
+                          <CreditCard className="w-4 h-4" />
+                          <span>
+                            {user ? 'Pay with Razorpay' : 'Login & Join Camp'}
+                          </span>
+                        </>
                       )}
                     </button>
                   </div>

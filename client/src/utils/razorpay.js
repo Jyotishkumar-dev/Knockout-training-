@@ -1,0 +1,21 @@
+/**
+ * Dynamically loads the official Razorpay Standard Checkout SDK
+ * @returns {Promise<boolean>}
+ */
+export function loadRazorpayScript() {
+  return new Promise((resolve) => {
+    if (window.Razorpay) {
+      return resolve(true);
+    }
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
+export default {
+  loadRazorpayScript,
+};
