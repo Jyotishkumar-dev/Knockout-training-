@@ -203,16 +203,24 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // 7. Fetch Email Stats
+  // 7. Fetch Email Stats & Active Provider
   const fetchEmailStats = async () => {
     setEmailStatsLoading(true);
     try {
-      const res = await api.get('/admin/emails/stats');
-      if (res.data?.success) {
-        setEmailStats(res.data.stats);
-        if (res.data.provider) {
-          setEmailProvider(res.data.provider);
+      const [statsRes, providerRes] = await Promise.allSettled([
+        api.get('/admin/emails/stats'),
+        api.get('/admin/emails/provider'),
+      ]);
+
+      if (statsRes.status === 'fulfilled' && statsRes.value?.data?.success) {
+        setEmailStats(statsRes.value.data.stats);
+        if (statsRes.value.data.provider) {
+          setEmailProvider(statsRes.value.data.provider);
         }
+      }
+
+      if (providerRes.status === 'fulfilled' && providerRes.value?.data?.success) {
+        setEmailProvider(providerRes.value.data.diagnostics);
       }
     } catch {
       showFeedback('error', 'Failed to retrieve email statistics.');
@@ -1310,7 +1318,7 @@ export default function AdminDashboardPage() {
                     </span>
                   </div>
                   <p className="text-[11px] text-on-surface-variant font-sans mt-0.5 max-w-xl">
-                    {emailProvider.details || 'Provider status initialized.'}
+                    <span className="text-on-surface font-semibold">Sender:</span> {emailProvider.sender || 'Not configured'} &bull; {emailProvider.details || 'Provider status initialized.'}
                   </p>
                 </div>
               </div>

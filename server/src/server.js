@@ -1,8 +1,8 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
-import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import planRoutes from './routes/planRoutes.js';
 import authRoutes from './routes/authRoutes.js';
@@ -13,8 +13,6 @@ import adminRoutes from './routes/adminRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
 import { startEmailWorker } from './services/email/emailWorker.js';
 import { startExpiryScheduler } from './jobs/emailScheduler.js';
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
