@@ -116,7 +116,7 @@ async function runPhase7Tests() {
       await seedAdmin(false);
     }
     const adminUser = await User.findOne({ email: adminEmail }).select('+password');
-    const isBcrypt = adminUser && adminUser.password && adminUser.password.startsWith('$2b$');
+    const isBcrypt = adminUser && adminUser.password && (adminUser.password.startsWith('$2a$') || adminUser.password.startsWith('$2b$'));
     const isAdminRole = adminUser && adminUser.role === 'admin';
     record(1, 'Admin bootstrap creates bcrypt-hashed admin account', isBcrypt && isAdminRole, `Role: ${adminUser?.role}`);
 
