@@ -23,16 +23,18 @@ export default function LoginPage() {
     try {
       const res = await login(email, password);
       if (res.success) {
-        // Priority 1: Valid previous protected route from navigation state
-        // Priority 2: Role-based destination (Admin -> /admin, User -> /dashboard)
+        // Priority 1: Administrator accounts route to requested /admin page or default /admin console
+        // Priority 2: Regular athletes route to requested athlete page (excluding admin routes) or default /dashboard
         const previousPath = location.state?.from?.pathname;
         let destination;
-        if (previousPath && previousPath !== '/login' && previousPath !== '/register') {
-          destination = previousPath;
-        } else if (res.user?.role === 'admin') {
-          destination = '/admin';
+        if (res.user?.role === 'admin') {
+          destination = previousPath && previousPath.startsWith('/admin') ? previousPath : '/admin';
         } else {
-          destination = '/dashboard';
+          if (previousPath && !previousPath.startsWith('/admin') && previousPath !== '/login' && previousPath !== '/register') {
+            destination = previousPath;
+          } else {
+            destination = '/dashboard';
+          }
         }
         navigate(destination, { replace: true });
       } else {
