@@ -391,6 +391,31 @@ export default function MembershipPage() {
           </div>
         )}
 
+        {/* Current Active Membership Status Banner */}
+        {user && currentMembership && !paymentSuccessData && (
+          <div className="mb-space-lg p-space-md rounded-xl bg-surface-container-high border border-surface-container-highest flex items-center justify-between gap-space-md">
+            <div className="flex items-center gap-space-sm text-xs font-sans text-on-surface">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>
+                Active Membership:{' '}
+                <strong className="text-primary-container font-heading uppercase">
+                  {currentMembership.plan?.name || 'Knockout Member'}
+                </strong>{' '}
+                (Valid until{' '}
+                {new Date(currentMembership.endDate).toLocaleDateString('en-IN', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+                )
+              </span>
+            </div>
+            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold tracking-wider">
+              Active
+            </span>
+          </div>
+        )}
+
         {/* Verified Payment Success Card */}
         {paymentSuccessData && (
           <div className="mb-space-xl p-space-lg md:p-space-xl rounded-2xl bg-surface-container-high border-2 border-primary-container shadow-[0_0_40px_rgba(227,27,35,0.35)] relative overflow-hidden">
