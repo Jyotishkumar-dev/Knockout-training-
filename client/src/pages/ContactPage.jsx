@@ -68,7 +68,7 @@ export default function ContactPage() {
                       Arena Address
                     </h3>
                     <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
-                      480 Ring St, Combat District, Fitness Metro, 560001
+                      NewwYork city , Near Sage University ,Indore ,M.P
                     </p>
                   </div>
                 </div>

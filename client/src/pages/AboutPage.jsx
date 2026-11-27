@@ -452,7 +452,7 @@ export default function AboutPage() {
               <div className="space-y-space-sm pt-space-sm font-sans text-sm text-on-surface">
                 <div className="flex items-center gap-space-sm">
                   <MapPin className="w-5 h-5 text-primary-container shrink-0" />
-                  <span>480 Ring St, Combat District, NY 10001</span>
+                  <span>NewwYork city , Near Sage University ,Indore ,M.P</span>
                 </div>
                 <div className="flex items-center gap-space-sm">
                   <Clock className="w-5 h-5 text-primary-container shrink-0" />

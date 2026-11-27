@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Swords, MapPin, Video, ArrowRight, CheckCircle2, Heart } from 'lucide-react';
+import { Swords, MapPin, Video, ArrowRight, CheckCircle2, Linkedin, Github } from 'lucide-react';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -113,7 +113,7 @@ export default function Footer() {
                 </div>
                 <div className="mt-space-sm pt-space-xs">
                   <p className="text-on-surface font-semibold">Main Facility & Rings</p>
-                  <p className="text-on-surface-variant">480 Ring St, Combat District</p>
+                  <p className="text-on-surface-variant">NewwYork city , Near Sage University ,Indore ,M.P</p>
                   <p className="text-primary-container font-medium mt-1">contact@knockouttraining.com</p>
                 </div>
               </div>
@@ -180,12 +180,36 @@ export default function Footer() {
               </Link>
             </div>
 
-            {/* Tasteful Designer & Developer Attribution */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/80 border border-surface-container-highest text-[11px] font-sans text-on-surface-variant">
-              <span>Designed &amp; Developed by</span>
-              <span className="font-heading font-bold uppercase tracking-wider text-primary-container">
-                Jyotish Verma
-              </span>
+            {/* Tasteful Designer & Developer Attribution with Socials */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/90 border border-surface-container-highest text-[11px] font-sans text-on-surface-variant">
+                <span>Designed &amp; Developed by</span>
+                <span className="font-heading font-bold uppercase tracking-wider text-primary-container">
+                  Jyotish Verma
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href="https://www.linkedin.com/in/jyotish-kr-verma-0601bb387"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Jyotish Verma LinkedIn Profile"
+                  className="w-7 h-7 rounded-full bg-surface-container-high border border-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-white hover:bg-[#0077b5] hover:border-[#0077b5] transition-all"
+                  title="Connect on LinkedIn"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://github.com/Jyotishkumar-dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Jyotishkumar-dev GitHub Profile"
+                  className="w-7 h-7 rounded-full bg-surface-container-high border border-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-white hover:bg-[#24292e] hover:border-[#24292e] transition-all"
+                  title="View on GitHub"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
