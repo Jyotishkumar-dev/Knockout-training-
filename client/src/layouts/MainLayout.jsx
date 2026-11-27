@@ -2,10 +2,14 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import CursorSpotlight from '../components/CursorSpotlight';
 
 export default function MainLayout({ children }) {
   return (
-    <div className="min-h-screen flex flex-col bg-background font-sans text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <div className="min-h-screen flex flex-col bg-background font-sans text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container relative">
+      {/* Subtle Ambient Red Glow Spotlight Effect */}
+      <CursorSpotlight />
+
       {/* Sticky/Fixed Navigation */}
       <Navbar />
 
