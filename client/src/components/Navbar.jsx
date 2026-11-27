@@ -65,8 +65,12 @@ export default function Navbar() {
         {/* Actions & User State */}
         <div className="flex items-center gap-space-md">
           {user ? (
-            <div className="hidden sm:flex items-center gap-3">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container border border-surface-container-high text-xs">
+            <div className="hidden sm:flex items-center gap-2">
+              <Link
+                to="/dashboard"
+                className="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container border border-surface-container-high text-xs hover:border-primary-container transition-colors"
+                title="Open Athlete Dashboard"
+              >
                 <div className="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed">
                   {user.role === 'admin' ? (
                     <Shield className="w-3.5 h-3.5 text-primary-container" />
@@ -82,11 +86,21 @@ export default function Navbar() {
                     Admin
                   </span>
                 )}
-              </div>
+              </Link>
+
+              {user.role === 'admin' && (
+                <Link
+                  to="/admin"
+                  className="px-2.5 py-1.5 rounded bg-surface-container-high text-primary-container hover:bg-primary-container hover:text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold transition-all border border-surface-container-highest"
+                >
+                  Console
+                </Link>
+              )}
+
               <button
                 type="button"
                 onClick={logout}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded font-heading text-xs uppercase tracking-wider text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded font-heading text-xs uppercase tracking-wider text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Logout</span>
@@ -151,11 +165,11 @@ export default function Navbar() {
           {/* Mobile Drawer User / CTA actions */}
           <div className="flex flex-col gap-3 pt-6 border-t border-surface-container-high mt-auto">
             {user ? (
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between p-3.5 rounded bg-surface-container border border-surface-container-high">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between p-3 rounded bg-surface-container border border-surface-container-high">
                   <div className="flex items-center gap-2.5">
                     <User className="w-5 h-5 text-primary-container" />
-                    <span className="font-heading uppercase tracking-wider text-base font-semibold">
+                    <span className="font-heading uppercase tracking-wider text-sm font-semibold">
                       {user.name}
                     </span>
                   </div>
@@ -165,10 +179,28 @@ export default function Navbar() {
                     </span>
                   )}
                 </div>
+
+                <Link
+                  to="/dashboard"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container transition-colors font-semibold"
+                >
+                  <span>My Athlete Dashboard</span>
+                </Link>
+
+                {user.role === 'admin' && (
+                  <Link
+                    to="/admin"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded bg-primary-container/20 text-primary-container border border-primary-container/40 font-heading text-xs uppercase tracking-wider font-bold"
+                  >
+                    <Shield className="w-4 h-4" />
+                    <span>Admin Command Console</span>
+                  </Link>
+                )}
+
                 <button
                   type="button"
                   onClick={logout}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded bg-surface-container font-heading text-sm uppercase tracking-wider text-error hover:bg-surface-container-high transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-error hover:bg-surface-container-high transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Logout from Session</span>

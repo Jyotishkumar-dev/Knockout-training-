@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import url from 'url';
 import connectDB from '../config/db.js';
 import User from '../models/User.js';
 
@@ -11,8 +12,10 @@ dotenv.config();
  * Securely creates or verifies the initial administrator account.
  * Reads credentials strictly from server-side environment variables.
  * Safe to execute repeatedly without overwriting existing administrator state.
+ *
+ * @param {boolean} shouldCloseConnection - Whether to close DB connection on exit
  */
-export async function seedAdmin() {
+export async function seedAdmin(shouldCloseConnection = true) {
   console.log('\n======================================================');
   console.log('  KNOCKOUT TRAINING — ADMIN BOOTSTRAP INITIALIZATION');
   console.log('======================================================\n');
@@ -23,13 +26,13 @@ export async function seedAdmin() {
   if (!ADMIN_NAME || !ADMIN_NAME.trim()) {
     console.error('✗ [Configuration Error] ADMIN_NAME environment variable is missing or empty.');
     process.exitCode = 1;
-    return;
+    return false;
   }
 
   if (!ADMIN_EMAIL || !ADMIN_EMAIL.trim()) {
     console.error('✗ [Configuration Error] ADMIN_EMAIL environment variable is missing or empty.');
     process.exitCode = 1;
-    return;
+    return false;
   }
 
   const normalizedEmail = ADMIN_EMAIL.trim().toLowerCase();
@@ -37,20 +40,22 @@ export async function seedAdmin() {
   if (!emailRegex.test(normalizedEmail)) {
     console.error(`✗ [Configuration Error] ADMIN_EMAIL "${normalizedEmail}" is not a valid email address.`);
     process.exitCode = 1;
-    return;
+    return false;
   }
 
   if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 6) {
     console.error('✗ [Configuration Error] ADMIN_PASSWORD must be defined and at least 6 characters long.');
     process.exitCode = 1;
-    return;
+    return false;
   }
 
   try {
-    // 2. Connect to database
-    console.log('[Setup] Connecting to MongoDB Atlas...');
-    await connectDB();
-    console.log('[Setup] Connected to database successfully.');
+    // 2. Connect to database if not already connected
+    if (mongoose.connection.readyState !== 1) {
+      console.log('[Setup] Connecting to MongoDB Atlas...');
+      await connectDB();
+      console.log('[Setup] Connected to database successfully.');
+    }
 
     // 3. Check for existing administrator account
     const existingAdmin = await User.findOne({ email: normalizedEmail });
@@ -59,7 +64,7 @@ export async function seedAdmin() {
       if (existingAdmin.role === 'admin') {
         console.log(`✓ [Admin Exists] Administrator account with email "${normalizedEmail}" is already configured.`);
         console.log('  No modifications were made to preserve existing administrative credentials.\n');
-        return;
+        return true;
       }
 
       // If user exists but is not yet marked admin, elevate role
@@ -67,7 +72,7 @@ export async function seedAdmin() {
       existingAdmin.isActive = true;
       await existingAdmin.save();
       console.log(`✓ [Role Elevated] Existing user "${normalizedEmail}" elevated to administrative privileges.`);
-      return;
+      return true;
     }
 
     // 4. Create new admin account (User pre-save hook handles bcrypt hashing)
@@ -84,16 +89,20 @@ export async function seedAdmin() {
     console.log(`  Email: ${newAdmin.email}`);
     console.log(`  Role: ${newAdmin.role}`);
     console.log('  Password was securely hashed with bcrypt prior to storage.\n');
+    return true;
   } catch (error) {
     console.error('✗ [Bootstrap Error]', error.message);
     process.exitCode = 1;
+    return false;
   } finally {
-    if (mongoose.connection.readyState !== 0) {
+    if (shouldCloseConnection && mongoose.connection.readyState !== 0) {
       await mongoose.connection.close();
       console.log('[Cleanup] Database connection closed.');
     }
   }
 }
 
-// Direct execution
-seedAdmin();
+// Only execute when run directly via CLI (e.g., node src/utils/seedAdmin.js)
+if (process.argv[1] && import.meta.url === url.pathToFileURL(process.argv[1]).href) {
+  seedAdmin(true);
+}
