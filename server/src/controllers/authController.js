@@ -209,10 +209,11 @@ export const updatePassword = async (req, res, next) => {
       });
     }
 
-    if (newPassword.length < 6) {
+    const minPasswordLength = req.user.role === 'admin' ? 12 : 6;
+    if (newPassword.length < minPasswordLength) {
       return res.status(400).json({
         success: false,
-        message: 'New password must be at least 6 characters',
+        message: `New password must be at least ${minPasswordLength} characters for ${req.user.role} accounts`,
       });
     }
 

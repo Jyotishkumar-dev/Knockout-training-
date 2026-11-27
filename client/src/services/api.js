@@ -5,6 +5,7 @@ const api = axios.create({
   withCredentials: true, // Send HTTP-only cookies on every request
   headers: {
     'Content-Type': 'application/json',
+    'X-Requested-With': 'XMLHttpRequest',
   },
 });
 

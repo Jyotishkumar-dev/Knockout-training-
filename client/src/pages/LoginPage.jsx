@@ -15,8 +15,6 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = location.state?.from?.pathname || '/';
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
@@ -25,7 +23,18 @@ export default function LoginPage() {
     try {
       const res = await login(email, password);
       if (res.success) {
-        navigate(from, { replace: true });
+        // Priority 1: Valid previous protected route from navigation state
+        // Priority 2: Role-based destination (Admin -> /admin, User -> /dashboard)
+        const previousPath = location.state?.from?.pathname;
+        let destination;
+        if (previousPath && previousPath !== '/login' && previousPath !== '/register') {
+          destination = previousPath;
+        } else if (res.user?.role === 'admin') {
+          destination = '/admin';
+        } else {
+          destination = '/dashboard';
+        }
+        navigate(destination, { replace: true });
       } else {
         setErrorMessage(res.error || 'Failed to sign in. Please verify your credentials.');
       }

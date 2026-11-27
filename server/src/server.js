@@ -51,6 +51,42 @@ app.use(
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// CSRF Defense-in-Depth Middleware for Cookie-Authenticated Requests
+app.use((req, res, next) => {
+  // Safe HTTP methods do not mutate state
+  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+    return next();
+  }
+
+  // Webhooks are machine-to-machine and verified via HMAC signature in paymentController
+  if (req.path === '/api/payments/webhook') {
+    return next();
+  }
+
+  // Validate Origin header when present in production
+  const origin = req.headers.origin;
+  if (origin && !allowedOrigins.includes(origin) && process.env.NODE_ENV === 'production') {
+    return res.status(403).json({
+      success: false,
+      message: 'Cross-origin request blocked by CSRF policy',
+    });
+  }
+
+  // Defend cookie-authenticated state mutations against HTML form-based CSRF
+  // Modern browsers require CORS preflights for custom headers or application/json
+  const hasCustomHeader = req.headers['x-requested-with'] === 'XMLHttpRequest';
+  const isJson = req.is('application/json');
+
+  if (req.cookies?.token && !hasCustomHeader && !isJson) {
+    return res.status(403).json({
+      success: false,
+      message: 'State-changing requests must include application/json or X-Requested-With header',
+    });
+  }
+
+  next();
+});
+
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/plans', planRoutes);

@@ -31,7 +31,7 @@ export default function RegisterPage() {
     try {
       const res = await register(formData);
       if (res.success) {
-        navigate('/', { replace: true });
+        navigate('/dashboard', { replace: true });
       } else {
         setErrorMessage(res.error || 'Registration failed. Please review your details.');
       }

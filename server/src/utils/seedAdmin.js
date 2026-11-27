@@ -43,8 +43,8 @@ export async function seedAdmin(shouldCloseConnection = true) {
     return false;
   }
 
-  if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 6) {
-    console.error('✗ [Configuration Error] ADMIN_PASSWORD must be defined and at least 6 characters long.');
+  if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12) {
+    console.error('✗ [Configuration Error] ADMIN_PASSWORD must be defined and at least 12 characters long.');
     process.exitCode = 1;
     return false;
   }

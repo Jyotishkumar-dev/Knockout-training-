@@ -113,7 +113,7 @@ export default function Footer() {
                 </div>
                 <div className="mt-space-sm pt-space-xs">
                   <p className="text-on-surface font-semibold">Main Facility & Rings</p>
-                  <p className="text-on-surface-variant">NewwYork city , Near Sage University ,Indore ,M.P</p>
+                  <p className="text-on-surface-variant">Near SAGE University, Indore, Madhya Pradesh</p>
                   <p className="text-primary-container font-medium mt-1">contact@knockouttraining.com</p>
                 </div>
               </div>

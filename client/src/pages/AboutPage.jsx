@@ -86,7 +86,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-space-sm mb-space-md">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse" />
               <span className="font-heading text-xs uppercase tracking-widest text-primary font-semibold">
-                Est. 2014 &bull; Combat District
+                Est. 2014 &bull; Central Compound
               </span>
             </div>
 
@@ -227,7 +227,7 @@ export default function AboutPage() {
               &ldquo;To forge physical resilience, unshakeable mental fortitude, and peak athletic longevity for every individual who steps through our doors.&rdquo;
             </blockquote>
             <span className="font-sans text-xs text-on-surface-variant mt-2 uppercase tracking-widest font-semibold">
-              Knockout Training Manifesto &bull; Combat District
+              Knockout Training Manifesto &bull; Central Compound
             </span>
           </div>
         </div>
@@ -440,19 +440,19 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             <div className="lg:col-span-5 flex flex-col gap-space-md">
               <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                05 / DISTRICT FACILITY
+                05 / CENTRAL FACILITY
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl uppercase text-on-surface tracking-wide font-bold">
                 THE COMPOUND GROUNDS
               </h2>
               <p className="font-sans text-sm sm:text-base text-tertiary-fixed leading-relaxed">
-                Positioned in the historic industrial Combat District, our compound operates across two levels of relentless conditioning space, secure parking, and athlete regeneration lounges.
+                Positioned near SAGE University in Indore, our compound operates across two levels of relentless conditioning space, secure parking, and athlete regeneration lounges.
               </p>
 
               <div className="space-y-space-sm pt-space-sm font-sans text-sm text-on-surface">
                 <div className="flex items-center gap-space-sm">
                   <MapPin className="w-5 h-5 text-primary-container shrink-0" />
-                  <span>NewwYork city , Near Sage University ,Indore ,M.P</span>
+                  <span>Near SAGE University, Indore, Madhya Pradesh</span>
                 </div>
                 <div className="flex items-center gap-space-sm">
                   <Clock className="w-5 h-5 text-primary-container shrink-0" />
