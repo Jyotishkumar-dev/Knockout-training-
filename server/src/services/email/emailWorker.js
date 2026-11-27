@@ -19,10 +19,20 @@ let workerInterval = null;
 let isRunning = false;
 
 /**
+ * Check if email dispatch worker is temporarily paused.
+ * Returns true if EMAIL_WORKER_PAUSED=true in environment.
+ */
+export const isWorkerPaused = () => {
+  return (process.env.EMAIL_WORKER_PAUSED || '').toLowerCase().trim() === 'true';
+};
+
+/**
  * Recover stale jobs that were claimed as 'processing' but never finished
  * (e.g. server crash, restart, unhandled rejection). Default threshold: 5 minutes.
  */
 export const recoverStaleJobs = async (staleThresholdMs = 5 * 60 * 1000) => {
+  if (isWorkerPaused()) return 0;
+
   try {
     const thresholdDate = new Date(Date.now() - staleThresholdMs);
     const result = await EmailNotification.updateMany(
@@ -114,6 +124,11 @@ export const renderEmailContent = (notification) => {
  * Atomically claim and process a single queued email notification.
  */
 export const processNextJob = async () => {
+  // Check pause flag before claiming any queued notification
+  if (isWorkerPaused()) {
+    return null;
+  }
+
   const now = new Date();
 
   // Atomic claim
@@ -133,6 +148,14 @@ export const processNextJob = async () => {
 
   if (!job) {
     return null; // No eligible jobs to process
+  }
+
+  // Check pause flag before processing any claimed notification
+  if (isWorkerPaused()) {
+    // Release atomic lock back to queued without marking failed or skipped
+    job.status = 'queued';
+    await job.save();
+    return null;
   }
 
   try {
@@ -201,6 +224,7 @@ export const processNextJob = async () => {
  * Trigger immediate run of the worker to drain pending queue.
  */
 export const triggerWorkerRun = async () => {
+  if (isWorkerPaused()) return;
   if (isRunning) return;
   isRunning = true;
 
@@ -210,6 +234,7 @@ export const triggerWorkerRun = async () => {
     const maxIterations = 50; // Safety threshold per trigger
 
     do {
+      if (isWorkerPaused()) break;
       processedJob = await processNextJob();
       loopCount++;
     } while (processedJob && loopCount < maxIterations);
@@ -228,11 +253,17 @@ export const startEmailWorker = (intervalMs = 30000) => {
     clearInterval(workerInterval);
   }
 
+  if (isWorkerPaused()) {
+    console.log('[EmailWorker] Background worker is PAUSED (EMAIL_WORKER_PAUSED=true). No emails will be claimed or dispatched.');
+    return;
+  }
+
   // Run initial stale recovery
   recoverStaleJobs().catch((e) => console.error(e.message));
 
   workerInterval = setInterval(async () => {
     try {
+      if (isWorkerPaused()) return;
       await recoverStaleJobs();
       await triggerWorkerRun();
     } catch (err) {

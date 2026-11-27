@@ -55,6 +55,7 @@ export const resetMockActiveProvider = () => {
  */
 export const getProviderDiagnostics = () => {
   const provider = getActiveProvider();
+  const workerPaused = (process.env.EMAIL_WORKER_PAUSED || '').toLowerCase().trim() === 'true';
 
   let details = {};
   if (provider === 'gmail') {
@@ -74,8 +75,11 @@ export const getProviderDiagnostics = () => {
     activeProvider: provider,
     configured: details.isConfigured,
     sender: details.sender,
-    status: details.status,
-    details: details.details,
+    status: workerPaused ? 'paused' : details.status,
+    workerPaused,
+    details: workerPaused
+      ? `Email worker is PAUSED (EMAIL_WORKER_PAUSED=true). Queued jobs are preserved safely without sending. (${details.details})`
+      : details.details,
     availableProviders: ['gmail', 'resend', 'disabled'],
   };
 };
