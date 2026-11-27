@@ -95,7 +95,5 @@ export async function seedAdmin() {
   }
 }
 
-// Allow direct CLI execution: node src/utils/seedAdmin.js
-if (import.meta.url === `file://${process.argv[1]}`) {
-  seedAdmin();
-}
+// Direct execution
+seedAdmin();
