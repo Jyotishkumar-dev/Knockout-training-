@@ -109,6 +109,7 @@ export default function MembershipPage() {
   const [paymentSuccessData, setPaymentSuccessData] = useState(null);
   const [paymentError, setPaymentError] = useState('');
   const [paymentCancelledNotice, setPaymentCancelledNotice] = useState(false);
+  const [currentMembership, setCurrentMembership] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
 
   const { user } = useAuth();
@@ -132,9 +133,30 @@ export default function MembershipPage() {
     }
   };
 
+  const fetchCurrentMembership = async () => {
+    if (!user) {
+      setCurrentMembership(null);
+      return;
+    }
+    try {
+      const res = await api.get('/memberships/me/current');
+      if (res.data?.success && res.data.data) {
+        setCurrentMembership(res.data.data);
+      } else {
+        setCurrentMembership(null);
+      }
+    } catch {
+      setCurrentMembership(null);
+    }
+  };
+
   useEffect(() => {
     fetchPlans();
   }, []);
+
+  useEffect(() => {
+    fetchCurrentMembership();
+  }, [user]);
 
   /**
    * Complete Razorpay Standard Checkout Flow:
@@ -147,6 +169,11 @@ export default function MembershipPage() {
    * 7. Display success banner only after verified backend activation.
    */
   const handleCheckout = async (plan) => {
+    // Prevent duplicate checkout submissions while a request is in progress
+    if (processingPlanId || isVerifying) {
+      return;
+    }
+
     setPaymentError('');
     setPaymentCancelledNotice(false);
 
@@ -176,7 +203,7 @@ export default function MembershipPage() {
       }
       const checkoutData = paymentOrderRes.data.data;
 
-      // Step 3: Ensure Razorpay SDK is loaded
+      // Step 3: Ensure Razorpay SDK is loaded safely without duplicate injection
       const isSdkLoaded = await loadRazorpayScript();
       if (!isSdkLoaded || !window.Razorpay) {
         throw new Error('Razorpay Checkout SDK failed to load. Please verify your internet connection.');
@@ -213,6 +240,8 @@ export default function MembershipPage() {
 
             if (verifyRes.data?.success && verifyRes.data.data) {
               setPaymentSuccessData(verifyRes.data.data);
+              // Refresh active membership state from backend
+              fetchCurrentMembership();
               // Scroll to confirmation view
               window.scrollTo({ top: 120, behavior: 'smooth' });
             } else {
@@ -220,7 +249,8 @@ export default function MembershipPage() {
             }
           } catch (err) {
             setPaymentError(
-              err.response?.data?.message || 'Payment verification could not be completed'
+              err.response?.data?.message ||
+                'Payment verification could not be completed immediately. If your account was debited, your membership will activate automatically via our webhook service.'
             );
           } finally {
             setIsVerifying(false);
