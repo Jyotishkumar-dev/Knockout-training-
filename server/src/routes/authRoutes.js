@@ -5,6 +5,8 @@ import {
   login,
   getMe,
   logout,
+  updateProfile,
+  updatePassword,
 } from '../controllers/authController.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
 
@@ -27,8 +29,10 @@ router.post('/register', authLimiter, register);
 router.post('/login', authLimiter, login);
 router.post('/logout', logout);
 
-// Protected Profile endpoint
+// Protected Profile & Security endpoints
 router.get('/me', protect, getMe);
+router.put('/profile', protect, updateProfile);
+router.put('/change-password', protect, updatePassword);
 
 // Admin-only verification endpoint (used for role validation tests)
 router.get('/admin-check', protect, adminOnly, (req, res) => {
