@@ -1,5 +1,6 @@
 import User from '../models/User.js';
 import { sendTokenResponse, clearTokenResponse } from '../utils/token.js';
+import { queueWelcomeEmail, queueAdminRegistrationEmail } from '../services/email/emailNotificationService.js';
 
 /**
  * @desc    Register a new user
@@ -60,7 +61,17 @@ export const register = async (req, res, next) => {
       isActive: true,
     });
 
-    // 4. Return JWT via secure HTTP-only cookie
+    // 4. Asynchronously queue welcome and admin notification emails (non-blocking)
+    try {
+      await Promise.allSettled([
+        queueWelcomeEmail(user),
+        queueAdminRegistrationEmail(user),
+      ]);
+    } catch (emailErr) {
+      console.error('[Registration] Non-critical email queue error:', emailErr.message);
+    }
+
+    // 5. Return JWT via secure HTTP-only cookie
     return sendTokenResponse(res, user, 201, 'User registered successfully');
   } catch (error) {
     next(error);

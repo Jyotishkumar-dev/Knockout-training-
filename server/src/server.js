@@ -10,6 +10,9 @@ import orderRoutes from './routes/orderRoutes.js';
 import membershipRoutes from './routes/membershipRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import emailRoutes from './routes/emailRoutes.js';
+import { startEmailWorker } from './services/email/emailWorker.js';
+import { startExpiryScheduler } from './jobs/emailScheduler.js';
 
 dotenv.config();
 
@@ -94,6 +97,7 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/memberships', membershipRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin/emails', emailRoutes);
 
 // Healthcheck route
 app.get('/api/health', (req, res) => {
@@ -130,6 +134,9 @@ export const startServer = async () => {
     await connectDB();
     const server = app.listen(PORT, HOST, () => {
       console.log(`[Knockout Training API] Server running on http://${HOST}:${PORT}`);
+      // Start background email processing and expiry schedulers
+      startEmailWorker();
+      startExpiryScheduler();
     });
     return server;
   } catch (error) {
