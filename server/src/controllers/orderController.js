@@ -44,6 +44,7 @@ export const createOrder = async (req, res, next) => {
       message: 'Order created successfully',
       order: {
         id: order._id,
+        _id: order._id,
         amount: order.amount,
         currency: order.currency,
         status: order.status,

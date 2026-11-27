@@ -168,7 +168,7 @@ export default function MembershipPage() {
 
       // Step 2: Create Razorpay order
       const paymentOrderRes = await api.post('/payments/create-order', {
-        internalOrderId: internalOrder._id,
+        internalOrderId: internalOrder._id || internalOrder.id,
       });
 
       if (!paymentOrderRes.data?.success || !paymentOrderRes.data.data) {
@@ -208,7 +208,7 @@ export default function MembershipPage() {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-              internalOrderId: internalOrder._id,
+              internalOrderId: internalOrder._id || internalOrder.id,
             });
 
             if (verifyRes.data?.success && verifyRes.data.data) {
