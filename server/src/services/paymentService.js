@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import Order from '../models/Order.js';
 import Plan from '../models/Plan.js';
+import User from '../models/User.js';
 import Membership from '../models/Membership.js';
 import WebhookEvent from '../models/WebhookEvent.js';
 import {
@@ -9,6 +10,10 @@ import {
   verifyWebhookSignature,
 } from '../utils/razorpay.js';
 import { activateMembershipAfterVerifiedPayment } from './membershipService.js';
+import {
+  queueMembershipPurchaseEmail,
+  queueAdminPurchaseEmail,
+} from './email/emailNotificationService.js';
 
 /**
  * Creates a Razorpay order corresponding to an existing internal order.
@@ -270,6 +275,27 @@ export async function verifyAndProcessPayment({
     paymentReference: razorpay_payment_id,
   });
 
+  // 8. Queue transactional purchase emails (non-blocking, idempotent)
+  try {
+    const athleteUser = user && user.email ? user : await User.findById(order.user);
+    await Promise.allSettled([
+      queueMembershipPurchaseEmail({
+        user: athleteUser,
+        plan: order.plan,
+        order: result.order || order,
+        membership: result.membership,
+      }),
+      queueAdminPurchaseEmail({
+        user: athleteUser,
+        plan: order.plan,
+        order: result.order || order,
+        membership: result.membership,
+      }),
+    ]);
+  } catch (emailErr) {
+    console.error('[PaymentService] Non-critical email queue error in verifyAndProcessPayment:', emailErr.message);
+  }
+
   return result;
 }
 
@@ -340,10 +366,35 @@ export async function processRazorpayWebhook({
           await order.save();
 
           // Activate membership using trusted activation service
-          await activateMembershipAfterVerifiedPayment({
+          const activationResult = await activateMembershipAfterVerifiedPayment({
             orderId: order._id,
             paymentReference: paymentEntity.id,
           });
+
+          // Queue transactional purchase emails (non-blocking, idempotent)
+          try {
+            const [athleteUser, planDoc] = await Promise.all([
+              User.findById(order.user),
+              order.plan?.name ? Promise.resolve(order.plan) : Plan.findById(order.plan),
+            ]);
+
+            await Promise.allSettled([
+              queueMembershipPurchaseEmail({
+                user: athleteUser,
+                plan: planDoc,
+                order: activationResult.order || order,
+                membership: activationResult.membership,
+              }),
+              queueAdminPurchaseEmail({
+                user: athleteUser,
+                plan: planDoc,
+                order: activationResult.order || order,
+                membership: activationResult.membership,
+              }),
+            ]);
+          } catch (emailErr) {
+            console.error('[PaymentService] Non-critical email queue error in processRazorpayWebhook:', emailErr.message);
+          }
         } else {
           console.warn(
             `[Webhook Warning] Amount/currency mismatch for order ${order._id}: expected ${expectedPaise} paise, received ${paymentEntity.amount}`

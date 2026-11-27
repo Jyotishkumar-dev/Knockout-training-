@@ -25,6 +25,8 @@ import {
   FileCheck,
   Clock,
   ArrowUpRight,
+  Mail,
+  Send,
 } from 'lucide-react';
 
 export default function AdminDashboardPage() {
@@ -73,6 +75,27 @@ export default function AdminDashboardPage() {
   // Analytics State
   const [analytics, setAnalytics] = useState(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
+
+  // Email Notifications State
+  const [emails, setEmails] = useState([]);
+  const [emailsLoading, setEmailsLoading] = useState(false);
+  const [emailStats, setEmailStats] = useState({ total: 0, sent: 0, queued: 0, failed: 0, processing: 0, skipped: 0 });
+  const [emailStatsLoading, setEmailStatsLoading] = useState(false);
+  const [emailProvider, setEmailProvider] = useState({
+    activeProvider: 'resend',
+    configured: false,
+    sender: '',
+    status: '',
+    details: '',
+  });
+  const [testingConnection, setTestingConnection] = useState(false);
+  const [emailStatusFilter, setEmailStatusFilter] = useState('');
+  const [emailTypeFilter, setEmailTypeFilter] = useState('');
+  const [emailSearch, setEmailSearch] = useState('');
+  const [emailPage, setEmailPage] = useState(1);
+  const [emailTotalPages, setEmailTotalPages] = useState(1);
+  const [retryingEmailId, setRetryingEmailId] = useState(null);
+  const [scanningExpiries, setScanningExpiries] = useState(false);
 
   // Alerts
   const [feedbackMessage, setFeedbackMessage] = useState({ type: '', text: '' });
@@ -180,6 +203,98 @@ export default function AdminDashboardPage() {
     }
   };
 
+  // 7. Fetch Email Stats
+  const fetchEmailStats = async () => {
+    setEmailStatsLoading(true);
+    try {
+      const res = await api.get('/admin/emails/stats');
+      if (res.data?.success) {
+        setEmailStats(res.data.stats);
+        if (res.data.provider) {
+          setEmailProvider(res.data.provider);
+        }
+      }
+    } catch {
+      showFeedback('error', 'Failed to retrieve email statistics.');
+    } finally {
+      setEmailStatsLoading(false);
+    }
+  };
+
+  const handleTestProviderConnection = async () => {
+    setTestingConnection(true);
+    try {
+      const res = await api.post('/admin/emails/provider/test-connection');
+      if (res.data?.success) {
+        const { result } = res.data;
+        if (result.success || result.status === 'verified') {
+          showFeedback('success', result.message || 'Email provider connection test succeeded!');
+        } else {
+          showFeedback('error', result.message || 'Provider verification check failed.');
+        }
+      }
+    } catch (err) {
+      showFeedback('error', err.response?.data?.message || 'Failed to verify provider connection.');
+    } finally {
+      setTestingConnection(false);
+    }
+  };
+
+  // 8. Fetch Email Notifications Queue
+  const fetchEmails = async (page = 1) => {
+    setEmailsLoading(true);
+    try {
+      const params = { page, limit: 15 };
+      if (emailSearch.trim()) params.search = emailSearch.trim();
+      if (emailStatusFilter && emailStatusFilter !== 'all') params.status = emailStatusFilter;
+      if (emailTypeFilter && emailTypeFilter !== 'all') params.type = emailTypeFilter;
+
+      const res = await api.get('/admin/emails', { params });
+      if (res.data?.success) {
+        setEmails(res.data.data || []);
+        setEmailPage(res.data.page || 1);
+        setEmailTotalPages(res.data.totalPages || 1);
+      }
+    } catch {
+      showFeedback('error', 'Failed to retrieve email notification queue.');
+    } finally {
+      setEmailsLoading(false);
+    }
+  };
+
+  const handleRetryEmail = async (emailId) => {
+    setRetryingEmailId(emailId);
+    try {
+      const res = await api.post(`/admin/emails/${emailId}/retry`);
+      if (res.data?.success) {
+        showFeedback('success', 'Email notification requeued for redelivery.');
+        fetchEmails(emailPage);
+        fetchEmailStats();
+      }
+    } catch (err) {
+      showFeedback('error', err.response?.data?.message || 'Failed to retry email delivery.');
+    } finally {
+      setRetryingEmailId(null);
+    }
+  };
+
+  const handleScanExpiries = async () => {
+    setScanningExpiries(true);
+    try {
+      const res = await api.post('/admin/emails/scan-expiries');
+      if (res.data?.success) {
+        const queuedCount = res.data.summary?.queued || 0;
+        showFeedback('success', `Expiry check complete: ${queuedCount} reminder(s) queued.`);
+        fetchEmails(1);
+        fetchEmailStats();
+      }
+    } catch (err) {
+      showFeedback('error', err.response?.data?.message || 'Failed to trigger expiry scan.');
+    } finally {
+      setScanningExpiries(false);
+    }
+  };
+
   // Initial load
   useEffect(() => {
     fetchOverview();
@@ -192,6 +307,10 @@ export default function AdminDashboardPage() {
     if (activeSection === 'orders') fetchOrders();
     if (activeSection === 'memberships') fetchMemberships();
     if (activeSection === 'analytics') fetchAnalytics();
+    if (activeSection === 'emails') {
+      fetchEmailStats();
+      fetchEmails(1);
+    }
   }, [activeSection]);
 
   // Handle User Status Toggle
@@ -314,6 +433,7 @@ export default function AdminDashboardPage() {
     { id: 'memberships', label: 'Memberships', icon: Calendar },
     { id: 'plans', label: 'Plans', icon: Layers },
     { id: 'orders', label: 'Orders', icon: CreditCard },
+    { id: 'emails', label: 'Emails', icon: Mail },
     { id: 'analytics', label: 'Analytics', icon: TrendingUp },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
@@ -1145,6 +1265,339 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* =========================================================================
+            SECTION: EMAIL NOTIFICATIONS & RESEND AUDIT
+        ========================================================================= */}
+        {activeSection === 'emails' && (
+          <div className="flex flex-col gap-space-lg">
+            {/* Active Provider Indicator Banner */}
+            <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container border border-surface-container-high">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-heading text-xs font-bold uppercase tracking-wider text-on-surface">
+                      Active Email Provider:
+                    </span>
+                    <span
+                      className={`px-2.5 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
+                        emailProvider.activeProvider === 'gmail'
+                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                          : emailProvider.activeProvider === 'resend'
+                          ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
+                          : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                      }`}
+                    >
+                      {emailProvider.activeProvider === 'gmail'
+                        ? 'Gmail SMTP'
+                        : emailProvider.activeProvider === 'resend'
+                        ? 'Resend API'
+                        : 'Disabled'}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[9px] font-heading uppercase font-semibold ${
+                        emailProvider.configured
+                          ? 'bg-emerald-500/10 text-emerald-400'
+                          : 'bg-rose-500/10 text-rose-400'
+                      }`}
+                    >
+                      {emailProvider.configured ? 'Configured' : 'Credentials Missing'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-on-surface-variant font-sans mt-0.5 max-w-xl">
+                    {emailProvider.details || 'Provider status initialized.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 self-stretch md:self-auto justify-end">
+                <button
+                  type="button"
+                  onClick={handleTestProviderConnection}
+                  disabled={testingConnection}
+                  className="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface border border-surface-container-high font-heading text-[10px] uppercase font-bold rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
+                  title="Test SMTP Authentication or Provider API Readiness without sending an email"
+                >
+                  <RefreshCw className={`w-3 h-3 ${testingConnection ? 'animate-spin' : ''}`} />
+                  <span>{testingConnection ? 'Testing...' : 'Test Connection'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 4 Stat Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+              <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60">
+                <div className="flex items-center justify-between text-on-surface-variant text-xs font-heading uppercase tracking-wider mb-1">
+                  <span>Total Notifications</span>
+                  <Mail className="w-4 h-4 text-primary-container" />
+                </div>
+                <div className="font-heading text-2xl font-bold text-on-surface">
+                  {emailStats.total}
+                </div>
+                <span className="text-[10px] text-on-surface-variant mt-1 block">
+                  All transactional email jobs
+                </span>
+              </div>
+
+              <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60">
+                <div className="flex items-center justify-between text-on-surface-variant text-xs font-heading uppercase tracking-wider mb-1">
+                  <span>Delivered / Sent</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div className="font-heading text-2xl font-bold text-emerald-400">
+                  {emailStats.sent}
+                </div>
+                <span className="text-[10px] text-emerald-400/80 mt-1 block">
+                  Confirmed provider transmissions
+                </span>
+              </div>
+
+              <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60">
+                <div className="flex items-center justify-between text-on-surface-variant text-xs font-heading uppercase tracking-wider mb-1">
+                  <span>Queued &amp; Processing</span>
+                  <Clock className="w-4 h-4 text-amber-400" />
+                </div>
+                <div className="font-heading text-2xl font-bold text-amber-400">
+                  {emailStats.queued + emailStats.processing}
+                </div>
+                <span className="text-[10px] text-amber-400/80 mt-1 block">
+                  Pending asynchronous dispatch
+                </span>
+              </div>
+
+              <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60">
+                <div className="flex items-center justify-between text-on-surface-variant text-xs font-heading uppercase tracking-wider mb-1">
+                  <span>Failed Deliveries</span>
+                  <AlertCircle className="w-4 h-4 text-rose-400" />
+                </div>
+                <div className="font-heading text-2xl font-bold text-rose-400">
+                  {emailStats.failed}
+                </div>
+                <span className="text-[10px] text-rose-400/80 mt-1 block">
+                  Exceeded max retry backoff
+                </span>
+              </div>
+            </div>
+
+            {/* Filter & Action Bar */}
+            <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div className="flex flex-1 flex-col sm:flex-row gap-3">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" />
+                  <input
+                    type="text"
+                    placeholder="Search recipient email, name, or subject..."
+                    value={emailSearch}
+                    onChange={(e) => setEmailSearch(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && fetchEmails(1)}
+                    className="w-full pl-9 pr-3 py-2 bg-surface-container rounded-xl border border-surface-container-high font-sans text-xs text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary-container"
+                  />
+                </div>
+
+                <select
+                  value={emailStatusFilter}
+                  onChange={(e) => {
+                    setEmailStatusFilter(e.target.value);
+                  }}
+                  className="px-3 py-2 bg-surface-container rounded-xl border border-surface-container-high font-heading text-xs uppercase text-on-surface focus:outline-none focus:border-primary-container"
+                >
+                  <option value="">All Statuses</option>
+                  <option value="sent">Sent</option>
+                  <option value="queued">Queued</option>
+                  <option value="processing">Processing</option>
+                  <option value="failed">Failed</option>
+                  <option value="skipped">Skipped</option>
+                </select>
+
+                <select
+                  value={emailTypeFilter}
+                  onChange={(e) => setEmailTypeFilter(e.target.value)}
+                  className="px-3 py-2 bg-surface-container rounded-xl border border-surface-container-high font-heading text-xs uppercase text-on-surface focus:outline-none focus:border-primary-container"
+                >
+                  <option value="">All Types</option>
+                  <option value="welcome">Welcome</option>
+                  <option value="membership_purchase">Membership Purchase</option>
+                  <option value="membership_expiry">Expiry Reminder</option>
+                  <option value="admin_registration">Admin: New Athlete</option>
+                  <option value="admin_purchase">Admin: Purchase Alert</option>
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => fetchEmails(1)}
+                  className="px-3 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface font-heading text-xs uppercase font-bold rounded-xl transition flex items-center justify-center gap-1.5"
+                >
+                  <Filter className="w-3.5 h-3.5" />
+                  <span>Filter</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    fetchEmailStats();
+                    fetchEmails(emailPage);
+                  }}
+                  className="p-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface rounded-xl transition"
+                  title="Refresh Notifications"
+                >
+                  <RefreshCw className={`w-4 h-4 ${emailsLoading ? 'animate-spin' : ''}`} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleScanExpiries}
+                  disabled={scanningExpiries}
+                  className="px-3 py-2 bg-primary-container/10 border border-primary-container/30 hover:bg-primary-container/20 text-primary-container font-heading text-xs uppercase font-bold rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
+                >
+                  {scanningExpiries ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Clock className="w-3.5 h-3.5" />
+                  )}
+                  <span>Run Expiry Scan</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Email Queue Table */}
+            <div className="rounded-2xl bg-surface-container-low border border-surface-container-high overflow-hidden shadow-xl">
+              {emailsLoading ? (
+                <div className="py-20 flex flex-col items-center justify-center gap-3">
+                  <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
+                  <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant">
+                    Fetching Email Queue...
+                  </span>
+                </div>
+              ) : emails.length === 0 ? (
+                <div className="py-16 text-center text-on-surface-variant font-sans text-xs">
+                  No email notifications match the selected criteria.
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left font-sans text-xs">
+                    <thead>
+                      <tr className="border-b border-surface-container-high bg-surface-container font-heading text-[10px] uppercase text-on-surface-variant tracking-wider">
+                        <th className="py-3 px-4">Recipient</th>
+                        <th className="py-3 px-4">Subject &amp; Type</th>
+                        <th className="py-3 px-4">Event Key</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4">Attempts</th>
+                        <th className="py-3 px-4">Timestamp</th>
+                        <th className="py-3 px-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-surface-container-high/50">
+                      {emails.map((item) => (
+                        <tr key={item._id} className="hover:bg-surface-container/50 transition">
+                          <td className="py-3 px-4">
+                            <div className="font-bold text-on-surface">{item.recipient}</div>
+                            {item.recipientName && (
+                              <div className="text-[10px] text-on-surface-variant">{item.recipientName}</div>
+                            )}
+                          </td>
+                          <td className="py-3 px-4">
+                            <div className="font-medium text-on-surface max-w-xs truncate" title={item.subject}>
+                              {item.subject}
+                            </div>
+                            <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[9px] font-heading uppercase font-bold bg-surface-container-high text-on-surface-variant">
+                              {item.notificationType.replace('_', ' ')}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 font-mono text-[11px] text-on-surface-variant">
+                            <span className="px-1.5 py-0.5 rounded bg-surface-container border border-surface-container-high">
+                              {item.eventKey}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold ${
+                                item.status === 'sent'
+                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                  : item.status === 'queued'
+                                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                                  : item.status === 'processing'
+                                  ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30 animate-pulse'
+                                  : item.status === 'failed'
+                                  ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                  : 'bg-surface-container-highest text-on-surface-variant'
+                              }`}
+                            >
+                              {item.status}
+                            </span>
+                            {item.lastError && (
+                              <div className="text-[10px] text-rose-400 mt-1 max-w-[200px] truncate" title={item.lastError}>
+                                {item.lastError}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 font-mono text-on-surface-variant">
+                            {item.attempts}/{item.maxAttempts}
+                          </td>
+                          <td className="py-3 px-4 text-on-surface-variant text-[11px]">
+                            {new Date(item.createdAt).toLocaleString('en-IN', {
+                              timeZone: 'Asia/Kolkata',
+                              dateStyle: 'short',
+                              timeStyle: 'short',
+                            })}
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            {(item.status === 'failed' || item.status === 'skipped') && (
+                              <button
+                                type="button"
+                                onClick={() => handleRetryEmail(item._id)}
+                                disabled={retryingEmailId === item._id}
+                                className="px-2.5 py-1 rounded bg-primary-container/20 hover:bg-primary-container/30 text-primary-container font-heading text-[10px] uppercase font-bold transition inline-flex items-center gap-1 disabled:opacity-50"
+                              >
+                                {retryingEmailId === item._id ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <RefreshCw className="w-3 h-3" />
+                                )}
+                                <span>Retry</span>
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* Pagination Footer */}
+              {emailTotalPages > 1 && (
+                <div className="p-3 border-t border-surface-container-high bg-surface-container flex items-center justify-between text-xs font-sans text-on-surface-variant">
+                  <span>
+                    Page {emailPage} of {emailTotalPages}
+                  </span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      disabled={emailPage <= 1}
+                      onClick={() => fetchEmails(emailPage - 1)}
+                      className="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container-high disabled:opacity-40 transition font-heading text-[10px] uppercase"
+                    >
+                      Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={emailPage >= emailTotalPages}
+                      onClick={() => fetchEmails(emailPage + 1)}
+                      className="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container-high disabled:opacity-40 transition font-heading text-[10px] uppercase"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         )}
 

@@ -12,7 +12,8 @@
     "test:auth": "node src/utils/verifyPhase4.js",
     "test:membership": "node src/utils/verifyPhase5.js",
     "test:payment": "node src/utils/verifyPhase6.js",
-    "test:phase7": "node src/utils/verifyPhase7.js"
+    "test:phase7": "node src/utils/verifyPhase7.js",
+    "test:phase8": "node src/utils/verifyPhase8.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -24,6 +25,7 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.10.1",
+    "nodemailer": "^10.6.1",
     "razorpay": "^2.9.5",
     "resend": "^6.41.0"
   },

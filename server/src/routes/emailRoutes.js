@@ -4,6 +4,8 @@ import {
   getEmailStats,
   retryEmailNotification,
   triggerExpiryScan,
+  getEmailProviderDiagnostics,
+  testEmailProviderConnection,
 } from '../controllers/emailController.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
 
@@ -15,6 +17,8 @@ router.use(adminOnly);
 
 router.get('/', getEmailNotifications);
 router.get('/stats', getEmailStats);
+router.get('/provider', getEmailProviderDiagnostics);
+router.post('/provider/test-connection', testEmailProviderConnection);
 router.post('/:id/retry', retryEmailNotification);
 router.post('/scan-expiries', triggerExpiryScan);
 

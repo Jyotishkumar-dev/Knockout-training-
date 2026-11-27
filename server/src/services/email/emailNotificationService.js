@@ -42,6 +42,9 @@ export const queueNotification = async ({
     // If duplicate key error, email was already queued (idempotency ensured)
     if (err.code === 11000 || (err.message && err.message.includes('E11000'))) {
       const existing = await EmailNotification.findOne({ eventKey });
+      if (existing) {
+        existing.isDuplicate = true;
+      }
       return existing;
     }
     console.error(`[EmailNotificationService] Failed to queue ${notificationType}:`, err.message);

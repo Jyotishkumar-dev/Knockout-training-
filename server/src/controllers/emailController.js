@@ -1,6 +1,10 @@
 import EmailNotification from '../models/EmailNotification.js';
 import { triggerWorkerRun } from '../services/email/emailWorker.js';
 import { runExpiryCheck } from '../jobs/emailScheduler.js';
+import {
+  getProviderDiagnostics,
+  verifyActiveProviderConnection,
+} from '../services/email/emailService.js';
 
 /**
  * Get paginated email notifications with filters and search.
@@ -97,6 +101,7 @@ export const getEmailStats = async (req, res) => {
     res.status(200).json({
       success: true,
       stats,
+      provider: getProviderDiagnostics(),
     });
   } catch (err) {
     console.error('[EmailController] getEmailStats error:', err.message);
@@ -172,6 +177,48 @@ export const triggerExpiryScan = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Failed to trigger expiry scan',
+      error: err.message,
+    });
+  }
+};
+
+/**
+ * Get active email provider diagnostics.
+ * @route GET /api/admin/emails/provider
+ * @access Admin
+ */
+export const getEmailProviderDiagnostics = async (req, res) => {
+  try {
+    const diagnostics = getProviderDiagnostics();
+    res.status(200).json({
+      success: true,
+      diagnostics,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to retrieve email provider diagnostics',
+      error: err.message,
+    });
+  }
+};
+
+/**
+ * Test active provider connection without sending an email.
+ * @route POST /api/admin/emails/provider/test-connection
+ * @access Admin
+ */
+export const testEmailProviderConnection = async (req, res) => {
+  try {
+    const result = await verifyActiveProviderConnection();
+    res.status(200).json({
+      success: true,
+      result,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: 'Provider connection test failed',
       error: err.message,
     });
   }

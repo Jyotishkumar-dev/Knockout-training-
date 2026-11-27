@@ -82,7 +82,7 @@ export const runExpiryCheck = async () => {
           dateKey: dateStr,
         });
 
-        if (notification) {
+        if (notification && !notification.isDuplicate) {
           summary.queued++;
           summary.details.push({
             daysRemaining: days,
@@ -90,6 +90,8 @@ export const runExpiryCheck = async () => {
             membershipId: membership._id.toString(),
             eventKey: notification.eventKey,
           });
+        } else {
+          summary.skipped++;
         }
       }
     }
