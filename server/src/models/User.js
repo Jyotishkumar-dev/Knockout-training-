@@ -43,6 +43,16 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    avatarUrl: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    avatarPublicId: {
+      type: String,
+      default: '',
+      trim: true,
+    },
   },
   {
     timestamps: true,

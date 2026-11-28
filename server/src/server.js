@@ -11,6 +11,7 @@ import membershipRoutes from './routes/membershipRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
+import mediaRoutes from './routes/mediaRoutes.js';
 import { startEmailWorker } from './services/email/emailWorker.js';
 import { startExpiryScheduler } from './jobs/emailScheduler.js';
 
@@ -96,6 +97,8 @@ app.use('/api/memberships', membershipRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/admin/emails', emailRoutes);
+app.use('/api/media', mediaRoutes);
+app.use('/api', mediaRoutes);
 
 // Healthcheck route
 app.get('/api/health', (req, res) => {

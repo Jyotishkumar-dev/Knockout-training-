@@ -16,6 +16,7 @@ import TermsPage from './pages/TermsPage';
 import MemberConductPage from './pages/MemberConductPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import Button from './components/Button';
+import ScrollToTop from './components/ScrollToTop';
 
 function NotFoundPage() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<HomePage />} />

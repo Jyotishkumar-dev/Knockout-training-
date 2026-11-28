@@ -71,8 +71,10 @@ export default function Navbar() {
                 className="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container border border-surface-container-high text-xs hover:border-primary-container transition-colors"
                 title="Open Athlete Dashboard"
               >
-                <div className="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed">
-                  {user.role === 'admin' ? (
+                <div className="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed overflow-hidden border border-surface-container-highest">
+                  {user.avatarUrl ? (
+                    <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                  ) : user.role === 'admin' ? (
                     <Shield className="w-3.5 h-3.5 text-primary-container" />
                   ) : (
                     <User className="w-3.5 h-3.5" />
@@ -168,7 +170,13 @@ export default function Navbar() {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between p-3 rounded bg-surface-container border border-surface-container-high">
                   <div className="flex items-center gap-2.5">
-                    <User className="w-5 h-5 text-primary-container" />
+                    <div className="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed overflow-hidden border border-surface-container-highest">
+                      {user.avatarUrl ? (
+                        <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <User className="w-4 h-4 text-primary-container" />
+                      )}
+                    </div>
                     <span className="font-heading uppercase tracking-wider text-sm font-semibold">
                       {user.name}
                     </span>

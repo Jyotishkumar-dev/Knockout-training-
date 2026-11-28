@@ -46,6 +46,7 @@ export const sendTokenResponse = (res, user, statusCode = 200, message = 'Succes
       email: user.email,
       phone: user.phone,
       role: user.role,
+      avatarUrl: user.avatarUrl || '',
       isActive: user.isActive,
       createdAt: user.createdAt,
     },

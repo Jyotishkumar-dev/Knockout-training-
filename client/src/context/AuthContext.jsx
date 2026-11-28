@@ -76,6 +76,11 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Direct state updater for profile or avatar edits
+  const updateUser = (updatedData) => {
+    setUser((prev) => (prev ? { ...prev, ...updatedData } : null));
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -86,6 +91,7 @@ export const AuthProvider = ({ children }) => {
         register,
         logout,
         checkAuth,
+        updateUser,
       }}
     >
       {children}
