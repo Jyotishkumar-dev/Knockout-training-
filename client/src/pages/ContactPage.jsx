@@ -32,10 +32,10 @@ export default function ContactPage() {
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-on-surface font-bold">
-            CONTACT THE <span className="text-primary-container">ARENA.</span>
+            CONTACT <span className="text-primary-container">OUR TEAM.</span>
           </h1>
           <p className="font-sans text-sm sm:text-base text-on-surface-variant mt-2 max-w-xl mx-auto">
-            Have questions about memberships, combat programs, or personal training? Step forward and speak with our conditioning staff.
+            Have questions about memberships, boxing classes, or personal coaching? Reach out and speak directly with our staff.
           </p>
         </div>
       </section>
@@ -48,13 +48,13 @@ export default function ContactPage() {
             <div className="lg:col-span-5 flex flex-col gap-space-lg">
               <div>
                 <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                  Facility Coordinates
+                  Gym Location
                 </span>
                 <h2 className="font-heading text-3xl uppercase font-bold text-on-surface mt-1">
-                  MAIN HEADQUARTERS
+                  MAIN FACILITY
                 </h2>
                 <p className="font-sans text-sm text-on-surface-variant mt-2">
-                  Stop by our front desk for an unguided look at the rings, iron bays, and contrast recovery suites.
+                  Stop by our front desk for a walkthrough of our boxing ring, lifting floor, and recovery suite.
                 </p>
               </div>
 
@@ -65,7 +65,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-heading text-base uppercase text-on-surface font-semibold">
-                      Arena Address
+                      Gym Address
                     </h3>
                     <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
                       Near SAGE University, Indore, Madhya Pradesh
@@ -79,7 +79,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-heading text-base uppercase text-on-surface font-semibold">
-                      Telephone
+                      Phone
                     </h3>
                     <p className="font-sans text-xs text-on-surface-variant mt-1">
                       +91 98765 43210 / +91 80 2345 6789
@@ -93,7 +93,7 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-heading text-base uppercase text-on-surface font-semibold">
-                      Electronic Mail
+                      Email
                     </h3>
                     <p className="font-sans text-xs text-primary-container mt-1 font-medium break-all sm:break-normal">
                       contact@knockouttraining.com
@@ -107,16 +107,16 @@ export default function ContactPage() {
                   </div>
                   <div className="w-full min-w-0">
                     <h3 className="font-heading text-base uppercase text-on-surface font-semibold">
-                      Hours of Operation
+                      Opening Hours
                     </h3>
                     <div className="mt-2 space-y-1 text-xs text-on-surface-variant font-sans">
                       <div className="flex justify-between gap-2">
-                        <span>Monday - Saturday:</span>
-                        <span className="text-on-surface font-semibold shrink-0">05:00 - 23:00</span>
+                        <span>Monday–Saturday:</span>
+                        <span className="text-on-surface font-semibold shrink-0">5:00 AM – 11:00 PM</span>
                       </div>
                       <div className="flex justify-between gap-2">
                         <span>Sunday:</span>
-                        <span className="text-on-surface font-semibold shrink-0">06:00 - 21:00</span>
+                        <span className="text-on-surface font-semibold shrink-0">6:00 AM – 9:00 PM</span>
                       </div>
                     </div>
                   </div>
@@ -127,23 +127,23 @@ export default function ContactPage() {
             {/* Interactive Contact Form */}
             <div className="lg:col-span-7 bg-surface-container-low p-5 sm:p-space-xl rounded-2xl border border-surface-container-high shadow-2xl">
               <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                Direct Dispatch
+                Get In Touch
               </span>
               <h2 className="font-heading text-3xl uppercase font-bold text-on-surface mt-1 mb-2">
                 SEND A MESSAGE
               </h2>
               <p className="font-sans text-xs text-on-surface-variant mb-6">
-                Fill out the form below. Our athletics director responds within 24 hours.
+                Fill out the form below. Our team replies within 24 hours.
               </p>
 
               {submitted ? (
                 <div className="p-8 rounded-xl bg-surface-container border border-primary-container/40 text-center space-y-4">
                   <CheckCircle2 className="w-12 h-12 text-primary-container mx-auto" />
                   <h3 className="font-heading text-2xl uppercase text-white font-bold">
-                    TRANSMISSION RECEIVED
+                    MESSAGE RECEIVED
                   </h3>
                   <p className="font-sans text-xs text-on-surface-variant max-w-sm mx-auto">
-                    Thank you, {formData.name}. Our arena coordinator will contact you shortly at {formData.email}.
+                    Thank you, {formData.name}. Our team will get back to you shortly at {formData.email}.
                   </p>
                   <Button
                     variant="outline"
@@ -159,7 +159,7 @@ export default function ContactPage() {
                       });
                     }}
                   >
-                    Send Another Transmission
+                    Send Another Message
                   </Button>
                 </div>
               ) : (
@@ -224,7 +224,7 @@ export default function ContactPage() {
                         className="w-full h-12 px-4 rounded bg-surface-container border border-surface-container-high text-on-surface text-sm focus:outline-none focus:border-primary-container font-sans"
                       >
                         <option value="Membership Inquiry">Membership Inquiry</option>
-                        <option value="Arena Walkthrough Tour">Arena Walkthrough Tour</option>
+                        <option value="Gym Walkthrough Tour">Gym Walkthrough Tour</option>
                         <option value="1-on-1 Personal Coaching">1-on-1 Personal Coaching</option>
                         <option value="Corporate / Team Bookings">Corporate / Team Bookings</option>
                       </select>
@@ -254,7 +254,7 @@ export default function ContactPage() {
                     className="w-full flex items-center justify-center gap-2"
                   >
                     <Send className="w-5 h-5" />
-                    <span>Dispatch Transmission</span>
+                    <span>Send Message</span>
                   </Button>
                 </form>
               )}

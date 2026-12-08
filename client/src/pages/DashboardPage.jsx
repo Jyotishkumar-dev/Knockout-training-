@@ -112,7 +112,7 @@ export default function DashboardPage() {
         phone: profilePhone,
       });
       if (res.data?.success) {
-        setProfileSuccess('Profile credentials successfully updated.');
+        setProfileSuccess('Profile updated successfully.');
         // Refresh session
         window.location.reload();
       }
@@ -174,7 +174,7 @@ export default function DashboardPage() {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-heading text-xs uppercase tracking-wider text-primary-container font-bold">
-                  {user?.role === 'admin' ? 'Arena Commander' : 'Registered Athlete'}
+                  {user?.role === 'admin' ? 'Admin' : 'Member'}
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-heading uppercase font-semibold">
                   Member since {user?.createdAt ? new Date(user.createdAt).getFullYear() : '2026'}
@@ -233,7 +233,7 @@ export default function DashboardPage() {
           <div className="py-20 flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
             <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant">
-              Synchronizing Athlete Records...
+              Loading your dashboard...
             </span>
           </div>
         )}
@@ -261,10 +261,10 @@ export default function DashboardPage() {
                           </span>
                         </div>
                         <h2 className="font-heading text-2xl sm:text-3xl uppercase font-bold text-on-surface">
-                          {currentMembership.plan?.name} Protocol
+                          {currentMembership.plan?.name} Plan
                         </h2>
                         <p className="font-sans text-xs text-on-surface-variant mt-1 max-w-xl">
-                          Unlimited access to all heavy bag rows, sparring arena, Olympic power racks, and athlete cryo recovery facilities.
+                          Full gym access including heavy bags, boxing ring, strength racks, and recovery zone during club hours.
                         </p>
 
                         <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs font-sans">
@@ -379,7 +379,7 @@ export default function DashboardPage() {
                       {user?.role || 'User'}
                     </h3>
                     <p className="font-sans text-[11px] text-on-surface-variant mt-1">
-                      Role verified in MongoDB
+                      Verified account status
                     </p>
                   </div>
                 </div>
@@ -730,7 +730,7 @@ export default function DashboardPage() {
 
                     <div>
                       <label className="block text-on-surface-variant font-heading uppercase tracking-wider text-[10px] mb-1">
-                        Email Address (Immutable)
+                        Email Address
                       </label>
                       <input
                         type="email"
@@ -739,7 +739,7 @@ export default function DashboardPage() {
                         className="w-full h-11 px-3 rounded bg-surface-container-lowest text-on-surface-variant/70 border border-surface-container-high cursor-not-allowed"
                       />
                       <span className="text-[10px] text-on-surface-variant opacity-60 mt-1 block">
-                        Account email is locked to prevent session hijacking.
+                        Email cannot be changed directly. Contact support for help.
                       </span>
                     </div>
 
@@ -758,7 +758,7 @@ export default function DashboardPage() {
 
                     <div>
                       <label className="block text-on-surface-variant font-heading uppercase tracking-wider text-[10px] mb-1">
-                        Assigned Role (Server Authoritative)
+                        Account Role
                       </label>
                       <input
                         type="text"

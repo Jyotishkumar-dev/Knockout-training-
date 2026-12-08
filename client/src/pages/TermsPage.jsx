@@ -81,8 +81,8 @@ export default function TermsPage() {
               Confirm final cancellation notice periods and medical freeze provisions.
             </div>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
-              <li><strong>Renewals:</strong> Athletes may purchase renewals at any time. When an active membership exists, renewal terms queue to commence seamlessly from the active expiration date without overlapping.</li>
-              <li><strong>Refunds:</strong> Payments are generally non-refundable once facility access has been utilized. Refund exceptions due to prolonged medical incapacitation require management review and physician documentation.</li>
+              <li><strong>Renewals:</strong> Members may purchase renewals at any time. If you already have an active plan, the new term starts automatically after your current expiry date without overlap.</li>
+              <li><strong>7-Day Refund Guarantee:</strong> First-time members are covered by our 7-Day Full Guarantee for a 100% refund within 7 days of joining. After the 7-day period, payments are generally non-refundable once facility access has been used, except for documented medical reasons reviewed by management.</li>
             </ul>
           </section>
 

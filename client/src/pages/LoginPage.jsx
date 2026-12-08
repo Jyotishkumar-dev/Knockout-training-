@@ -55,10 +55,10 @@ export default function LoginPage() {
         <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
           <Logo showTagline={false} />
           <h1 className="font-heading text-2xl sm:text-3xl uppercase font-bold text-on-surface mt-5 sm:mt-6">
-            ATHLETE LOGIN
+            MEMBER LOGIN
           </h1>
           <p className="font-sans text-xs text-on-surface-variant mt-1">
-            Access your membership status, training passes &amp; records
+            Sign in to view your membership, receipts, and profile
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export default function LoginPage() {
               className="rounded bg-surface-container border-surface-container-high text-primary-container focus:ring-0 w-4 h-4"
             />
             <label htmlFor="remember" className="text-xs text-on-surface-variant font-sans cursor-pointer">
-              Remember my session
+              Remember me
             </label>
           </div>
 
@@ -137,12 +137,12 @@ export default function LoginPage() {
             {submitting ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
-                <span>Authenticating...</span>
+                <span>Signing In...</span>
               </>
             ) : (
               <>
                 <LogIn className="w-5 h-5" />
-                <span>Enter The Arena</span>
+                <span>Sign In</span>
               </>
             )}
           </Button>
@@ -150,7 +150,7 @@ export default function LoginPage() {
 
         <div className="mt-6 pt-6 border-t border-surface-container-high text-center">
           <p className="font-sans text-xs text-on-surface-variant">
-            Don't have an athlete account?{' '}
+            New to Knockout Training?{' '}
             <Link
               to="/register"
               className="font-heading text-sm uppercase tracking-wider text-primary font-bold hover:underline ml-1"

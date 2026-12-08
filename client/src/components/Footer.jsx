@@ -30,9 +30,8 @@ export default function Footer() {
             <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-space-md min-w-0">
               <Logo />
               <p className="font-sans text-sm text-on-surface-variant max-w-sm leading-relaxed">
-                Championship-grade athletic conditioning, elite combat sports, and
-                relentless dedication to human performance. Forged in grit,
-                refined in power.
+                Championship-grade boxing, combat sports, and strength
+                conditioning built on discipline, consistency, and real coaching.
               </p>
               {/* Athletic Badges */}
               <div className="flex items-center gap-space-md mt-space-xs">
@@ -104,12 +103,12 @@ export default function Footer() {
               </span>
               <div className="flex flex-col gap-space-xs font-sans text-xs text-on-surface-variant">
                 <div className="flex justify-between gap-2 py-1.5 border-b border-surface-container-highest/40">
-                  <span className="font-semibold text-on-surface">Monday - Saturday:</span>
-                  <span className="shrink-0">05:00 - 23:00</span>
+                  <span className="font-semibold text-on-surface">Monday–Saturday:</span>
+                  <span className="shrink-0">5:00 AM – 11:00 PM</span>
                 </div>
                 <div className="flex justify-between gap-2 py-1.5 border-b border-surface-container-highest/40">
                   <span className="font-semibold text-on-surface">Sunday:</span>
-                  <span className="shrink-0">06:00 - 21:00</span>
+                  <span className="shrink-0">6:00 AM – 9:00 PM</span>
                 </div>
                 <div className="mt-space-sm pt-space-xs">
                   <p className="text-on-surface font-semibold">Main Facility &amp; Rings</p>
@@ -122,16 +121,16 @@ export default function Footer() {
             {/* Newsletter Column */}
             <div className="sm:col-span-2 lg:col-span-3 flex flex-col gap-space-md min-w-0">
               <span className="font-heading text-lg uppercase text-on-surface tracking-wider font-bold">
-                The Inner Ring
+                Gym Updates
               </span>
               <p className="font-sans text-xs text-on-surface-variant leading-relaxed">
-                Receive exclusive fight card schedules, training masterclasses, and facility announcements.
+                Get sparring schedules, training workshops, and gym announcements straight to your inbox.
               </p>
 
               {subscribed ? (
                 <div className="flex items-center gap-2 p-3 bg-surface-container-high rounded-xl border border-primary-container/40 text-xs text-primary-fixed">
                   <CheckCircle2 className="w-4 h-4 text-primary-container shrink-0" />
-                  <span>You are registered for The Inner Ring updates.</span>
+                  <span>You are subscribed to Knockout Training updates.</span>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex flex-col gap-space-xs">
@@ -153,7 +152,7 @@ export default function Footer() {
                     </button>
                   </div>
                   <span className="font-heading text-[10px] uppercase text-on-surface-variant opacity-70">
-                    Zero spam. Championship discipline only.
+                    Zero spam. Training updates only.
                   </span>
                 </form>
               )}

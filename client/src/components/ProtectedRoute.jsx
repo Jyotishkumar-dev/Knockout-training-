@@ -12,7 +12,7 @@ export default function ProtectedRoute({ children, requireAdmin = false }) {
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
         <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
         <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant">
-          Authenticating Arena Session...
+          Checking your session...
         </span>
       </div>
     );
@@ -31,17 +31,17 @@ export default function ProtectedRoute({ children, requireAdmin = false }) {
           <ShieldAlert className="w-8 h-8" />
         </div>
         <h1 className="font-heading text-2xl uppercase font-bold text-on-surface mb-2">
-          Restricted Arena Command
+          Admin Access Required
         </h1>
         <p className="font-sans text-xs text-on-surface-variant leading-relaxed mb-6">
-          Access to this terminal requires verified administrative privileges. Your authenticated account (<strong>{user.email}</strong>) does not have authorization to view this resource.
+          This page is restricted to administrators. Your account (<strong>{user.email}</strong>) does not have permission to view it.
         </p>
         <div className="flex gap-4">
           <Link
             to="/dashboard"
             className="px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-colors"
           >
-            My Athlete Dashboard
+            Back to My Dashboard
           </Link>
           <Link
             to="/"

@@ -37,9 +37,9 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
               <li><strong>Personal Identity:</strong> Your full name and chosen profile display name.</li>
-              <li><strong>Contact Information:</strong> Email address and verified mobile phone number for arena check-in and membership notifications.</li>
-              <li><strong>Authentication Credentials:</strong> Password (cryptographically secured and hashed via bcrypt before database storage).</li>
-              <li><strong>Membership & Order Records:</strong> Plan selections, order timestamps, transaction status, and start/expiry dates.</li>
+              <li><strong>Contact Information:</strong> Email address and phone number for gym check-in and membership updates.</li>
+              <li><strong>Account Password:</strong> Stored securely using industry-standard one-way encryption before database storage.</li>
+              <li><strong>Membership &amp; Order Records:</strong> Plan selections, order timestamps, payment status, and start/expiry dates.</li>
             </ul>
           </section>
 
@@ -50,12 +50,12 @@ export default function PrivacyPolicyPage() {
               2. Payment Processing Through Razorpay
             </h2>
             <p className="mb-3">
-              We prioritize financial security. All payment card, UPI, and net banking transactions are processed through <strong>Razorpay Standard Checkout</strong>.
+              We prioritize payment security. All card, UPI, and net banking transactions are processed through <strong>Razorpay Checkout</strong>.
             </p>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
-              <li>Knockout Training <strong>never</strong> stores, accesses, or processes raw credit/debit card numbers, CVVs, or bank account PINs on our servers.</li>
-              <li>Our backend only receives cryptographic gateway order tokens, transaction reference IDs (`pay_...`), and payment verification signatures.</li>
-              <li>Transactions are transmitted via TLS 1.3 encryption directly between your client browser and Razorpay's PCI-DSS Level 1 certified infrastructure.</li>
+              <li>Knockout Training <strong>never</strong> stores, accesses, or processes raw credit/debit card numbers, CVVs, or bank PINs on our servers.</li>
+              <li>We only store payment order tokens, transaction reference IDs, and payment confirmation status.</li>
+              <li>Transactions are encrypted directly between your browser and Razorpay&apos;s PCI-DSS Level 1 certified checkout infrastructure.</li>
             </ul>
           </section>
 
@@ -65,12 +65,12 @@ export default function PrivacyPolicyPage() {
               <Eye className="w-5 h-5 text-primary-container" />
               3. How We Use Your Information
             </h2>
-            <p className="mb-3">Your data is utilized strictly for athletic facility operations:</p>
+            <p className="mb-3">Your information is used strictly to operate your gym membership:</p>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
-              <li>Authenticating your session via secure, HTTP-only JWT cookies.</li>
-              <li>Managing membership lifecycles and validating entry at gym facilities.</li>
-              <li>Sending automated order receipts, renewal reminders, and safety updates.</li>
-              <li>Preventing unauthorized account access, fraudulent order creation, and abuse.</li>
+              <li>Keeping your account signed in securely with protected session cookies.</li>
+              <li>Managing active memberships and verifying access at the front desk.</li>
+              <li>Sending order confirmations, renewal reminders, and gym updates.</li>
+              <li>Preventing unauthorized account access and payment fraud.</li>
             </ul>
           </section>
 
@@ -78,10 +78,10 @@ export default function PrivacyPolicyPage() {
           <section className="p-space-lg rounded-xl bg-surface-container-low border border-surface-container-high/60">
             <h2 className="font-heading text-xl uppercase font-bold text-on-surface mb-3 flex items-center gap-2">
               <Database className="w-5 h-5 text-primary-container" />
-              4. Data Retention & Security
+              4. Data Retention &amp; Security
             </h2>
             <p>
-              Your personal information is retained in MongoDB Atlas with automated encryption at rest and in transit. We maintain membership and financial order logs as required for accounting, tax, and athletic liability compliance. We do not sell, rent, or trade your personal information to third-party marketing entities.
+              Your account details are stored in a secured cloud database with encryption at rest and in transit. We retain membership and order records as needed for accounting, tax, and gym operations. We never sell, rent, or trade your personal information to third-party marketers.
             </p>
           </section>
 
@@ -89,15 +89,15 @@ export default function PrivacyPolicyPage() {
           <section className="p-space-lg rounded-xl bg-surface-container-low border border-surface-container-high/60">
             <h2 className="font-heading text-xl uppercase font-bold text-on-surface mb-3 flex items-center gap-2">
               <Mail className="w-5 h-5 text-primary-container" />
-              5. User Rights & Contact
+              5. User Rights &amp; Contact
             </h2>
             <p className="mb-3">
-              You retain the right to inspect your account details, request profile corrections, or request account deactivation through your Athlete Dashboard.
+              You can view your account details and update your profile anytime from your Member Dashboard, or request account changes through gym staff.
             </p>
             <p>
-              For privacy-related inquiries, contact our conditioning compliance team at{' '}
+              For privacy-related questions, email our support team at{' '}
               <span className="text-primary-container font-semibold">privacy@knockouttraining.com</span>{' '}
-              or speak directly with facility administration.
+              or speak directly with front desk management.
             </p>
           </section>
         </div>

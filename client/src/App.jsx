@@ -25,13 +25,13 @@ function NotFoundPage() {
         404
       </span>
       <h2 className="font-heading text-2xl md:text-3xl uppercase font-bold text-on-surface mt-2 mb-3">
-        OUT OF BOUNDS
+        PAGE NOT FOUND
       </h2>
       <p className="font-sans text-sm text-on-surface-variant max-w-md mb-6">
-        The canvas you are trying to step onto doesn't exist or has moved. Return to the main training floor.
+        The page you&apos;re looking for doesn&apos;t exist or has moved.
       </p>
       <Button to="/" variant="primary" size="md">
-        Back to Arena Home
+        Back to Home
       </Button>
     </div>
   );

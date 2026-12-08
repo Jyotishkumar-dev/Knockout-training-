@@ -458,15 +458,15 @@ export default function AdminDashboardPage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container font-heading text-[10px] uppercase font-bold tracking-wider">
-                  Admin Command Center
+                  Admin Portal
                 </span>
                 <span className="text-[10px] text-emerald-400 font-heading uppercase font-bold flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Live MongoDB Atlas
+                  System Online
                 </span>
               </div>
               <h1 className="font-heading text-xl sm:text-2xl md:text-3xl uppercase font-bold text-on-surface mt-1">
-                Arena Management Console
+                Gym Management
               </h1>
             </div>
           </div>
@@ -549,7 +549,7 @@ export default function AdminDashboardPage() {
               <div className="py-20 flex flex-col items-center justify-center gap-3">
                 <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
                 <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant">
-                  Computing Live MongoDB Aggregates...
+                  Loading Gym Overview...
                 </span>
               </div>
             ) : (
@@ -636,7 +636,7 @@ export default function AdminDashboardPage() {
                       {overview?.paidOrders || 0}
                     </h2>
                     <span className="text-[10px] text-on-surface-variant font-sans mt-1 block">
-                      Cryptographically verified & captured
+                      Verified &amp; captured payments
                     </span>
                   </div>
 
@@ -673,7 +673,7 @@ export default function AdminDashboardPage() {
                 <div className="p-4 sm:p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
                   <div>
                     <h3 className="font-heading text-lg uppercase font-bold text-on-surface">
-                      Arena Operating Directives
+                      Quick Actions
                     </h3>
                     <p className="font-sans text-xs text-on-surface-variant mt-1">
                       Manage athlete accounts, monitor incoming Razorpay transactions, and inspect training tier pricing.
@@ -941,7 +941,7 @@ export default function AdminDashboardPage() {
                         {p.name}
                       </h4>
                       <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
-                        {p.description || 'Standard facility training protocol.'}
+                        {p.description || 'Standard gym membership plan.'}
                       </p>
 
                       <div className="my-4 py-3 border-y border-surface-container-high flex items-baseline gap-1">
@@ -1554,7 +1554,7 @@ export default function AdminDashboardPage() {
                   {emailStats.sent}
                 </div>
                 <span className="text-[10px] text-emerald-400/80 mt-1 block">
-                  Confirmed provider transmissions
+                  Delivered emails
                 </span>
               </div>
 
@@ -1567,7 +1567,7 @@ export default function AdminDashboardPage() {
                   {emailStats.queued + emailStats.processing}
                 </div>
                 <span className="text-[10px] text-amber-400/80 mt-1 block">
-                  Pending asynchronous dispatch
+                  Queued emails
                 </span>
               </div>
 
@@ -1909,7 +1909,7 @@ export default function AdminDashboardPage() {
               <div className="p-3.5 rounded-xl bg-surface-container border border-surface-container-high flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                   <span className="font-heading font-bold uppercase text-on-surface block">
-                    Authentication Protocol
+                    Account Security
                   </span>
                   <span className="text-on-surface-variant text-[11px]">
                     JSON Web Tokens &bull; Secure HTTP-only Cookie
@@ -1926,7 +1926,7 @@ export default function AdminDashboardPage() {
                     Database Host
                   </span>
                   <span className="text-on-surface-variant text-[11px]">
-                    MongoDB Atlas Sharded Cluster
+                    Cloud Database
                   </span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold shrink-0">

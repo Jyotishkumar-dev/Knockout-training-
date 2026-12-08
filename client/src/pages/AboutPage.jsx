@@ -64,9 +64,9 @@ const trainers = [
   },
   {
     name: 'Damon Cross',
-    role: 'Head of Biometrics & Recovery Science',
+    role: 'Head of Conditioning & Recovery',
     credentials: 'FMS Certified & Elite Human Performance Specialist',
-    desc: 'Designs VO2 max protocols, metabolic conditioning, and cold immersion adaptation cycles for combat endurance.',
+    desc: 'Designs VO2 max conditioning sessions, metabolic circuits, and cold immersion recovery routines for combat endurance.',
     image: '/images/gym/trainers/damon-cross.webp'
   }
 ];
@@ -86,7 +86,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-space-sm mb-space-md">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse" />
               <span className="font-heading text-xs uppercase tracking-widest text-primary font-semibold">
-                Est. 2014 &bull; Central Compound
+                Est. 2014 &bull; Indore Facility
               </span>
             </div>
 
@@ -95,7 +95,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="font-sans text-sm sm:text-lg md:text-xl text-tertiary-fixed max-w-2xl leading-relaxed">
-              Founded on the principles of iron, relentless grit, and uncompromised athletic science. We built an unapologetic arena for those who refuse complacency and choose to conquer their limits daily.
+              Built on heavy weights, consistent coaching, and disciplined training. Whether you are walking into a gym for the first time or preparing to fight, we help you conquer your limits every day.
             </p>
 
             {/* Metric Stat Strip */}
@@ -156,15 +156,15 @@ export default function AboutPage() {
               </div>
 
               <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl uppercase text-on-surface tracking-wide font-bold leading-tight">
-                FROM A TWO-CAR GARAGE TO A 25,000 SQ FT CATHEDRAL
+                FROM A TWO-CAR GARAGE TO A 25,000 SQ FT TRAINING FLOOR
               </h2>
 
               <p className="font-sans text-sm sm:text-base text-tertiary-fixed leading-relaxed">
-                In 2014, Knockout Training opened inside a grease-stained auto garage equipped with two dented squat stands, a taped-together heavy bag, and an unyielding commitment to physical mastery. We weren&apos;t seeking mass-market appeal; we sought fighters, powerlifters, and athletes who took pride in calloused hands and blood-and-sweat grit.
+                In 2014, Knockout Training started in a simple two-car garage with two squat stands, a taped heavy bag, and a commitment to serious work. We didn&apos;t chase flashy shortcuts—we built a gym for people who respect effort and consistency.
               </p>
 
               <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
-                Over a decade later, our facility has grown into a multi-discipline compound spanning Olympic powerlifting platforms, high-contrast boxing rings, biomechanical testing labs, and recovery hydrotherapy suites. Our location grew; our ethos remained unshakeable.
+                Over a decade later, our facility spans Olympic powerlifting platforms, a 20ft boxing ring, conditioning turf, and cold recovery suites. Our space grew, and our standard stayed the same.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 sm:gap-space-lg pt-space-sm">
@@ -227,7 +227,7 @@ export default function AboutPage() {
               &ldquo;To forge physical resilience, unshakeable mental fortitude, and peak athletic longevity for every individual who steps through our doors.&rdquo;
             </blockquote>
             <span className="font-sans text-xs text-on-surface-variant mt-2 uppercase tracking-widest font-semibold">
-              Knockout Training Manifesto &bull; Central Compound
+              The Knockout Training Standard
             </span>
           </div>
         </div>
@@ -294,7 +294,7 @@ export default function AboutPage() {
                   Elite Sports Science
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  We blend old-school pugilistic grit with heart-rate zone tracking, velocity-based powerlifting, and cold shock protein activation.
+                  We combine classic boxing discipline with heart-rate tracking, velocity-based lifting, and structured recovery cycles.
                 </p>
               </div>
               <div className="mt-space-md pt-space-xs text-[11px] font-heading uppercase text-primary-container tracking-wider">
@@ -330,14 +330,14 @@ export default function AboutPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-2xl">
             <div>
               <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                03 / THE COMPOUND
+                03 / THE FACILITY
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl uppercase text-on-surface tracking-wide font-bold mt-1">
                 ELITE FACILITIES SHOWCASE
               </h2>
             </div>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-md leading-relaxed">
-              Every square inch designed for athletic excellence. From heavy iron platforms to restorative hydrotherapy suites.
+              Every zone is designed for focused training—from heavy lifting platforms to boxing rings and recovery suites.
             </p>
           </div>
 
@@ -387,7 +387,7 @@ export default function AboutPage() {
               MASTER TRAINING STAFF
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant mt-space-xs leading-relaxed">
-              Every Knockout coach carries national-level competition credentials and certified sports science accreditations. No generic fitness interns.
+              Every Knockout coach brings competitive ring experience and certified strength training credentials—so beginners learn safely and athletes push further.
             </p>
           </div>
 
@@ -440,13 +440,13 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             <div className="lg:col-span-5 flex flex-col gap-space-md">
               <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                05 / CENTRAL FACILITY
+                05 / OUR LOCATION
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl uppercase text-on-surface tracking-wide font-bold">
-                THE COMPOUND GROUNDS
+                VISIT OUR INDORE FACILITY
               </h2>
               <p className="font-sans text-sm sm:text-base text-tertiary-fixed leading-relaxed">
-                Positioned near SAGE University in Indore, our compound operates across two levels of relentless conditioning space, secure parking, and athlete regeneration lounges.
+                Positioned near SAGE University in Indore, our gym operates across two floors of dedicated boxing and strength space, secure parking, and member recovery lounges.
               </p>
 
               <div className="space-y-space-sm pt-space-sm font-sans text-sm text-on-surface">
@@ -456,7 +456,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-space-sm">
                   <Clock className="w-5 h-5 text-primary-container shrink-0" />
-                  <span>Monday - Saturday: 05:00 - 23:00 &bull; Sunday: 06:00 - 21:00</span>
+                  <span>Monday–Saturday: 5:00 AM – 11:00 PM &bull; Sunday: 6:00 AM – 9:00 PM</span>
                 </div>
                 <div className="flex items-center gap-space-sm">
                   <Mail className="w-5 h-5 text-primary-container shrink-0" />
@@ -469,13 +469,13 @@ export default function AboutPage() {
                   to="/contact"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-space-xl py-3.5 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all shadow-[0_0_20px_rgba(227,27,35,0.4)]"
                 >
-                  <span>Book In-Person Facility Tour</span>
+                  <span>Book a Facility Tour</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </div>
 
-            {/* Compound Visual / Arena Interior Representation */}
+            {/* Facility Visual */}
             <div className="lg:col-span-7">
               <div className="w-full h-72 sm:h-96 bg-surface-container rounded-2xl shadow-2xl relative overflow-hidden flex items-end p-5 sm:p-space-lg border border-surface-container-high/60">
                 <img
@@ -486,13 +486,13 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                 <div className="relative z-10 flex flex-col gap-1">
                   <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                    Live Arena Status
+                    Open 7 Days a Week
                   </span>
                   <h4 className="font-heading text-xl uppercase text-on-surface font-bold">
-                    Main Arena Open 7 Days / Week
+                    Main Training Floor &amp; 20ft Boxing Ring
                   </h4>
                   <p className="font-sans text-xs text-on-surface-variant">
-                    Ring sparring sessions scheduled daily. Biometric card key access for active members.
+                    Coach-led sparring sessions held daily. Keycard check-in for active members.
                   </p>
                 </div>
               </div>
@@ -529,7 +529,7 @@ export default function AboutPage() {
                 to="/contact"
                 className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 bg-surface-container-highest text-on-surface font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
               >
-                Schedule Private Arena Tour
+                Schedule a Gym Tour
               </Link>
             </div>
           </div>

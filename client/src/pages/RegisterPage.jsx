@@ -50,10 +50,10 @@ export default function RegisterPage() {
         <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
           <Logo showTagline={false} />
           <h1 className="font-heading text-2xl sm:text-3xl uppercase font-bold text-on-surface mt-5 sm:mt-6">
-            ATHLETE REGISTRATION
+            CREATE ACCOUNT
           </h1>
           <p className="font-sans text-xs text-on-surface-variant mt-1">
-            Create your account to unlock memberships &amp; arena facilities
+            Sign up to choose a membership plan and access the gym
           </p>
         </div>
 
@@ -160,11 +160,11 @@ export default function RegisterPage() {
               {submitting ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Enrolling Athlete...</span>
+                  <span>Creating Account...</span>
                 </>
               ) : (
                 <>
-                  <span>Create Athlete Account</span>
+                  <span>Create Account</span>
                   <ArrowRight className="w-5 h-5" />
                 </>
               )}
@@ -174,7 +174,7 @@ export default function RegisterPage() {
 
         <div className="mt-6 pt-6 border-t border-surface-container-high text-center">
           <p className="font-sans text-xs text-on-surface-variant">
-            Already registered with Knockout Training?{' '}
+            Already have an account?{' '}
             <Link
               to="/login"
               className="font-heading text-sm uppercase tracking-wider text-primary font-bold hover:underline ml-1"

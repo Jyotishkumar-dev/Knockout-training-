@@ -20,91 +20,91 @@ const programsList = [
     id: 'strength',
     category: 'strength',
     title: 'Strength Training',
-    subtitle: 'Compound Barbell Force & Power Development',
+    subtitle: 'Barbell Force & Muscle Development',
     image: '/images/gym/programs/program-iron-hypertrophy.webp',
     alt: 'Athlete performing heavy barbell back squat in dark gym',
     badge: 'Heavy Calibrated Steel',
     duration: '60 - 75 MIN',
     intensity: 'High / Extreme',
-    desc: 'Periodized barbell programming focused on maximal force production across squat, bench, and deadlift. Built for raw structural density, neural drive, and progressive overload.',
+    desc: 'Structured barbell programming focused on building real strength across squat, bench press, and deadlift. Built for lasting power, proper form, and steady progression.',
     focusPoints: [
-      'Velocity-Based Barbell Tracking',
-      'Posterior Chain & Kinetic Power Transfer',
-      'Advanced Biomechanical Video Screening',
-      'CNS Fatigue Management & Deload Cycles'
+      'Barbell Technique & Speed Tracking',
+      'Posterior Chain & Lower-Body Power',
+      'Form Screening & Lifting Coaching',
+      'Smart Recovery & Deload Weeks'
     ],
-    idealFor: 'Powerlifters, strength athletes, and combat competitors seeking pure explosive kinetic mass.'
+    idealFor: 'Powerlifters, strength athletes, and beginners building a strong barbell foundation.'
   },
   {
     id: 'boxing',
     category: 'boxing',
     title: 'Boxing Fundamentals & Ring Tactics',
-    subtitle: 'Pugilistic Mechanics, Defense & Kinetic Chains',
+    subtitle: 'Striking Mechanics, Defense & Conditioning',
     image: '/images/gym/programs/program-boxing-fundamentals.webp',
     alt: 'Athletes working with heavy dumbbells and cable machines',
-    badge: 'Championship Ring Standard',
+    badge: '20ft Ring Standard',
     duration: '60 MIN',
-    intensity: 'High Kinetic',
-    desc: 'Master the science of the sweet science. Footwork angles, defensive head movement, heavy bag combinations, and mitt drills taught by seasoned corner-men and professional fighters.',
+    intensity: 'High Energy',
+    desc: 'Master boxing fundamentals from the ground up. Learn footwork, defensive head movement, heavy bag combinations, and pad drills coached by experienced fighters.',
     focusPoints: [
-      'Stance Transition, Angles & Lateral Pivot Geometry',
-      'Punch Velocity, Kinetic Chain Impact & Recovery',
-      'Slipping, Rolling & Counter-Punching Trajectories',
-      'Technical Sparring Under Regulated Corner Supervision'
+      'Stance, Balance & Clean Footwork Angles',
+      'Punch Speed, Power & Guard Recovery',
+      'Slipping, Rolling & Counter-Punching Drills',
+      'Coach-Supervised Technical Sparring'
     ],
-    idealFor: 'Aspiring fighters, tactical athletes, and anyone demanding high-level boxing technical competence.'
+    idealFor: 'First-time boxers, fitness athletes, and anyone serious about sharp boxing technique.'
   },
   {
     id: 'conditioning',
     category: 'conditioning',
     title: 'High-Intensity Conditioning',
-    subtitle: 'Anaerobic Threshold & Engine Building',
+    subtitle: 'Endurance, Speed & Stamina Training',
     image: '/images/gym/programs/program-metabolic-conditioning.webp',
     alt: 'Athletic training floor with heavy battle ropes and air bikes',
-    badge: 'Metabolic Peak Output',
+    badge: 'High-Output Conditioning',
     duration: '45 MIN',
     intensity: 'Maximum Effort',
-    desc: 'Curved runners, Concept2 rowers, assault bikes, heavy battle ropes, and prowler sleds arranged in ruthless interval protocols. Shatter your VO2 max ceiling and forge mental stamina.',
+    desc: 'Curved treadmills, Concept2 rowers, assault bikes, battle ropes, and sled pushes built into focused interval sessions to raise your endurance and mental grit.',
     focusPoints: [
-      'Heart Rate Zone 4/5 Interval Thresholds',
-      'Lactate Clearance & Fast-Twitch Energy Systems',
-      'Sled Pushes, Battle Ropes & Assault Ergometers',
-      'Biometric Telemetry Telemetry Monitoring'
+      'Heart-Rate Zone 4/5 Interval Training',
+      'Explosive Sprint & Endurance Capacity',
+      'Sled Pushes, Battle Ropes & Assault Bikes',
+      'Heart-Rate & Conditioning Tracking'
     ],
-    idealFor: 'Athletes wanting an unbreakable gas tank and relentless physical endurance under pressure.'
+    idealFor: 'Athletes wanting better stamina, conditioning, and work capacity under fatigue.'
   },
   {
     id: 'sparring',
     category: 'boxing',
     title: 'Championship Camp Sparring',
-    subtitle: 'Full-Gear Tactical Arena Simulation',
+    subtitle: 'Controlled Ring Sparring Sessions',
     image: '/images/gym/programs/program-championship-camp.webp',
     alt: 'Master combat conditioning coach coaching a fighter 1-on-1 with focus mitts',
-    badge: 'Pro Fight Camp Tier',
+    badge: 'Advanced Fight Prep',
     duration: '75 MIN',
     intensity: 'Combat Live',
-    desc: 'Controlled, full-gear sparring inside the elevated 20ft championship ring. Corner-men call tactical adjustments in real-time, analyzing timing, distance management, and ring control.',
+    desc: 'Controlled, full-gear sparring inside our elevated 20ft boxing ring. Coaches call real-time tactical adjustments on timing, distance control, and ring awareness.',
     focusPoints: [
-      '16oz Glove & Full Headgear Protocol Required',
-      'Referee & Head Coach Controlled Ring Environment',
+      '16oz Gloves & Full Headgear Required',
+      'Coach & Referee Supervised Ring Rounds',
       'Live Round Clock (3 Min Work / 1 Min Rest)',
-      'Biometric Telemetry Post-Fight Debrief'
+      'Post-Sparring Coach Feedback'
     ],
-    idealFor: 'Advanced competitors, amateur tournament fighters, and experienced combat athletes.'
+    idealFor: 'Experienced boxers, amateur tournament competitors, and advanced gym members.'
   }
 ];
 
 const scheduleData = {
   Mon: [
     { time: '06:00 - 07:15', title: 'Heavy Barbell Strength', coach: 'Sarah Jenkins', room: 'Strength Zone', spots: '4 spots left', category: 'strength' },
-    { time: '08:00 - 09:00', title: 'Boxing Strike Mechanics', coach: 'Viktor Kovalev', room: 'Combat Arena', spots: '2 spots left', category: 'boxing' },
+    { time: '08:00 - 09:00', title: 'Boxing Strike Mechanics', coach: 'Viktor Kovalev', room: 'Boxing Floor', spots: '2 spots left', category: 'boxing' },
     { time: '17:30 - 18:15', title: 'Metabolic Conditioning', coach: 'Damon Cross', room: 'Turf Track', spots: 'Filling Fast', category: 'conditioning' },
     { time: '19:00 - 20:15', title: 'Technical Ring Sparring', coach: 'Viktor Kovalev', room: 'Ring 1', spots: 'Members Only', category: 'boxing' },
   ],
   Tue: [
-    { time: '06:30 - 07:30', title: 'VO2 Max Engine Protocol', coach: 'Damon Cross', room: 'Turf Track', spots: '5 spots left', category: 'conditioning' },
-    { time: '09:00 - 10:15', title: 'Hypertrophy & Kinetic Drive', coach: 'Sarah Jenkins', room: 'Strength Zone', spots: 'Available', category: 'strength' },
-    { time: '18:00 - 19:00', title: 'Focus Mitt Combos & Angles', coach: 'Viktor Kovalev', room: 'Combat Arena', spots: '1 spot left', category: 'boxing' },
+    { time: '06:30 - 07:30', title: 'VO2 Max Conditioning', coach: 'Damon Cross', room: 'Turf Track', spots: '5 spots left', category: 'conditioning' },
+    { time: '09:00 - 10:15', title: 'Hypertrophy & Strength', coach: 'Sarah Jenkins', room: 'Strength Zone', spots: 'Available', category: 'strength' },
+    { time: '18:00 - 19:00', title: 'Focus Mitt Combos & Angles', coach: 'Viktor Kovalev', room: 'Boxing Floor', spots: '1 spot left', category: 'boxing' },
   ],
   Wed: [
     { time: '06:00 - 07:15', title: 'Heavy Deadlift & Pulls', coach: 'Sarah Jenkins', room: 'Strength Zone', spots: 'Available', category: 'strength' },
@@ -174,15 +174,15 @@ export default function ProgramsPage() {
               <div className="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container rounded mb-space-md border border-surface-container-high/40">
                 <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
                 <span className="font-heading text-xs uppercase tracking-widest text-primary-fixed font-semibold">
-                  CHAMPIONSHIP DISCIPLINE CODES
+                  TRAINING DISCIPLINES
                 </span>
               </div>
               <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-on-surface tracking-tight leading-none mb-space-md font-bold break-words">
-                CHOOSE YOUR BATTLEFIELD. <br />
+                PICK YOUR DISCIPLINE. <br />
                 <span className="text-primary-container">MASTER YOUR CRAFT.</span>
               </h1>
               <p className="font-sans text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-                Four battle-tested curriculums forged for combat fighters, powerlifters, and high-performance athletes. No fluff, no fitness fads—pure execution.
+                Four structured training programs built for beginners, lifters, and competitive boxers. Clear coaching, no shortcuts—just consistent work.
               </p>
             </div>
 
@@ -337,13 +337,13 @@ export default function ProgramsPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
             <div>
               <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-bold">
-                GRID DISPATCH
+                WEEKLY TIMETABLE
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl uppercase text-on-surface tracking-tight font-bold mt-1">
-                Arena Class Schedule
+                Class Schedule
               </h2>
               <p className="font-sans text-sm text-on-surface-variant max-w-xl mt-1 leading-relaxed">
-                Live occupancy tracking. Filter by day to secure your combat training slot.
+                Live occupancy tracking. Filter by day to choose your training session.
               </p>
             </div>
 
@@ -408,26 +408,26 @@ export default function ProgramsPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 4: PROGRESSION METRIC ARCHITECTURE
+          SECTION 4: PERFORMANCE TRACKING
       ========================================================================= */}
       <section className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-3xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center bg-surface-container-low p-space-lg md:p-space-2xl rounded-2xl border border-surface-container-high/40">
           <div className="lg:col-span-5 flex flex-col gap-space-md">
             <span className="font-heading text-xs text-primary-container uppercase tracking-widest font-bold">
-              DATA-DRIVEN METHODOLOGY
+              COACHED PROGRESSION
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl uppercase text-on-surface tracking-tight font-bold">
-              PROGRESSION METRIC ARCHITECTURE
+              MEASURABLE PROGRESS EVERY WEEK
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
-              We don't guess; we quantify. Every discipline at KNOCKOUT TRAINING connects with biometric telemetry and progressive overload tracking to ensure peak athletic outcome.
+              We don&apos;t guess—we track. Every program at KNOCKOUT TRAINING follows structured strength and conditioning milestones so you can see clear improvement over time.
             </p>
             <div className="flex items-center gap-space-md pt-2">
               <Link
                 to="/membership"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all"
               >
-                <span>Enroll in Next Cycle</span>
+                <span>Start Training Today</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -439,10 +439,10 @@ export default function ProgramsPage() {
                 <Target className="w-5 h-5" />
               </div>
               <h4 className="font-heading text-base uppercase text-on-surface font-bold mb-1">
-                Biomechanical Screening
+                Movement Screening
               </h4>
               <p className="font-sans text-xs text-on-surface-variant leading-relaxed">
-                Initial joint mobility and kinetic chain video assessment to identify asymmetries and prevent injury.
+                Initial mobility and posture checks to spot imbalances early and help you train without injury.
               </p>
             </div>
 
@@ -451,10 +451,10 @@ export default function ProgramsPage() {
                 <Activity className="w-5 h-5" />
               </div>
               <h4 className="font-heading text-base uppercase text-on-surface font-bold mb-1">
-                Velocity & Impact Tracking
+                Speed &amp; Power Benchmarks
               </h4>
               <p className="font-sans text-xs text-on-surface-variant leading-relaxed">
-                Accelerometer-calibrated sensors to measure punching acceleration and barbell concentric bar speed.
+                Regular coaching checkpoints on punch speed, barbell strength, and overall explosive output.
               </p>
             </div>
 
@@ -463,10 +463,10 @@ export default function ProgramsPage() {
                 <Zap className="w-5 h-5" />
               </div>
               <h4 className="font-heading text-base uppercase text-on-surface font-bold mb-1">
-                Lactate & VO2 Optimization
+                Endurance &amp; VO2 Conditioning
               </h4>
               <p className="font-sans text-xs text-on-surface-variant leading-relaxed">
-                Structured interval conditioning targeting anaerobic threshold expansion for endurance athletes.
+                Structured interval conditioning built to improve recovery between rounds and boost overall stamina.
               </p>
             </div>
 
@@ -475,10 +475,10 @@ export default function ProgramsPage() {
                 <Shield className="w-5 h-5" />
               </div>
               <h4 className="font-heading text-base uppercase text-on-surface font-bold mb-1">
-                CNS Recovery Index
+                Structured Recovery
               </h4>
               <p className="font-sans text-xs text-on-surface-variant leading-relaxed">
-                Cold plunge hydrotherapy paired with biometric deload protocols to prevent overreaching burnout.
+                Cold plunge hydrotherapy paired with smart deload weeks so you stay consistent without burning out.
               </p>
             </div>
           </div>
@@ -542,7 +542,7 @@ export default function ProgramsPage() {
               NOT SURE WHICH PROGRAM FITS?
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-xl leading-relaxed mb-space-md">
-              Speak directly with our Master Coaching staff. We&apos;ll run a 15-minute diagnostic on your athletic goals, past training history, and match you to the ideal curriculum.
+              Speak directly with our coaching staff. We&apos;ll sit down for a 15-minute consultation on your fitness goals and recommend the right program for you.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-space-md w-full sm:w-auto">
               <Link

@@ -286,22 +286,22 @@ export default function MembershipPage() {
     switch (planSlug) {
       case 'monthly':
         return {
-          protocol: 'Standard Protocol',
+          protocol: 'Flexible Monthly',
           tag: 'Flexible',
           badge: null,
           commitment: '1 Month Commitment',
           periodLabel: '/ month',
           popular: false,
           features: [
-            'Full 24/7 Biometric Arena & Weight Floor Access',
+            'Full Gym, Ring & Weight Floor Access (Mon–Sat 5 AM–11 PM, Sun 6 AM–9 PM)',
             'Full Access to 30+ Heavy Punching Bags',
-            'General Sparring & Strike Conditioning Drills',
+            'General Sparring & Conditioning Drills',
             'Locker Room, Steam & Sauna Facilities'
           ]
         };
       case 'half-yearly':
         return {
-          protocol: 'Fighter Protocol',
+          protocol: 'Most Popular',
           tag: 'Most Popular',
           badge: 'MOST POPULAR',
           commitment: '6 Months Commitment',
@@ -309,34 +309,34 @@ export default function MembershipPage() {
           popular: true,
           features: [
             'All Monthly Features Included',
-            'Unlimited Contrast Therapy Cold Plunge & Sauna',
+            'Unlimited Cold Plunge & Sauna Access',
             '2x Monthly 1-on-1 Coach Focus Mitt Sessions',
-            'Quarterly Biometric Movement Assessment',
-            'Priority Championship Ring Booking Slot'
+            'Quarterly Fitness & Movement Check-In',
+            'Priority 20ft Boxing Ring Booking'
           ]
         };
       case 'yearly':
         return {
-          protocol: 'Championship Protocol',
+          protocol: 'Best Value',
           tag: 'Best Value',
-          badge: 'BEST VALUE &bull; SAVE 25%',
+          badge: 'BEST VALUE • SAVE 25%',
           commitment: '12 Months Commitment',
           periodLabel: '/ year',
           popular: false,
           features: [
             'All Half-Yearly Features Included',
-            'Weekly 1-on-1 Technical Fight Sparring',
-            'Personalized Fight Camp Nutrition Blueprint',
-            'Official Knockout Combat Gear Kit Included',
-            'Guaranteed Fixed Lifetime Renewal Rate'
+            'Weekly 1-on-1 Technical Sparring Sessions',
+            'Personalized Training & Nutrition Plan',
+            'Official Knockout Training Gear Kit Included',
+            'Guaranteed Renewal Rate Lock'
           ]
         };
       default:
         return {
-          protocol: 'Custom Tier',
-          tag: 'Athlete Access',
+          protocol: 'Custom Plan',
+          tag: 'Member Access',
           badge: null,
-          commitment: 'Full Cycle Access',
+          commitment: 'Full Access',
           periodLabel: '',
           popular: false,
           features: []
@@ -357,17 +357,17 @@ export default function MembershipPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-space-md border border-surface-container-high/40 max-w-full">
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse shrink-0" />
             <span className="font-heading text-[10px] sm:text-xs uppercase tracking-widest text-primary-container font-semibold">
-              TRANSPARENT COMMITMENTS &bull; SECURE RAZORPAY CHECKOUT
+              NO HIDDEN FEES &bull; SECURE RAZORPAY CHECKOUT
             </span>
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-on-surface tracking-tight font-bold leading-none mb-space-md">
             INVEST IN YOUR STRENGTH. <br />
-            <span className="text-primary-container">COMMAND YOUR LIMITS.</span>
+            <span className="text-primary-container">OWN YOUR TRAINING.</span>
           </h1>
 
           <p className="font-sans text-sm sm:text-lg text-tertiary-fixed max-w-2xl mx-auto leading-relaxed">
-            No hidden initiation fees. No lock-in penalties. Select the commitment tier designed to push your athletic envelope under championship guidance.
+            Straightforward membership plans with zero hidden fees. Choose the plan that matches your schedule and goals.
           </p>
         </div>
       </section>
@@ -382,10 +382,10 @@ export default function MembershipPage() {
             <Loader2 className="w-7 h-7 text-primary-container animate-spin shrink-0" />
             <div>
               <h3 className="font-heading text-lg sm:text-xl uppercase text-on-surface font-bold">
-                Verifying Cryptographic Payment Signature...
+                Confirming Your Payment...
               </h3>
               <p className="font-sans text-xs text-on-surface-variant">
-                Authenticating with Razorpay and initializing membership in database. Please do not close this window.
+                Verifying your transaction with Razorpay and activating your membership. Please keep this window open.
               </p>
             </div>
           </div>
@@ -435,10 +435,10 @@ export default function MembershipPage() {
                     </span>
                   </div>
                   <h3 className="font-heading text-2xl sm:text-3xl uppercase text-on-surface font-bold mt-1">
-                    WELCOME TO KNOCKOUT TRAINING CAMP
+                    WELCOME TO KNOCKOUT TRAINING
                   </h3>
                   <p className="font-sans text-sm text-tertiary-fixed mt-1 max-w-2xl leading-relaxed">
-                    Your membership has been verified and activated in MongoDB. Present your registered email or active phone number at the arena entrance.
+                    Your payment is confirmed and your membership is now active. Show your registered email or phone number at the front desk to check in.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-sans text-on-surface-variant">
                     <div>
@@ -867,20 +867,20 @@ export default function MembershipPage() {
               READY TO ENTER THE RING?
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-xl leading-relaxed mb-space-md">
-              Secure your training slot today. Our coaching team will reach out within 2 hours to confirm your biometric orientation.
+              Lock in your membership today. Our coaching team will reach out to schedule your gym orientation and help you get started.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-space-md w-full sm:w-auto">
               <a
                 href="#plans"
                 className="w-full sm:w-auto h-12 px-8 bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_20px_rgba(227,27,35,0.4)] hover:bg-[#ff343b] transition-all"
               >
-                Choose Membership Tier
+                Choose Membership Plan
               </a>
               <Link
                 to="/contact"
                 className="w-full sm:w-auto h-12 px-8 bg-surface-container-highest text-on-surface font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
               >
-                Visit Combat Compound
+                Book a Gym Visit
               </Link>
             </div>
           </div>

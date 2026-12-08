@@ -10,14 +10,14 @@ export default function MemberConductPage() {
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-primary-container" />
             <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-bold">
-              Code of the Ring
+              Gym Standards
             </span>
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl uppercase font-bold text-on-surface tracking-tight">
-            Member Conduct &amp; Arena Standards
+            Member Conduct &amp; Gym Standards
           </h1>
           <p className="font-sans text-xs text-on-surface-variant mt-2">
-            The standard of discipline, respect, and mutual integrity demanded of every athlete.
+            The standard of discipline, respect, and mutual care expected from every member.
           </p>
         </div>
 
@@ -30,12 +30,12 @@ export default function MemberConductPage() {
               1. The Culture of Mutual Respect
             </h2>
             <p className="mb-3">
-              Knockout Training is founded on the ancient martial principle of mutual respect. Whether you are a novice stepping onto the mats for the first time or a seasoned tournament fighter, every individual deserves dignity, encouragement, and fair treatment.
+              Knockout Training is built on mutual respect. Whether it is your first day on the mats or you are preparing for competition, every member deserves encouragement, focus, and fair treatment.
             </p>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
-              <li>Check your ego at the arena doors. Arrogance and bullying have zero tolerance in our camp.</li>
-              <li>Encourage your sparring partners. Sparring is for technical refinement and tactical awareness, never gratuitous injury.</li>
-              <li>Acknowledge trainer instructions and abide by the coaching authority in the ring.</li>
+              <li>Leave your ego at the door. Arrogance and bullying have zero tolerance in our gym.</li>
+              <li>Support your sparring partners. Sparring is for skill, timing, and controlled work—never trying to hurt training partners.</li>
+              <li>Listen to coach instructions and respect safety calls inside the ring and on the floor.</li>
             </ul>
           </section>
 
@@ -43,10 +43,10 @@ export default function MemberConductPage() {
           <section className="p-space-lg rounded-xl bg-surface-container-low border border-surface-container-high/60">
             <h2 className="font-heading text-xl uppercase font-bold text-on-surface mb-3 flex items-center gap-2">
               <CheckSquare className="w-5 h-5 text-primary-container" />
-              2. Equipment Handling & Re-racking Etiquette
+              2. Equipment Handling &amp; Re-racking Etiquette
             </h2>
             <p className="mb-3">
-              Our facilities house world-class combat equipment, calibrated power bars, and championship heavy bags. Treating equipment with care preserves safety for all athletes:
+              Our gym houses quality boxing gear, barbells, and heavy bags. Looking after the equipment keeps the floor safe for everyone:
             </p>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
               <li><strong>Re-rack Your Iron:</strong> Always return barbells, dumbbells, bumper plates, and kettlebells to their designated storage slots immediately upon completing a set.</li>
@@ -79,7 +79,7 @@ export default function MemberConductPage() {
               4. Prohibited Conduct & Zero-Tolerance Harassment
             </h2>
             <p className="mb-3">
-              The following behaviors constitute a direct violation of our charter and will result in immediate termination of membership:
+              The following behaviors violate our gym rules and will result in immediate termination of membership:
             </p>
             <ul className="list-disc list-inside space-y-1.5 ml-2">
               <li>Verbal, physical, or sexual harassment of any athlete, staff member, or visitor.</li>

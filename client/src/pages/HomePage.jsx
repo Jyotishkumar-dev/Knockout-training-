@@ -24,7 +24,7 @@ const programsData = [
     duration: '60 Min',
     image: '/images/gym/programs/boxing-hook.webp',
     alt: 'Championship Boxing bag session',
-    desc: 'Footwork, heavy bag combinations, and kinetic counter-striking drills led by veteran corner-men.'
+    desc: 'Learn stance, footwork, heavy bag combinations, and defensive counters led by experienced boxing coaches.'
   },
   {
     id: 'heavy-iron',
@@ -34,7 +34,7 @@ const programsData = [
     duration: '75 Min',
     image: '/images/gym/programs/deadlift.webp',
     alt: 'Powerlifter performing deadlift',
-    desc: 'Periodized barbell programming focused on maximal force production across squat, bench, and deadlift.'
+    desc: 'Structured barbell programming focused on building real strength across squat, bench press, and deadlift.'
   },
   {
     id: 'hypertrophy-physique',
@@ -44,7 +44,7 @@ const programsData = [
     duration: '60 Min',
     image: '/images/gym/programs/physique-curls.webp',
     alt: 'Bodybuilder performing cable curls',
-    desc: 'Biomechanically optimized muscle building designed for density, symmetry, and metabolic stress.'
+    desc: 'Structured resistance training focused on muscle growth, balanced symmetry, and progressive overload.'
   },
   {
     id: 'metabolic-conditioning',
@@ -54,7 +54,7 @@ const programsData = [
     duration: '45 Min',
     image: '/images/gym/programs/sprint-treadmill.webp',
     alt: 'Athlete sprinting on curved treadmill',
-    desc: 'Curved runners, assault bikes, and prowler sled intervals designed to shatter your VO2 max plateau.'
+    desc: 'Curved treadmills, assault bikes, and sled intervals built to push your cardio capacity and stamina.'
   },
   {
     id: 'combat-mitts',
@@ -64,7 +64,7 @@ const programsData = [
     duration: '50 Min',
     image: '/images/gym/programs/punch-mitts.webp',
     alt: 'Personal coach holding punch mitts',
-    desc: '1-on-1 hand speed, slipping angles, and defensive reaction drills inside the championship ring.'
+    desc: 'One-on-one pad work focused on hand speed, head movement, and sharp counter-punching inside the ring.'
   }
 ];
 
@@ -185,7 +185,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 bg-surface-container-high/90 backdrop-blur-md px-3 sm:px-space-md py-1.5 rounded-full w-fit max-w-full border border-surface-container-highest">
               <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse shrink-0" />
               <span className="font-heading text-[10px] sm:text-xs uppercase tracking-widest text-on-surface leading-tight">
-                ARENA CAMP ACTIVE &bull; ADMISSIONS OPEN
+                MEMBERSHIPS OPEN &bull; INDORE
               </span>
             </div>
 
@@ -200,7 +200,7 @@ export default function HomePage() {
 
             {/* Subtitle */}
             <p className="font-sans text-sm sm:text-lg md:text-xl text-tertiary-fixed max-w-2xl mt-space-xs leading-relaxed">
-              Push beyond your limits. Build raw explosive strength. Refine uncompromising combat discipline and become unstoppable under elite championship guidance.
+              Boxing, heavy strength training, and athletic conditioning under experienced coaches. Built for beginners stepping in for the first time and serious athletes training to compete.
             </p>
 
             {/* Call To Actions */}
@@ -262,16 +262,16 @@ export default function HomePage() {
               </span>
             </div>
             <div className="flex flex-col gap-1 min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0">
-                <span className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-on-surface tracking-normal tabular-nums">
-                  24/7
+              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
+                <span className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold text-on-surface tracking-normal">
+                  5:00 AM – 11:00 PM
                 </span>
                 <span className="font-heading text-xs sm:text-sm font-bold text-primary-container uppercase">
-                  Unlimited
+                  Mon–Sat
                 </span>
               </div>
               <span className="font-heading text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-on-surface-variant leading-snug">
-                Biometric Facility Access
+                Sunday: 6:00 AM – 9:00 PM
               </span>
             </div>
           </div>
@@ -286,16 +286,16 @@ export default function HomePage() {
           <div className="lg:col-span-5 flex flex-col gap-space-md">
             <div className="flex items-center gap-space-xs text-primary-container font-heading text-xs uppercase tracking-widest font-semibold">
               <span className="w-6 h-[2px] bg-primary-container" />
-              <span>The Knockout Ethos</span>
+              <span>Our Standard</span>
             </div>
             <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl uppercase text-on-surface leading-tight font-bold">
-              WHERE BRUTE STRENGTH MEETS <span className="text-primary-container">COMBAT MASTERY</span>.
+              STRENGTH TRAINING MEETS <span className="text-primary-container">REAL BOXING</span>.
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
-              Born out of subterranean fight clubs and Olympic training facilities, Knockout Training exists for those who demand transformation without compromise. We stripped away fitness gimmicks to build a temple of heavy iron, calibrated ring canvas, and science-backed recovery protocols.
+              Knockout Training exists for people who want genuine transformation without gym gimmicks. We bring heavy free-weight strength work, a dedicated 20ft boxing ring, and structured recovery together in one focused facility.
             </p>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
-              Every drill is engineered by champion corner-men and sports physiologists to sharpen reflexes, develop explosive kinetic punching chain power, and build psychological grit that holds under intense pressure.
+              Every session is coached by experienced boxing trainers and strength specialists to sharpen your technique, build explosive power, and develop discipline that holds under pressure.
             </p>
 
             {/* Dynamic Stat Sparkline Visual */}
@@ -308,7 +308,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-sans">
                 <Activity className="w-4 h-4 text-primary-container shrink-0" />
-                <span>Verified over 90-day cycles</span>
+                <span>Tracked over 90-day training cycles</span>
               </div>
             </div>
           </div>
@@ -324,10 +324,10 @@ export default function HomePage() {
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 p-3 sm:p-4 rounded-xl bg-surface-container-low/90 backdrop-blur-md border border-surface-container-high flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-heading text-[10px] sm:text-xs uppercase tracking-widest text-primary-container block">
-                    Precision Biometrics
+                    Precision Performance
                   </span>
                   <span className="font-heading text-sm sm:text-base uppercase text-on-surface font-semibold">
-                    Live Strike Speed &amp; Impact Tracking
+                    Strike Speed &amp; Impact Tracking
                   </span>
                 </div>
                 <div className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded bg-primary-container text-on-primary-container font-heading text-[10px] sm:text-xs uppercase font-bold tracking-wider shrink-0">
@@ -347,14 +347,14 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl sm:mb-space-2xl">
             <div className="flex flex-col gap-space-xs max-w-xl">
               <span className="text-primary-container font-heading text-xs uppercase tracking-widest font-semibold">
-                Uncompromising Standards
+                Why Train With Us
               </span>
               <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl uppercase text-on-surface font-bold">
                 WHY ATHLETES CHOOSE US
               </h2>
             </div>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-md leading-relaxed">
-              Standard health clubs cater to casual crowds. We engineered an athletic sanctum calibrated strictly for measurable human progression.
+              Most commercial gyms cater to casual crowds. Our floor is built for heavy lifting, real boxing instruction, and measurable athletic progress.
             </p>
           </div>
 
@@ -369,7 +369,7 @@ export default function HomePage() {
                   Olympic Grade Equipment
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Eleiko calibrated steel competition discs, Texas power bars, and bespoke Rogue monster power racks rated to 1,500 lbs.
+                  Eleiko calibrated steel competition plates, Texas power bars, and Rogue monster power racks rated up to 1,500 lbs.
                 </p>
               </div>
               <div className="mt-space-lg pt-space-sm border-t border-surface-container-high/30 text-xs font-heading uppercase text-primary-container tracking-wider">
@@ -384,14 +384,14 @@ export default function HomePage() {
                   <Swords className="w-6 h-6" />
                 </div>
                 <h3 className="font-heading text-xl uppercase text-on-surface mb-space-xs font-semibold">
-                  Pro Boxing Arena
+                  Pro Boxing Ring
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Full-dimension 20ft elevated championship boxing ring, water-filled heavy bags, tear-drop leather bags, and slip bags.
+                  Full-size 20ft elevated boxing ring paired with 30 water-filled, leather heavy, tear-drop, and slip bags.
                 </p>
               </div>
               <div className="mt-space-lg pt-space-sm border-t border-surface-container-high/30 text-xs font-heading uppercase text-primary-container tracking-wider">
-                Full-Size Combat Ring
+                Full-Size 20ft Ring
               </div>
             </div>
 
@@ -405,11 +405,11 @@ export default function HomePage() {
                   Championship Coaches
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Every trainer holds active professional fight credentials, CSCS certifications, and battle-tested corner experience.
+                  Our trainers bring active fight experience, CSCS credentials, and hands-on corner coaching for every skill level.
                 </p>
               </div>
               <div className="mt-space-lg pt-space-sm border-t border-surface-container-high/30 text-xs font-heading uppercase text-primary-container tracking-wider">
-                Battle-Tested Mentors
+                Experienced Mentors
               </div>
             </div>
 
@@ -420,14 +420,14 @@ export default function HomePage() {
                   <Zap className="w-6 h-6" />
                 </div>
                 <h3 className="font-heading text-xl uppercase text-on-surface mb-space-xs font-semibold">
-                  Cryo & Hydro Recovery
+                  Cryo &amp; Hydro Recovery
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Sub-zero stainless cold plunges (3°C) and cedar dry infrared saunas to accelerate central nervous system restoration.
+                  Stainless cold plunges at 3°C and cedar infrared saunas built to speed up post-session recovery.
                 </p>
               </div>
               <div className="mt-space-lg pt-space-sm border-t border-surface-container-high/30 text-xs font-heading uppercase text-primary-container tracking-wider">
-                Rapid Tissue Repair
+                Faster Recovery
               </div>
             </div>
           </div>
@@ -533,7 +533,7 @@ export default function HomePage() {
                     to="/programs"
                     className="flex items-center justify-between text-xs font-heading uppercase tracking-wider text-primary-container pt-3 border-t border-surface-container-high/40 font-semibold group-hover:text-[#ff343b]"
                   >
-                    <span>View Curriculum</span>
+                    <span>View Program Details</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -546,7 +546,7 @@ export default function HomePage() {
               to="/programs"
               className="inline-flex items-center gap-2 px-space-xl py-3.5 rounded bg-surface-container border border-surface-container-high font-heading text-sm uppercase tracking-wider text-on-surface hover:text-primary-container hover:bg-surface-container-high transition-colors font-semibold"
             >
-              <span>Explore All 12 Tactical Programs</span>
+              <span>View Full Schedule &amp; Programs</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -560,13 +560,13 @@ export default function HomePage() {
         <div className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
           <div className="max-w-2xl mb-space-xl sm:mb-space-2xl">
             <span className="text-primary-container font-heading text-xs uppercase tracking-widest font-semibold">
-              Built For Combat
+              Built For Combat &amp; Strength
             </span>
             <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl uppercase text-on-surface font-bold mt-1">
-              CHAMPIONSHIP TRAINING ARENA
+              TRAINING FACILITIES
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant mt-space-xs leading-relaxed">
-              Over 25,000 square feet of high-contrast athletic architecture divided into precision-engineered combat and strength zones.
+              Over 25,000 square feet organized into dedicated boxing rings, heavy bag lanes, Olympic lifting decks, and recovery suites.
             </p>
           </div>
 
@@ -581,13 +581,13 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
                 <span className="font-heading text-xs uppercase tracking-widest text-primary-container block font-semibold">
-                  Main Arena Floor
+                  Main Floor
                 </span>
                 <h3 className="font-heading text-xl sm:text-3xl uppercase text-on-surface font-bold">
-                  The Central Ring &amp; Iron Platform
+                  20ft Boxing Ring &amp; Lifting Decks
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant mt-1 max-w-lg leading-relaxed">
-                  Championship competition rings, heavy bag tracks, and Olympic lifting decks engineered for high-impact loads.
+                  Full-size competition ring, heavy bag tracks, and heavy lifting platforms built for serious daily sessions.
                 </p>
               </div>
             </div>
@@ -604,7 +604,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-90" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <span className="font-heading text-[10px] uppercase tracking-widest text-primary-container font-semibold">
-                    Strike Mechanics Bay
+                    Striking Zone
                   </span>
                   <h4 className="font-heading text-lg sm:text-xl uppercase text-on-surface font-bold">
                     30 Heavy Leather Punch Bags
@@ -656,7 +656,7 @@ export default function HomePage() {
             <div className="bg-surface-container-low p-5 sm:p-space-lg rounded-xl flex flex-col justify-between border border-surface-container-high/40 hover:border-surface-container-high transition-all">
               <div>
                 <span className="font-heading text-xs uppercase tracking-widest text-on-surface-variant">
-                  Monthly Fighter Pass
+                  Flexible Monthly Pass
                 </span>
                 <h3 className="font-heading text-2xl uppercase text-on-surface font-bold mt-1">
                   Monthly Plan
@@ -666,12 +666,12 @@ export default function HomePage() {
                   <span className="font-sans text-xs text-on-surface-variant">/ month</span>
                 </div>
                 <p className="font-sans text-xs text-on-surface-variant mb-6 leading-relaxed">
-                  Ideal for athletes beginning their combat conditioning journey or seasonal camp preparation.
+                  Great for getting started with boxing and strength training on a flexible monthly schedule.
                 </p>
                 <div className="flex flex-col gap-2.5 font-sans text-xs text-on-surface">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary-container shrink-0" />
-                    <span>Full Arena &amp; Iron Access</span>
+                    <span>Full Gym &amp; Weight Floor Access</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary-container shrink-0" />
@@ -679,7 +679,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary-container shrink-0" />
-                    <span>General Sparring Drills</span>
+                    <span>Group Bag &amp; Conditioning Classes</span>
                   </div>
                 </div>
               </div>
@@ -687,18 +687,18 @@ export default function HomePage() {
                 to="/membership"
                 className="mt-8 w-full py-3 rounded bg-surface-container border border-surface-container-high font-heading text-xs uppercase tracking-wider text-on-surface hover:bg-surface-container-high text-center font-semibold transition-colors"
               >
-                Select Monthly Pass
+                Choose Monthly Plan
               </Link>
             </div>
 
             {/* Half-Yearly Plan (Featured) */}
             <div className="bg-surface-container p-5 sm:p-space-lg rounded-xl flex flex-col justify-between border-2 border-primary-container relative shadow-[0_0_30px_rgba(227,27,35,0.2)]">
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary-container font-heading text-[10px] uppercase font-bold tracking-widest text-on-primary-container whitespace-nowrap">
-                Most Popular &bull; Fighter Choice
+                Most Popular &bull; Best Balance
               </div>
               <div className="pt-1">
                 <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
-                  6-Month Camp
+                  6-Month Commitment
                 </span>
                 <h3 className="font-heading text-2xl uppercase text-on-surface font-bold mt-1">
                   Half-Yearly Plan
@@ -708,7 +708,7 @@ export default function HomePage() {
                   <span className="font-sans text-xs text-on-surface-variant">/ 6 months</span>
                 </div>
                 <p className="font-sans text-xs text-on-surface-variant mb-6 leading-relaxed">
-                  Dedicated medium-range camp for significant muscle density, body re-composition, and tactical sparring refinement.
+                  Built for six months of steady strength gains, fat loss, and sharper boxing technique.
                 </p>
                 <div className="flex flex-col gap-2.5 font-sans text-xs text-on-surface">
                   <div className="flex items-center gap-2">
@@ -725,7 +725,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary-container shrink-0" />
-                    <span>Quarterly Biometric Assessment</span>
+                    <span>Quarterly Fitness Assessment</span>
                   </div>
                 </div>
               </div>
@@ -733,7 +733,7 @@ export default function HomePage() {
                 to="/membership"
                 className="mt-8 w-full py-3 rounded bg-primary-container font-heading text-xs uppercase tracking-wider text-on-primary-container hover:bg-[#ff343b] text-center font-bold shadow-[0_0_20px_rgba(227,27,35,0.4)] transition-all"
               >
-                Join Half-Yearly Camp
+                Choose Half-Yearly Plan
               </Link>
             </div>
 
@@ -741,7 +741,7 @@ export default function HomePage() {
             <div className="md:col-span-2 lg:col-span-1 md:max-w-md md:mx-auto lg:max-w-none w-full bg-surface-container-low p-5 sm:p-space-lg rounded-xl flex flex-col justify-between border border-surface-container-high/40 hover:border-surface-container-high transition-all">
               <div>
                 <span className="font-heading text-xs uppercase tracking-widest text-on-surface-variant">
-                  Championship Commitment
+                  Full-Year Commitment
                 </span>
                 <h3 className="font-heading text-2xl uppercase text-on-surface font-bold mt-1">
                   Yearly Plan
@@ -751,7 +751,7 @@ export default function HomePage() {
                   <span className="font-sans text-xs text-on-surface-variant">/ year</span>
                 </div>
                 <p className="font-sans text-xs text-on-surface-variant mb-6 leading-relaxed">
-                  Ultimate continuous athletic development with priority ring bookings, full nutrition blueprints, and unlimited recovery.
+                  Our best-value annual membership with priority ring access, nutrition guidance, and full recovery access.
                 </p>
                 <div className="flex flex-col gap-2.5 font-sans text-xs text-on-surface">
                   <div className="flex items-center gap-2">
@@ -764,7 +764,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary-container shrink-0" />
-                    <span>Personalized Fight Nutrition Blueprint</span>
+                    <span>Personalized Fight Nutrition Plan</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary-container shrink-0" />
@@ -776,7 +776,7 @@ export default function HomePage() {
                 to="/membership"
                 className="mt-8 w-full py-3 rounded bg-surface-container border border-surface-container-high font-heading text-xs uppercase tracking-wider text-on-surface hover:bg-surface-container-high text-center font-semibold transition-colors"
               >
-                Select Yearly Elite
+                Choose Yearly Plan
               </Link>
             </div>
           </div>
@@ -890,14 +890,14 @@ export default function HomePage() {
             />
             <div className="relative z-10 max-w-2xl flex flex-col gap-space-sm text-center lg:text-left">
               <span className="text-primary-container font-heading text-xs uppercase tracking-widest font-bold">
-                Zero Excuses &bull; Pure Execution
+                Start Today &bull; Built To Last
               </span>
               <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl uppercase text-on-surface leading-tight font-bold">
-                STOP WAITING. <br />
-                <span className="text-primary-container">START CONQUERING.</span>
+                STEP IN. <br />
+                <span className="text-primary-container">PUT IN THE WORK.</span>
               </h2>
               <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-xl leading-relaxed">
-                Your first training cycle starts the moment you step into the ring. Claim your spot in the championship camp today.
+                Your first session starts the moment you walk through the doors. Choose a membership plan or visit the gym to get started.
               </p>
             </div>
 
@@ -906,13 +906,13 @@ export default function HomePage() {
                 to="/membership"
                 className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 bg-primary-container text-on-primary-container font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_30px_rgba(227,27,35,0.6)] hover:bg-[#ff343b] hover:shadow-[0_0_40px_rgba(227,27,35,0.8)] active:scale-[0.98] transition-all"
               >
-                Claim Membership Tier
+                View Membership Plans
               </Link>
               <Link
                 to="/contact"
                 className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 bg-surface-container-highest text-on-surface font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
               >
-                Tour The Arena
+                Book a Gym Visit
               </Link>
             </div>
           </div>
