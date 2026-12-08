@@ -13,8 +13,8 @@ export default function MemberConductPage() {
               Code of the Ring
             </span>
           </div>
-          <h1 className="font-heading text-4xl md:text-5xl uppercase font-bold text-on-surface tracking-tight">
-            Member Conduct & Arena Standards
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl uppercase font-bold text-on-surface tracking-tight">
+            Member Conduct &amp; Arena Standards
           </h1>
           <p className="font-sans text-xs text-on-surface-variant mt-2">
             The standard of discipline, respect, and mutual integrity demanded of every athlete.

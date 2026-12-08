@@ -9,11 +9,22 @@
     background-color: #131313;
     color: #e5e2e1;
     font-family: 'Inter', sans-serif;
+    overflow-x: clip;
+    max-width: 100%;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Oswald', sans-serif;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

@@ -177,7 +177,7 @@ export default function ProgramsPage() {
                   CHAMPIONSHIP DISCIPLINE CODES
                 </span>
               </div>
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-on-surface tracking-tight leading-none mb-space-md font-bold">
+              <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-on-surface tracking-tight leading-none mb-space-md font-bold break-words">
                 CHOOSE YOUR BATTLEFIELD. <br />
                 <span className="text-primary-container">MASTER YOUR CRAFT.</span>
               </h1>
@@ -248,31 +248,31 @@ export default function ProgramsPage() {
               className="flex flex-col justify-between bg-surface-container-low rounded-xl overflow-hidden shadow-xl border border-surface-container-high/40 hover:border-primary-container/40 transition-all duration-300 group"
             >
               <div>
-                <div className="relative h-72 w-full overflow-hidden bg-surface-container-highest">
+                <div className="relative h-56 sm:h-72 w-full overflow-hidden bg-surface-container-highest">
                   <img
                     src={prog.image}
                     alt={prog.alt}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/40 to-transparent" />
-                  <div className="absolute top-4 left-4 flex gap-2">
-                    <span className="px-3 py-1 rounded bg-primary-container text-on-primary-container font-heading text-[10px] uppercase font-bold tracking-wider">
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex gap-2">
+                    <span className="px-2.5 sm:px-3 py-1 rounded bg-primary-container text-on-primary-container font-heading text-[10px] uppercase font-bold tracking-wider">
                       {prog.badge}
                     </span>
                   </div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-heading uppercase tracking-wider text-on-surface">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 text-xs font-heading uppercase tracking-wider text-on-surface">
                     <div className="flex items-center gap-1.5 bg-surface-container-high/80 px-2.5 py-1 rounded backdrop-blur-md">
-                      <Clock className="w-3.5 h-3.5 text-primary-container" />
+                      <Clock className="w-3.5 h-3.5 text-primary-container shrink-0" />
                       <span>{prog.duration}</span>
                     </div>
                     <div className="flex items-center gap-1.5 bg-surface-container-high/80 px-2.5 py-1 rounded backdrop-blur-md">
-                      <Flame className="w-3.5 h-3.5 text-primary-container" />
+                      <Flame className="w-3.5 h-3.5 text-primary-container shrink-0" />
                       <span>{prog.intensity}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-space-lg md:p-space-xl flex flex-col gap-space-md">
+                <div className="p-5 sm:p-space-lg md:p-space-xl flex flex-col gap-space-md">
                   <div>
                     <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold block">
                       {prog.subtitle}
@@ -309,7 +309,7 @@ export default function ProgramsPage() {
                 </div>
               </div>
 
-              <div className="p-space-lg md:p-space-xl pt-0 border-t border-surface-container-high/30 mt-4 flex items-center justify-between">
+              <div className="p-5 sm:p-space-lg md:p-space-xl pt-4 border-t border-surface-container-high/30 mt-2 flex flex-wrap items-center justify-between gap-3">
                 <Link
                   to="/membership"
                   className="px-6 py-2.5 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all"
@@ -348,13 +348,13 @@ export default function ProgramsPage() {
             </div>
 
             {/* Day Selector Segmented Control */}
-            <div className="flex items-center overflow-x-auto pb-2 md:pb-0 gap-1 bg-surface-container p-1 rounded-lg border border-surface-container-high/40">
+            <div className="flex items-center overflow-x-auto max-w-full pb-2 md:pb-0 gap-1 bg-surface-container p-1 rounded-lg border border-surface-container-high/40">
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
                 <button
                   key={day}
                   type="button"
                   onClick={() => setSelectedDay(day)}
-                  className={`px-3.5 py-1.5 rounded font-heading text-xs uppercase tracking-wider transition-all font-semibold ${
+                  className={`px-3 sm:px-3.5 py-2 rounded font-heading text-xs uppercase tracking-wider transition-all font-semibold shrink-0 ${
                     selectedDay === day
                       ? 'bg-primary-container text-on-primary-container shadow'
                       : 'text-on-surface-variant hover:text-on-surface'
@@ -538,22 +538,22 @@ export default function ProgramsPage() {
             <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-bold">
               Personalized Assessment
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl uppercase text-on-surface tracking-tight font-bold">
+            <h2 className="font-heading text-2xl sm:text-4xl md:text-5xl uppercase text-on-surface tracking-tight font-bold">
               NOT SURE WHICH PROGRAM FITS?
             </h2>
             <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-xl leading-relaxed mb-space-md">
-              Speak directly with our Master Coaching staff. We'll run a 15-minute diagnostic on your athletic goals, past training history, and match you to the ideal curriculum.
+              Speak directly with our Master Coaching staff. We&apos;ll run a 15-minute diagnostic on your athletic goals, past training history, and match you to the ideal curriculum.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-space-md">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-space-md w-full sm:w-auto">
               <Link
                 to="/membership"
-                className="h-12 px-8 bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_20px_rgba(227,27,35,0.4)] hover:bg-[#ff343b] transition-all"
+                className="w-full sm:w-auto h-12 px-8 bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_20px_rgba(227,27,35,0.4)] hover:bg-[#ff343b] transition-all"
               >
                 Enroll Today
               </Link>
               <Link
                 to="/contact"
-                className="h-12 px-8 bg-surface-container-highest text-on-surface font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
+                className="w-full sm:w-auto h-12 px-8 bg-surface-container-highest text-on-surface font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
               >
                 Schedule Coach Consultation
               </Link>

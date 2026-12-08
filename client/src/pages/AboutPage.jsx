@@ -90,48 +90,48 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase text-on-surface tracking-tight font-bold mb-space-md leading-[0.95]">
-              WE DON'T DO <span className="text-primary-container">AVERAGE.</span>
+            <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl uppercase text-on-surface tracking-tight font-bold mb-space-md leading-[0.95] break-words">
+              WE DON&apos;T DO <span className="text-primary-container">AVERAGE.</span>
             </h1>
 
-            <p className="font-sans text-base sm:text-lg md:text-xl text-tertiary-fixed max-w-2xl leading-relaxed">
+            <p className="font-sans text-sm sm:text-lg md:text-xl text-tertiary-fixed max-w-2xl leading-relaxed">
               Founded on the principles of iron, relentless grit, and uncompromised athletic science. We built an unapologetic arena for those who refuse complacency and choose to conquer their limits daily.
             </p>
 
             {/* Metric Stat Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-md mt-space-2xl pt-space-lg">
-              <div className="p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
-                <span className="font-heading text-3xl md:text-4xl font-bold text-on-surface leading-none block">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-space-md mt-space-xl sm:mt-space-2xl pt-space-md sm:pt-space-lg">
+              <div className="p-3.5 sm:p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
+                <span className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-on-surface leading-none block">
                   25,000
                 </span>
-                <span className="font-heading text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
+                <span className="font-heading text-[10px] sm:text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
                   SQ FT Arena Floor
                 </span>
               </div>
 
-              <div className="p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
-                <span className="font-heading text-3xl md:text-4xl font-bold text-primary-container leading-none block">
+              <div className="p-3.5 sm:p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
+                <span className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-primary-container leading-none block">
                   30+
                 </span>
-                <span className="font-heading text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
+                <span className="font-heading text-[10px] sm:text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
                   Pro Heavy Bags
                 </span>
               </div>
 
-              <div className="p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
-                <span className="font-heading text-3xl md:text-4xl font-bold text-on-surface leading-none block">
+              <div className="p-3.5 sm:p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
+                <span className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-on-surface leading-none block">
                   15,000+
                 </span>
-                <span className="font-heading text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
+                <span className="font-heading text-[10px] sm:text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
                   Athletes Transformed
                 </span>
               </div>
 
-              <div className="p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
-                <span className="font-heading text-3xl md:text-4xl font-bold text-primary-container leading-none block">
+              <div className="p-3.5 sm:p-space-md bg-surface-container-low rounded-xl border border-surface-container-high/40">
+                <span className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-primary-container leading-none block">
                   100%
                 </span>
-                <span className="font-heading text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
+                <span className="font-heading text-[10px] sm:text-[11px] uppercase tracking-wider text-on-surface-variant block mt-1.5 font-semibold">
                   Commitment to Iron
                 </span>
               </div>
@@ -155,38 +155,38 @@ export default function AboutPage() {
                 <div className="h-0.5 w-12 bg-primary-container" />
               </div>
 
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl uppercase text-on-surface tracking-wide font-bold leading-tight">
+              <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl uppercase text-on-surface tracking-wide font-bold leading-tight">
                 FROM A TWO-CAR GARAGE TO A 25,000 SQ FT CATHEDRAL
               </h2>
 
               <p className="font-sans text-sm sm:text-base text-tertiary-fixed leading-relaxed">
-                In 2014, Knockout Training opened inside a grease-stained auto garage equipped with two dented squat stands, a taped-together heavy bag, and an unyielding commitment to physical mastery. We weren't seeking mass-market appeal; we sought fighters, powerlifters, and athletes who took pride in calloused hands and blood-and-sweat grit.
+                In 2014, Knockout Training opened inside a grease-stained auto garage equipped with two dented squat stands, a taped-together heavy bag, and an unyielding commitment to physical mastery. We weren&apos;t seeking mass-market appeal; we sought fighters, powerlifters, and athletes who took pride in calloused hands and blood-and-sweat grit.
               </p>
 
               <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 Over a decade later, our facility has grown into a multi-discipline compound spanning Olympic powerlifting platforms, high-contrast boxing rings, biomechanical testing labs, and recovery hydrotherapy suites. Our location grew; our ethos remained unshakeable.
               </p>
 
-              <div className="flex items-center gap-space-lg pt-space-sm">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-space-lg pt-space-sm">
                 <div>
                   <span className="font-heading text-xs uppercase text-on-surface-variant tracking-wider block">
                     Established
                   </span>
-                  <span className="font-heading text-2xl font-bold text-on-surface">2014</span>
+                  <span className="font-heading text-xl sm:text-2xl font-bold text-on-surface">2014</span>
                 </div>
-                <div className="h-8 w-px bg-surface-container-high" />
+                <div className="hidden sm:block h-8 w-px bg-surface-container-high" />
                 <div>
                   <span className="font-heading text-xs uppercase text-on-surface-variant tracking-wider block">
                     Facility Dimensions
                   </span>
-                  <span className="font-heading text-2xl font-bold text-on-surface">25,000 SQ FT</span>
+                  <span className="font-heading text-xl sm:text-2xl font-bold text-on-surface">25,000 SQ FT</span>
                 </div>
-                <div className="h-8 w-px bg-surface-container-high" />
+                <div className="hidden sm:block h-8 w-px bg-surface-container-high" />
                 <div>
                   <span className="font-heading text-xs uppercase text-on-surface-variant tracking-wider block">
                     Fighter Certifications
                   </span>
-                  <span className="font-heading text-2xl font-bold text-primary-container">PRO / CSCS</span>
+                  <span className="font-heading text-xl sm:text-2xl font-bold text-primary-container">PRO / CSCS</span>
                 </div>
               </div>
             </div>
@@ -197,14 +197,14 @@ export default function AboutPage() {
                 <img
                   src="/images/gym/about/about-philosophy-boxer.webp"
                   alt="High contrast photograph of an athletic boxer with wrapped hands"
-                  className="w-full h-[450px] sm:h-[520px] object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-72 sm:h-[450px] md:h-[520px] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-surface-container-low/90 backdrop-blur-md border border-surface-container-high">
-                  <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold block">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 p-3 sm:p-4 rounded-xl bg-surface-container-low/90 backdrop-blur-md border border-surface-container-high">
+                  <span className="font-heading text-[10px] sm:text-xs uppercase tracking-widest text-primary-container font-semibold block">
                     Core Philosophy
                   </span>
-                  <span className="font-heading text-base uppercase text-on-surface font-semibold">
+                  <span className="font-heading text-sm sm:text-base uppercase text-on-surface font-semibold">
                     &ldquo;Strength is not given. It is torn from the resistance.&rdquo;
                   </span>
                 </div>
@@ -391,13 +391,13 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
             {trainers.map((t, idx) => (
               <div
                 key={idx}
                 className="bg-surface-container rounded-xl overflow-hidden flex flex-col group border border-surface-container-high/40 hover:border-primary-container/40 transition-all"
               >
-                <div className="relative h-96 w-full overflow-hidden bg-surface-container-high">
+                <div className="relative h-80 sm:h-96 w-full overflow-hidden bg-surface-container-high">
                   <img
                     src={t.image}
                     alt={t.name}
@@ -460,24 +460,24 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-space-sm">
                   <Mail className="w-5 h-5 text-primary-container shrink-0" />
-                  <span>contact@knockouttraining.com</span>
+                  <span className="break-all sm:break-normal">contact@knockouttraining.com</span>
                 </div>
               </div>
 
               <div className="pt-space-md">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-space-xl py-3.5 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all shadow-[0_0_20px_rgba(227,27,35,0.4)]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-space-xl py-3.5 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all shadow-[0_0_20px_rgba(227,27,35,0.4)]"
                 >
                   <span>Book In-Person Facility Tour</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </div>
 
             {/* Compound Visual / Arena Interior Representation */}
             <div className="lg:col-span-7">
-              <div className="w-full h-80 sm:h-96 bg-surface-container rounded-2xl shadow-2xl relative overflow-hidden flex items-end p-space-lg border border-surface-container-high/60">
+              <div className="w-full h-72 sm:h-96 bg-surface-container rounded-2xl shadow-2xl relative overflow-hidden flex items-end p-5 sm:p-space-lg border border-surface-container-high/60">
                 <img
                   src="/images/gym/facilities/panoramic-arena.webp"
                   alt="Knockout Training Arena Floor"
@@ -511,23 +511,23 @@ export default function AboutPage() {
             <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold mb-space-sm">
               Zero Obligation &bull; Full Access
             </span>
-            <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl uppercase text-on-surface tracking-tight font-bold mb-space-md">
+            <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl uppercase text-on-surface tracking-tight font-bold mb-space-md">
               EXPERIENCE THE FACILITY
             </h2>
-            <p className="font-sans text-base sm:text-lg text-tertiary-fixed max-w-2xl mb-space-xl leading-relaxed">
+            <p className="font-sans text-sm sm:text-lg text-tertiary-fixed max-w-2xl mb-space-xl leading-relaxed">
               Tour the 25,000 sq ft arena, consult 1-on-1 with our Master Coaching staff, and test the recovery suite before committing.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-space-md">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-space-md w-full sm:w-auto">
               <Link
                 to="/membership"
-                className="h-14 px-8 bg-primary-container text-on-primary-container font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_30px_rgba(227,27,35,0.6)] hover:bg-[#ff343b] active:scale-[0.98] transition-all"
+                className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 bg-primary-container text-on-primary-container font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_30px_rgba(227,27,35,0.6)] hover:bg-[#ff343b] active:scale-[0.98] transition-all"
               >
                 View Membership Plans
               </Link>
               <Link
                 to="/contact"
-                className="h-14 px-8 bg-surface-container-highest text-on-surface font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
+                className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 bg-surface-container-highest text-on-surface font-heading text-sm uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
               >
                 Schedule Private Arena Tour
               </Link>

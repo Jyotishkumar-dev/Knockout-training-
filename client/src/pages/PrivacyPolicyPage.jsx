@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
               Legal & Transparency
             </span>
           </div>
-          <h1 className="font-heading text-4xl md:text-5xl uppercase font-bold text-on-surface tracking-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl uppercase font-bold text-on-surface tracking-tight">
             Privacy Policy
           </h1>
           <p className="font-sans text-xs text-on-surface-variant mt-2">

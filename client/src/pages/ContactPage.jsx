@@ -31,7 +31,7 @@ export default function ContactPage() {
             </span>
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-6xl uppercase tracking-tight text-on-surface font-bold">
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-on-surface font-bold">
             CONTACT THE <span className="text-primary-container">ARENA.</span>
           </h1>
           <p className="font-sans text-sm sm:text-base text-on-surface-variant mt-2 max-w-xl mx-auto">
@@ -87,36 +87,36 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border border-surface-container-high">
-                  <div className="p-3 rounded bg-surface-container text-primary-container shrink-0">
-                    <Mail className="w-6 h-6" />
+                <div className="flex items-start gap-3 sm:gap-4 p-4 rounded-xl bg-surface-container-low border border-surface-container-high">
+                  <div className="p-2.5 sm:p-3 rounded bg-surface-container text-primary-container shrink-0">
+                    <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h3 className="font-heading text-base uppercase text-on-surface font-semibold">
                       Electronic Mail
                     </h3>
-                    <p className="font-sans text-xs text-primary-container mt-1 font-medium">
+                    <p className="font-sans text-xs text-primary-container mt-1 font-medium break-all sm:break-normal">
                       contact@knockouttraining.com
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border border-surface-container-high">
-                  <div className="p-3 rounded bg-surface-container text-primary-container shrink-0">
-                    <Clock className="w-6 h-6" />
+                <div className="flex items-start gap-3 sm:gap-4 p-4 rounded-xl bg-surface-container-low border border-surface-container-high">
+                  <div className="p-2.5 sm:p-3 rounded bg-surface-container text-primary-container shrink-0">
+                    <Clock className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <div className="w-full">
+                  <div className="w-full min-w-0">
                     <h3 className="font-heading text-base uppercase text-on-surface font-semibold">
                       Hours of Operation
                     </h3>
                     <div className="mt-2 space-y-1 text-xs text-on-surface-variant font-sans">
-                      <div className="flex justify-between">
+                      <div className="flex justify-between gap-2">
                         <span>Monday - Saturday:</span>
-                        <span className="text-on-surface font-semibold">05:00 - 23:00</span>
+                        <span className="text-on-surface font-semibold shrink-0">05:00 - 23:00</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex justify-between gap-2">
                         <span>Sunday:</span>
-                        <span className="text-on-surface font-semibold">06:00 - 21:00</span>
+                        <span className="text-on-surface font-semibold shrink-0">06:00 - 21:00</span>
                       </div>
                     </div>
                   </div>
@@ -125,7 +125,7 @@ export default function ContactPage() {
             </div>
 
             {/* Interactive Contact Form */}
-            <div className="lg:col-span-7 bg-surface-container-low p-space-xl rounded-2xl border border-surface-container-high shadow-2xl">
+            <div className="lg:col-span-7 bg-surface-container-low p-5 sm:p-space-xl rounded-2xl border border-surface-container-high shadow-2xl">
               <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
                 Direct Dispatch
               </span>

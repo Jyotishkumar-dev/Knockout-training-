@@ -19,15 +19,15 @@ export default function Footer() {
     <footer className="w-full bg-surface-container-lowest py-space-xl md:py-space-2xl mt-auto relative z-10">
       <div className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
         {/* Brand Elevated Card Container with Website Palette */}
-        <div className="rounded-3xl bg-gradient-to-b from-surface-container-low to-surface-container border border-surface-container-high/70 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] p-space-xl md:p-space-2xl relative overflow-hidden">
+        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-surface-container-low to-surface-container border border-surface-container-high/70 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] p-5 sm:p-space-xl md:p-space-2xl relative overflow-hidden">
           {/* Subtle Background Glow Elements */}
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-primary-container/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-primary-container/5 rounded-full blur-3xl pointer-events-none" />
 
           {/* Top Grid Area */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-space-2xl gap-x-gutter mb-space-2xl relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-space-xl lg:gap-y-space-2xl gap-x-gutter mb-space-xl sm:mb-space-2xl relative z-10">
             {/* Brand & Mission Column */}
-            <div className="lg:col-span-4 flex flex-col gap-space-md">
+            <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-space-md min-w-0">
               <Logo />
               <p className="font-sans text-sm text-on-surface-variant max-w-sm leading-relaxed">
                 Championship-grade athletic conditioning, elite combat sports, and
@@ -98,29 +98,29 @@ export default function Footer() {
             </div>
 
             {/* Arena Schedule Column */}
-            <div className="lg:col-span-3 flex flex-col gap-space-sm">
+            <div className="lg:col-span-3 flex flex-col gap-space-sm min-w-0">
               <span className="font-heading text-lg uppercase text-on-surface tracking-wider mb-space-xs font-bold">
                 Arena Schedule
               </span>
               <div className="flex flex-col gap-space-xs font-sans text-xs text-on-surface-variant">
-                <div className="flex justify-between py-1.5 border-b border-surface-container-highest/40">
+                <div className="flex justify-between gap-2 py-1.5 border-b border-surface-container-highest/40">
                   <span className="font-semibold text-on-surface">Monday - Saturday:</span>
-                  <span>05:00 - 23:00</span>
+                  <span className="shrink-0">05:00 - 23:00</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-surface-container-highest/40">
+                <div className="flex justify-between gap-2 py-1.5 border-b border-surface-container-highest/40">
                   <span className="font-semibold text-on-surface">Sunday:</span>
-                  <span>06:00 - 21:00</span>
+                  <span className="shrink-0">06:00 - 21:00</span>
                 </div>
                 <div className="mt-space-sm pt-space-xs">
-                  <p className="text-on-surface font-semibold">Main Facility & Rings</p>
+                  <p className="text-on-surface font-semibold">Main Facility &amp; Rings</p>
                   <p className="text-on-surface-variant">Near SAGE University, Indore, Madhya Pradesh</p>
-                  <p className="text-primary-container font-medium mt-1">contact@knockouttraining.com</p>
+                  <p className="text-primary-container font-medium mt-1 break-all sm:break-normal">contact@knockouttraining.com</p>
                 </div>
               </div>
             </div>
 
             {/* Newsletter Column */}
-            <div className="lg:col-span-3 flex flex-col gap-space-md">
+            <div className="sm:col-span-2 lg:col-span-3 flex flex-col gap-space-md min-w-0">
               <span className="font-heading text-lg uppercase text-on-surface tracking-wider font-bold">
                 The Inner Ring
               </span>
@@ -135,19 +135,19 @@ export default function Footer() {
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex flex-col gap-space-xs">
-                  <div className="flex">
+                  <div className="flex min-w-0">
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter athlete email"
-                      className="h-12 w-full px-space-md bg-surface-container-high text-on-surface font-sans text-sm placeholder:text-on-surface-variant/50 rounded-l-lg border border-surface-container-highest focus:outline-none focus:border-primary-container transition-colors"
+                      className="h-12 w-full min-w-0 px-3 sm:px-space-md bg-surface-container-high text-on-surface font-sans text-sm placeholder:text-on-surface-variant/50 rounded-l-lg border border-surface-container-highest focus:outline-none focus:border-primary-container transition-colors"
                     />
                     <button
                       type="submit"
                       aria-label="Subscribe to newsletter"
-                      className="h-12 px-space-md bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded-r-lg hover:bg-[#ff343b] transition-all flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(227,27,35,0.3)]"
+                      className="h-12 px-4 sm:px-space-md bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded-r-lg hover:bg-[#ff343b] transition-all flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(227,27,35,0.3)]"
                     >
                       <ArrowRight className="w-5 h-5" />
                     </button>

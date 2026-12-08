@@ -353,20 +353,20 @@ export default function MembershipPage() {
         <div className="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-primary-container/10 blur-[140px] pointer-events-none" />
         <div className="absolute top-1/2 -right-32 w-96 h-96 rounded-full bg-primary-container/10 blur-[140px] pointer-events-none" />
 
-        <div className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin relative z-10 text-center max-w-4xl">
-          <div className="inline-flex items-center gap-space-xs px-3 py-1 bg-surface-container rounded-full mb-space-md border border-surface-container-high/40">
-            <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
-            <span className="font-heading text-xs uppercase tracking-widest text-primary-container font-semibold">
+        <div className="w-full max-w-4xl mx-auto px-margin-mobile md:px-margin relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-space-md border border-surface-container-high/40 max-w-full">
+            <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse shrink-0" />
+            <span className="font-heading text-[10px] sm:text-xs uppercase tracking-widest text-primary-container font-semibold">
               TRANSPARENT COMMITMENTS &bull; SECURE RAZORPAY CHECKOUT
             </span>
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-on-surface tracking-tight font-bold leading-none mb-space-md">
+          <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-on-surface tracking-tight font-bold leading-none mb-space-md">
             INVEST IN YOUR STRENGTH. <br />
             <span className="text-primary-container">COMMAND YOUR LIMITS.</span>
           </h1>
 
-          <p className="font-sans text-base sm:text-lg text-tertiary-fixed max-w-2xl mx-auto leading-relaxed">
+          <p className="font-sans text-sm sm:text-lg text-tertiary-fixed max-w-2xl mx-auto leading-relaxed">
             No hidden initiation fees. No lock-in penalties. Select the commitment tier designed to push your athletic envelope under championship guidance.
           </p>
         </div>
@@ -375,13 +375,13 @@ export default function MembershipPage() {
       {/* =========================================================================
           SECTION 2: MEMBERSHIP PRICING CARDS & PAYMENT STATUS
       ========================================================================= */}
-      <section className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pb-space-3xl" id="plans">
+      <section className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pb-space-2xl sm:pb-space-3xl" id="plans">
         {/* Verification in progress modal/banner */}
         {isVerifying && (
-          <div className="mb-space-xl p-space-lg rounded-xl bg-surface-container-high border-2 border-primary-container flex items-center justify-center gap-space-md shadow-2xl animate-pulse">
-            <Loader2 className="w-7 h-7 text-primary-container animate-spin" />
+          <div className="mb-space-xl p-5 sm:p-space-lg rounded-xl bg-surface-container-high border-2 border-primary-container flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-space-md shadow-2xl animate-pulse">
+            <Loader2 className="w-7 h-7 text-primary-container animate-spin shrink-0" />
             <div>
-              <h3 className="font-heading text-xl uppercase text-on-surface font-bold">
+              <h3 className="font-heading text-lg sm:text-xl uppercase text-on-surface font-bold">
                 Verifying Cryptographic Payment Signature...
               </h3>
               <p className="font-sans text-xs text-on-surface-variant">
@@ -393,9 +393,9 @@ export default function MembershipPage() {
 
         {/* Current Active Membership Status Banner */}
         {user && currentMembership && !paymentSuccessData && (
-          <div className="mb-space-lg p-space-md rounded-xl bg-surface-container-high border border-surface-container-highest flex items-center justify-between gap-space-md">
-            <div className="flex items-center gap-space-sm text-xs font-sans text-on-surface">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="mb-space-lg p-4 sm:p-space-md rounded-xl bg-surface-container-high border border-surface-container-highest flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-space-md">
+            <div className="flex items-start sm:items-center gap-space-sm text-xs font-sans text-on-surface">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0 mt-1 sm:mt-0" />
               <span>
                 Active Membership:{' '}
                 <strong className="text-primary-container font-heading uppercase">
@@ -410,7 +410,7 @@ export default function MembershipPage() {
                 )
               </span>
             </div>
-            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold tracking-wider">
+            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold tracking-wider shrink-0">
               Active
             </span>
           </div>
@@ -418,23 +418,23 @@ export default function MembershipPage() {
 
         {/* Verified Payment Success Card */}
         {paymentSuccessData && (
-          <div className="mb-space-xl p-space-lg md:p-space-xl rounded-2xl bg-surface-container-high border-2 border-primary-container shadow-[0_0_40px_rgba(227,27,35,0.35)] relative overflow-hidden">
+          <div className="mb-space-xl p-5 sm:p-space-lg md:p-space-xl rounded-2xl bg-surface-container-high border-2 border-primary-container shadow-[0_0_40px_rgba(227,27,35,0.35)] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
-              <div className="flex items-start gap-space-md">
-                <div className="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 shadow-[0_0_20px_rgba(227,27,35,0.7)]">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="flex flex-col sm:flex-row items-start gap-space-md min-w-0">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 shadow-[0_0_20px_rgba(227,27,35,0.7)]">
+                  <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded bg-primary-container font-heading text-[10px] uppercase font-bold tracking-wider text-on-primary-container">
-                      Verified & Active
+                      Verified &amp; Active
                     </span>
-                    <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant">
+                    <span className="font-heading text-xs uppercase tracking-wider text-on-surface-variant break-all">
                       Payment Ref: {paymentSuccessData.order?.razorpayPaymentId || 'Verified'}
                     </span>
                   </div>
-                  <h3 className="font-heading text-3xl uppercase text-on-surface font-bold mt-1">
+                  <h3 className="font-heading text-2xl sm:text-3xl uppercase text-on-surface font-bold mt-1">
                     WELCOME TO KNOCKOUT TRAINING CAMP
                   </h3>
                   <p className="font-sans text-sm text-tertiary-fixed mt-1 max-w-2xl leading-relaxed">
@@ -540,7 +540,7 @@ export default function MembershipPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-y-8 gap-x-gutter items-stretch pt-2">
             {plans.map((plan) => {
               const details = getPlanDetails(plan.slug);
               const isProcessing = processingPlanId === plan._id;
@@ -548,7 +548,7 @@ export default function MembershipPage() {
               return (
                 <div
                   key={plan._id}
-                  className={`flex flex-col justify-between rounded-xl p-space-xl relative transition-all duration-300 ${
+                  className={`flex flex-col justify-between rounded-xl p-5 sm:p-space-xl relative transition-all duration-300 ${
                     details.popular
                       ? 'bg-surface-container border-2 border-primary-container shadow-[0_0_35px_rgba(227,27,35,0.25)] lg:-translate-y-2'
                       : 'bg-surface-container-low border border-surface-container-high/40 hover:bg-surface-container'
@@ -556,7 +556,7 @@ export default function MembershipPage() {
                 >
                   {/* Badge */}
                   {details.badge && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary-container font-heading text-[10px] uppercase font-bold tracking-widest text-on-primary-container shadow-md">
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 sm:px-4 py-1 rounded-full bg-primary-container font-heading text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-on-primary-container shadow-md whitespace-nowrap">
                       {details.badge}
                     </div>
                   )}
@@ -688,13 +688,13 @@ export default function MembershipPage() {
       {/* =========================================================================
           SECTION 4: WHERE CHAMPIONS ARE FORGED (ARENA GALLERY)
       ========================================================================= */}
-      <section className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-3xl">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-space-lg gap-space-sm">
+      <section className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl sm:py-space-3xl">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-space-lg gap-space-sm">
           <div>
             <span className="font-heading text-xs uppercase text-primary-container tracking-widest font-bold">
               FACILITY PRIVILEGES
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl uppercase text-on-surface font-bold mt-1">
+            <h2 className="font-heading text-2xl sm:text-4xl uppercase text-on-surface font-bold mt-1">
               WHERE CHAMPIONS ARE FORGED
             </h2>
           </div>
@@ -703,11 +703,11 @@ export default function MembershipPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
           {perksGallery.map((perk, idx) => (
             <div
               key={idx}
-              className="group relative h-80 rounded-xl overflow-hidden bg-surface-container border border-surface-container-high/40"
+              className="group relative h-72 sm:h-80 rounded-xl overflow-hidden bg-surface-container border border-surface-container-high/40"
             >
               <img
                 src={perk.image}
@@ -715,7 +715,7 @@ export default function MembershipPage() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-90" />
-              <div className="absolute bottom-6 left-6 right-6">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
                 <span className="font-heading text-[10px] uppercase tracking-widest text-primary-container font-semibold">
                   {perk.subtitle}
                 </span>
@@ -749,7 +749,7 @@ export default function MembershipPage() {
 
         <div className="bg-surface-container-low rounded-xl overflow-hidden border border-surface-container-high/40">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[540px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-surface-container-high bg-surface-container">
                   <th className="p-4 font-heading text-xs uppercase tracking-wider text-on-surface font-semibold">
@@ -869,16 +869,16 @@ export default function MembershipPage() {
             <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-xl leading-relaxed mb-space-md">
               Secure your training slot today. Our coaching team will reach out within 2 hours to confirm your biometric orientation.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-space-md">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-space-md w-full sm:w-auto">
               <a
                 href="#plans"
-                className="h-12 px-8 bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_20px_rgba(227,27,35,0.4)] hover:bg-[#ff343b] transition-all"
+                className="w-full sm:w-auto h-12 px-8 bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center font-bold shadow-[0_0_20px_rgba(227,27,35,0.4)] hover:bg-[#ff343b] transition-all"
               >
                 Choose Membership Tier
               </a>
               <Link
                 to="/contact"
-                className="h-12 px-8 bg-surface-container-highest text-on-surface font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
+                className="w-full sm:w-auto h-12 px-8 bg-surface-container-highest text-on-surface font-heading text-xs uppercase tracking-wider rounded flex items-center justify-center border border-surface-container-high hover:bg-surface-bright transition-colors font-semibold"
               >
                 Visit Combat Compound
               </Link>

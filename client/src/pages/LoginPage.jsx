@@ -48,13 +48,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center py-12 px-4">
-      <div className="w-full max-w-md bg-surface-container-low rounded-2xl p-8 border border-surface-container-high shadow-2xl relative">
+    <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center py-8 sm:py-12 px-margin-mobile sm:px-4">
+      <div className="w-full max-w-md bg-surface-container-low rounded-2xl p-5 sm:p-8 border border-surface-container-high shadow-2xl relative">
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
 
-        <div className="flex flex-col items-center text-center mb-8">
+        <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
           <Logo showTagline={false} />
-          <h1 className="font-heading text-3xl uppercase font-bold text-on-surface mt-6">
+          <h1 className="font-heading text-2xl sm:text-3xl uppercase font-bold text-on-surface mt-5 sm:mt-6">
             ATHLETE LOGIN
           </h1>
           <p className="font-sans text-xs text-on-surface-variant mt-1">

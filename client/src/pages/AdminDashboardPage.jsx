@@ -450,13 +450,13 @@ export default function AdminDashboardPage() {
     <div className="w-full flex-1 py-space-xl md:py-space-2xl relative z-10">
       <div className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
         {/* Top Header */}
-        <div className="mb-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high/60 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-          <div className="flex items-center gap-space-md">
-            <div className="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_20px_rgba(227,27,35,0.5)]">
-              <Shield className="w-6 h-6" />
+        <div className="mb-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md p-4 sm:p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high/60 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-space-md min-w-0">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_20px_rgba(227,27,35,0.5)] shrink-0">
+              <Shield className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container font-heading text-[10px] uppercase font-bold tracking-wider">
                   Admin Command Center
                 </span>
@@ -465,13 +465,13 @@ export default function AdminDashboardPage() {
                   Live MongoDB Atlas
                 </span>
               </div>
-              <h1 className="font-heading text-2xl md:text-3xl uppercase font-bold text-on-surface mt-1">
+              <h1 className="font-heading text-xl sm:text-2xl md:text-3xl uppercase font-bold text-on-surface mt-1">
                 Arena Management Console
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full md:w-auto">
             <button
               type="button"
               onClick={() => {
@@ -482,9 +482,9 @@ export default function AdminDashboardPage() {
                 if (activeSection === 'memberships') fetchMemberships();
                 if (activeSection === 'analytics') fetchAnalytics();
               }}
-              className="px-3.5 py-2 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container border border-surface-container-highest transition-colors flex items-center gap-1.5"
+              className="w-full md:w-auto justify-center px-3.5 py-2 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container border border-surface-container-highest transition-colors flex items-center gap-1.5"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="w-3.5 h-3.5 shrink-0" />
               <span>Sync Metrics</span>
             </button>
           </div>
@@ -670,7 +670,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Quick Shortcuts */}
-                <div className="p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-space-md">
+                <div className="p-4 sm:p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
                   <div>
                     <h3 className="font-heading text-lg uppercase font-bold text-on-surface">
                       Arena Operating Directives
@@ -679,18 +679,18 @@ export default function AdminDashboardPage() {
                       Manage athlete accounts, monitor incoming Razorpay transactions, and inspect training tier pricing.
                     </p>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => setActiveSection('users')}
-                      className="px-4 py-2 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container border border-surface-container-highest transition-colors font-semibold"
+                      className="flex-1 sm:flex-initial px-4 py-2 rounded bg-surface-container font-heading text-xs uppercase tracking-wider text-on-surface hover:text-primary-container border border-surface-container-highest transition-colors font-semibold"
                     >
                       Inspect Athletes
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveSection('analytics')}
-                      className="px-4 py-2 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all"
+                      className="flex-1 sm:flex-initial px-4 py-2 rounded bg-primary-container text-on-primary-container font-heading text-xs uppercase tracking-wider font-bold hover:bg-[#ff343b] transition-all"
                     >
                       View Revenue Analytics
                     </button>
@@ -735,7 +735,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) => {
                     setUserStatusFilter(e.target.value);
                   }}
-                  className="h-11 px-3 rounded bg-surface-container-low text-on-surface font-sans text-xs border border-surface-container-high focus:outline-none"
+                  className="w-full sm:w-auto h-11 px-3 rounded bg-surface-container-low text-on-surface font-sans text-xs border border-surface-container-high focus:outline-none"
                 >
                   <option value="">All Account Statuses</option>
                   <option value="active">Active Only</option>
@@ -750,33 +750,31 @@ export default function AdminDashboardPage() {
                 <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
               </div>
             ) : users.length === 0 ? (
-              <div className="p-12 text-center rounded-2xl bg-surface-container-low border border-surface-container-high">
+              <div className="p-8 sm:p-12 text-center rounded-2xl bg-surface-container-low border border-surface-container-high">
                 <Users className="w-10 h-10 text-on-surface-variant mx-auto mb-2 opacity-50" />
                 <p className="font-heading text-sm uppercase font-semibold text-on-surface">No Athletes Found</p>
                 <p className="font-sans text-xs text-on-surface-variant mt-1">Try modifying your search or filter criteria.</p>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-surface-container-high bg-surface-container-low">
-                <table className="w-full text-left font-sans text-xs">
-                  <thead className="bg-surface-container font-heading uppercase text-[10px] tracking-wider text-on-surface-variant border-b border-surface-container-high">
-                    <tr>
-                      <th className="py-3 px-4">Athlete Name</th>
-                      <th className="py-3 px-4">Email</th>
-                      <th className="py-3 px-4">Phone</th>
-                      <th className="py-3 px-4">Role</th>
-                      <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-surface-container-high/60">
-                    {users.map((u) => (
-                      <tr key={u._id} className="hover:bg-surface-container/50 transition-colors">
-                        <td className="py-3.5 px-4 font-heading font-semibold text-on-surface">
-                          {u.name}
-                        </td>
-                        <td className="py-3.5 px-4 text-on-surface-variant">{u.email}</td>
-                        <td className="py-3.5 px-4 text-on-surface-variant">{u.phone || '—'}</td>
-                        <td className="py-3.5 px-4">
+              <>
+                {/* Mobile Card View */}
+                <div className="md:hidden flex flex-col gap-3">
+                  {users.map((u) => (
+                    <div
+                      key={u._id}
+                      className="p-4 rounded-xl border border-surface-container-high bg-surface-container-low flex flex-col gap-3 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h4 className="font-heading text-sm font-semibold text-on-surface truncate">
+                            {u.name}
+                          </h4>
+                          <p className="text-[11px] text-on-surface-variant break-all">{u.email}</p>
+                          <p className="text-[11px] text-on-surface-variant mt-0.5">
+                            Phone: {u.phone || '—'}
+                          </p>
+                        </div>
+                        <div className="flex flex-col items-end gap-1 shrink-0">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
                               u.role === 'admin'
@@ -786,8 +784,6 @@ export default function AdminDashboardPage() {
                           >
                             {u.role}
                           </span>
-                        </td>
-                        <td className="py-3.5 px-4">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
                               u.isActive ? 'bg-emerald-500/20 text-emerald-400' : 'bg-error/20 text-error'
@@ -795,34 +791,103 @@ export default function AdminDashboardPage() {
                           >
                             {u.isActive ? 'Active' : 'Suspended'}
                           </span>
-                        </td>
-                        <td className="py-3.5 px-4 text-right flex items-center justify-end gap-2">
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-end gap-2 pt-2 border-t border-surface-container-high/50">
+                        <button
+                          type="button"
+                          onClick={() => handleViewUserDetails(u._id)}
+                          className="px-3 py-1.5 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-heading text-[11px] uppercase tracking-wider flex items-center gap-1.5"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Dossier</span>
+                        </button>
+                        {u.role !== 'admin' && (
                           <button
                             type="button"
-                            onClick={() => handleViewUserDetails(u._id)}
-                            className="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
-                            title="View Athlete Dossier"
+                            onClick={() => handleToggleUserStatus(u)}
+                            className={`px-3 py-1.5 rounded bg-surface-container font-heading text-[11px] uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
+                              u.isActive ? 'text-amber-400 hover:text-amber-300' : 'text-emerald-400 hover:text-emerald-300'
+                            }`}
                           >
-                            <Eye className="w-4 h-4" />
+                            {u.isActive ? <UserX className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
+                            <span>{u.isActive ? 'Suspend' : 'Activate'}</span>
                           </button>
-                          {u.role !== 'admin' && (
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto rounded-xl border border-surface-container-high bg-surface-container-low">
+                  <table className="w-full text-left font-sans text-xs">
+                    <thead className="bg-surface-container font-heading uppercase text-[10px] tracking-wider text-on-surface-variant border-b border-surface-container-high">
+                      <tr>
+                        <th className="py-3 px-4">Athlete Name</th>
+                        <th className="py-3 px-4">Email</th>
+                        <th className="py-3 px-4">Phone</th>
+                        <th className="py-3 px-4">Role</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-surface-container-high/60">
+                      {users.map((u) => (
+                        <tr key={u._id} className="hover:bg-surface-container/50 transition-colors">
+                          <td className="py-3.5 px-4 font-heading font-semibold text-on-surface">
+                            {u.name}
+                          </td>
+                          <td className="py-3.5 px-4 text-on-surface-variant">{u.email}</td>
+                          <td className="py-3.5 px-4 text-on-surface-variant">{u.phone || '—'}</td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
+                                u.role === 'admin'
+                                  ? 'bg-primary-container text-on-primary-container'
+                                  : 'bg-surface-container-highest text-on-surface'
+                              }`}
+                            >
+                              {u.role}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
+                                u.isActive ? 'bg-emerald-500/20 text-emerald-400' : 'bg-error/20 text-error'
+                              }`}
+                            >
+                              {u.isActive ? 'Active' : 'Suspended'}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-right flex items-center justify-end gap-2">
                             <button
                               type="button"
-                              onClick={() => handleToggleUserStatus(u)}
-                              className={`p-1.5 rounded hover:bg-surface-container transition-colors ${
-                                u.isActive ? 'text-amber-400 hover:text-amber-300' : 'text-emerald-400 hover:text-emerald-300'
-                              }`}
-                              title={u.isActive ? 'Suspend Athlete' : 'Activate Athlete'}
+                              onClick={() => handleViewUserDetails(u._id)}
+                              className="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface"
+                              title="View Athlete Dossier"
                             >
-                              {u.isActive ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
+                              <Eye className="w-4 h-4" />
                             </button>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                            {u.role !== 'admin' && (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleUserStatus(u)}
+                                className={`p-1.5 rounded hover:bg-surface-container transition-colors ${
+                                  u.isActive ? 'text-amber-400 hover:text-amber-300' : 'text-emerald-400 hover:text-emerald-300'
+                                }`}
+                                title={u.isActive ? 'Suspend Athlete' : 'Activate Athlete'}
+                              >
+                                {u.isActive ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         )}
@@ -832,7 +897,7 @@ export default function AdminDashboardPage() {
         ========================================================================= */}
         {activeSection === 'plans' && (
           <div className="flex flex-col gap-space-md">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-heading text-xl uppercase font-bold text-on-surface">
                 Membership Plans &amp; Pricing
               </h3>
@@ -851,7 +916,7 @@ export default function AdminDashboardPage() {
                 <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
                 {plans.map((p) => (
                   <div
                     key={p._id}
@@ -945,7 +1010,7 @@ export default function AdminDashboardPage() {
               <select
                 value={orderStatusFilter}
                 onChange={(e) => setOrderStatusFilter(e.target.value)}
-                className="h-11 px-3 rounded bg-surface-container-low text-on-surface font-sans text-xs border border-surface-container-high focus:outline-none"
+                className="w-full sm:w-auto h-11 px-3 rounded bg-surface-container-low text-on-surface font-sans text-xs border border-surface-container-high focus:outline-none"
               >
                 <option value="">All Payment Statuses</option>
                 <option value="paid">Paid</option>
@@ -960,46 +1025,38 @@ export default function AdminDashboardPage() {
                 <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
               </div>
             ) : orders.length === 0 ? (
-              <div className="p-12 text-center rounded-2xl bg-surface-container-low border border-surface-container-high">
+              <div className="p-8 sm:p-12 text-center rounded-2xl bg-surface-container-low border border-surface-container-high">
                 <CreditCard className="w-10 h-10 text-on-surface-variant mx-auto mb-2 opacity-50" />
                 <p className="font-heading text-sm uppercase font-semibold text-on-surface">No Orders Found</p>
                 <p className="font-sans text-xs text-on-surface-variant mt-1">Try adjusting status filters.</p>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-surface-container-high bg-surface-container-low">
-                <table className="w-full text-left font-sans text-xs">
-                  <thead className="bg-surface-container font-heading uppercase text-[10px] tracking-wider text-on-surface-variant border-b border-surface-container-high">
-                    <tr>
-                      <th className="py-3 px-4">Order ID</th>
-                      <th className="py-3 px-4">Athlete</th>
-                      <th className="py-3 px-4">Plan</th>
-                      <th className="py-3 px-4">Amount</th>
-                      <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4">Razorpay Order / Pay ID</th>
-                      <th className="py-3 px-4 text-right">Created At</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-surface-container-high/60">
-                    {orders.map((ord) => (
-                      <tr key={ord._id} className="hover:bg-surface-container/50 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-semibold text-on-surface">
-                          #{ord._id.slice(-8)}
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <span className="font-heading font-semibold text-on-surface block">
+              <>
+                {/* Mobile Card View */}
+                <div className="md:hidden flex flex-col gap-3">
+                  {orders.map((ord) => (
+                    <div
+                      key={ord._id}
+                      className="p-4 rounded-xl border border-surface-container-high bg-surface-container-low flex flex-col gap-2.5 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="font-mono font-semibold text-on-surface block">
+                            #{ord._id.slice(-8)} &bull; {ord.plan?.name || 'Membership'}
+                          </span>
+                          <span className="font-heading font-semibold text-on-surface block mt-0.5">
                             {ord.user?.name || 'Unknown Athlete'}
                           </span>
-                          <span className="text-[11px] text-on-surface-variant">{ord.user?.email}</span>
-                        </td>
-                        <td className="py-3.5 px-4 font-heading uppercase text-on-surface">
-                          {ord.plan?.name || 'Membership'}
-                        </td>
-                        <td className="py-3.5 px-4 font-heading font-bold text-on-surface">
-                          ₹{ord.amount?.toLocaleString()}
-                        </td>
-                        <td className="py-3.5 px-4">
+                          <span className="text-[11px] text-on-surface-variant break-all block">
+                            {ord.user?.email}
+                          </span>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="font-heading text-base font-bold text-on-surface block">
+                            ₹{ord.amount?.toLocaleString()}
+                          </span>
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
+                            className={`inline-block px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
                               ord.status === 'paid'
                                 ? 'bg-emerald-500/20 text-emerald-400'
                                 : ord.status === 'created'
@@ -1009,23 +1066,85 @@ export default function AdminDashboardPage() {
                           >
                             {ord.status}
                           </span>
-                        </td>
-                        <td className="py-3.5 px-4 font-mono text-[11px] text-on-surface-variant">
-                          <div>Order: {ord.razorpayOrderId || '—'}</div>
-                          <div>Pay: {ord.razorpayPaymentId || '—'}</div>
-                        </td>
-                        <td className="py-3.5 px-4 text-right text-on-surface-variant">
+                        </div>
+                      </div>
+                      <div className="pt-2 border-t border-surface-container-high/50 font-mono text-[11px] text-on-surface-variant space-y-0.5 break-all">
+                        <div>Order: {ord.razorpayOrderId || '—'}</div>
+                        <div>Pay: {ord.razorpayPaymentId || '—'}</div>
+                        <div className="font-sans text-right pt-1">
                           {new Date(ord.createdAt).toLocaleDateString('en-IN', {
                             year: 'numeric',
                             month: 'short',
                             day: 'numeric',
                           })}
-                        </td>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto rounded-xl border border-surface-container-high bg-surface-container-low">
+                  <table className="w-full text-left font-sans text-xs">
+                    <thead className="bg-surface-container font-heading uppercase text-[10px] tracking-wider text-on-surface-variant border-b border-surface-container-high">
+                      <tr>
+                        <th className="py-3 px-4">Order ID</th>
+                        <th className="py-3 px-4">Athlete</th>
+                        <th className="py-3 px-4">Plan</th>
+                        <th className="py-3 px-4">Amount</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4">Razorpay Order / Pay ID</th>
+                        <th className="py-3 px-4 text-right">Created At</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-surface-container-high/60">
+                      {orders.map((ord) => (
+                        <tr key={ord._id} className="hover:bg-surface-container/50 transition-colors">
+                          <td className="py-3.5 px-4 font-mono font-semibold text-on-surface">
+                            #{ord._id.slice(-8)}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span className="font-heading font-semibold text-on-surface block">
+                              {ord.user?.name || 'Unknown Athlete'}
+                            </span>
+                            <span className="text-[11px] text-on-surface-variant">{ord.user?.email}</span>
+                          </td>
+                          <td className="py-3.5 px-4 font-heading uppercase text-on-surface">
+                            {ord.plan?.name || 'Membership'}
+                          </td>
+                          <td className="py-3.5 px-4 font-heading font-bold text-on-surface">
+                            ₹{ord.amount?.toLocaleString()}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
+                                ord.status === 'paid'
+                                  ? 'bg-emerald-500/20 text-emerald-400'
+                                  : ord.status === 'created'
+                                  ? 'bg-amber-500/20 text-amber-400'
+                                  : 'bg-error/20 text-error'
+                              }`}
+                            >
+                              {ord.status}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 font-mono text-[11px] text-on-surface-variant">
+                            <div>Order: {ord.razorpayOrderId || '—'}</div>
+                            <div>Pay: {ord.razorpayPaymentId || '—'}</div>
+                          </td>
+                          <td className="py-3.5 px-4 text-right text-on-surface-variant">
+                            {new Date(ord.createdAt).toLocaleDateString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         )}
@@ -1035,14 +1154,14 @@ export default function AdminDashboardPage() {
         ========================================================================= */}
         {activeSection === 'memberships' && (
           <div className="flex flex-col gap-space-md">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 className="font-heading text-xl uppercase font-bold text-on-surface">
                 Membership Roster &amp; Expirations
               </h3>
               <select
                 value={membershipStatusFilter}
                 onChange={(e) => setMembershipStatusFilter(e.target.value)}
-                className="h-11 px-3 rounded bg-surface-container-low text-on-surface font-sans text-xs border border-surface-container-high focus:outline-none"
+                className="w-full sm:w-auto h-11 px-3 rounded bg-surface-container-low text-on-surface font-sans text-xs border border-surface-container-high focus:outline-none"
               >
                 <option value="">All Membership Statuses</option>
                 <option value="active">Active</option>
@@ -1057,80 +1176,154 @@ export default function AdminDashboardPage() {
                 <Loader2 className="w-8 h-8 text-primary-container animate-spin" />
               </div>
             ) : memberships.length === 0 ? (
-              <div className="p-12 text-center rounded-2xl bg-surface-container-low border border-surface-container-high">
+              <div className="p-8 sm:p-12 text-center rounded-2xl bg-surface-container-low border border-surface-container-high">
                 <Calendar className="w-10 h-10 text-on-surface-variant mx-auto mb-2 opacity-50" />
                 <p className="font-heading text-sm uppercase font-semibold text-on-surface">No Memberships Found</p>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-surface-container-high bg-surface-container-low">
-                <table className="w-full text-left font-sans text-xs">
-                  <thead className="bg-surface-container font-heading uppercase text-[10px] tracking-wider text-on-surface-variant border-b border-surface-container-high">
-                    <tr>
-                      <th className="py-3 px-4">Athlete</th>
-                      <th className="py-3 px-4">Tier Plan</th>
-                      <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4">Start Date</th>
-                      <th className="py-3 px-4">Expiry Date</th>
-                      <th className="py-3 px-4 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-surface-container-high/60">
-                    {memberships.map((m) => (
-                      <tr key={m._id} className="hover:bg-surface-container/50 transition-colors">
-                        <td className="py-3.5 px-4">
+              <>
+                {/* Mobile Card View */}
+                <div className="md:hidden flex flex-col gap-3">
+                  {memberships.map((m) => (
+                    <div
+                      key={m._id}
+                      className="p-4 rounded-xl border border-surface-container-high bg-surface-container-low flex flex-col gap-2.5 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
                           <span className="font-heading font-semibold text-on-surface block">
                             {m.user?.name || 'Unknown Athlete'}
                           </span>
-                          <span className="text-[11px] text-on-surface-variant">{m.user?.email}</span>
-                        </td>
-                        <td className="py-3.5 px-4 font-heading uppercase font-semibold text-on-surface">
-                          {m.plan?.name}
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
-                              m.status === 'active'
-                                ? 'bg-emerald-500/20 text-emerald-400'
-                                : m.status === 'expired'
-                                ? 'bg-amber-500/20 text-amber-400'
-                                : m.status === 'cancelled'
-                                ? 'bg-error/20 text-error'
-                                : 'bg-surface-container-highest text-on-surface-variant'
-                            }`}
-                          >
-                            {m.status}
+                          <span className="text-[11px] text-on-surface-variant break-all block">
+                            {m.user?.email}
                           </span>
-                        </td>
-                        <td className="py-3.5 px-4 text-on-surface-variant">
-                          {new Date(m.startDate).toLocaleDateString('en-IN', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </td>
-                        <td className="py-3.5 px-4 text-on-surface-variant font-medium">
-                          {new Date(m.endDate).toLocaleDateString('en-IN', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </td>
-                        <td className="py-3.5 px-4 text-right">
-                          {m.status === 'active' && (
-                            <button
-                              type="button"
-                              onClick={() => handleCancelMembership(m._id)}
-                              className="px-2.5 py-1 rounded bg-error/10 hover:bg-error/20 text-error font-heading text-[10px] uppercase font-bold tracking-wider transition-colors"
-                            >
-                              Cancel Tier
-                            </button>
-                          )}
-                        </td>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider shrink-0 ${
+                            m.status === 'active'
+                              ? 'bg-emerald-500/20 text-emerald-400'
+                              : m.status === 'expired'
+                              ? 'bg-amber-500/20 text-amber-400'
+                              : m.status === 'cancelled'
+                              ? 'bg-error/20 text-error'
+                              : 'bg-surface-container-highest text-on-surface-variant'
+                          }`}
+                        >
+                          {m.status}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-[11px] text-on-surface-variant pt-2 border-t border-surface-container-high/50">
+                        <div className="col-span-2">
+                          <span className="text-[10px] font-heading uppercase opacity-75 mr-1">Tier:</span>
+                          <span className="font-heading uppercase font-semibold text-on-surface">{m.plan?.name}</span>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] font-heading uppercase opacity-75">Start</span>
+                          <span>
+                            {new Date(m.startDate).toLocaleDateString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-[10px] font-heading uppercase opacity-75">Expiry</span>
+                          <span className="text-on-surface font-medium">
+                            {new Date(m.endDate).toLocaleDateString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })}
+                          </span>
+                        </div>
+                      </div>
+                      {m.status === 'active' && (
+                        <div className="flex justify-end pt-1">
+                          <button
+                            type="button"
+                            onClick={() => handleCancelMembership(m._id)}
+                            className="px-3 py-1.5 rounded bg-error/10 hover:bg-error/20 text-error font-heading text-[10px] uppercase font-bold tracking-wider transition-colors"
+                          >
+                            Cancel Tier
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto rounded-xl border border-surface-container-high bg-surface-container-low">
+                  <table className="w-full text-left font-sans text-xs">
+                    <thead className="bg-surface-container font-heading uppercase text-[10px] tracking-wider text-on-surface-variant border-b border-surface-container-high">
+                      <tr>
+                        <th className="py-3 px-4">Athlete</th>
+                        <th className="py-3 px-4">Tier Plan</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4">Start Date</th>
+                        <th className="py-3 px-4">Expiry Date</th>
+                        <th className="py-3 px-4 text-right">Actions</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-surface-container-high/60">
+                      {memberships.map((m) => (
+                        <tr key={m._id} className="hover:bg-surface-container/50 transition-colors">
+                          <td className="py-3.5 px-4">
+                            <span className="font-heading font-semibold text-on-surface block">
+                              {m.user?.name || 'Unknown Athlete'}
+                            </span>
+                            <span className="text-[11px] text-on-surface-variant">{m.user?.email}</span>
+                          </td>
+                          <td className="py-3.5 px-4 font-heading uppercase font-semibold text-on-surface">
+                            {m.plan?.name}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold tracking-wider ${
+                                m.status === 'active'
+                                  ? 'bg-emerald-500/20 text-emerald-400'
+                                  : m.status === 'expired'
+                                  ? 'bg-amber-500/20 text-amber-400'
+                                  : m.status === 'cancelled'
+                                  ? 'bg-error/20 text-error'
+                                  : 'bg-surface-container-highest text-on-surface-variant'
+                              }`}
+                            >
+                              {m.status}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-on-surface-variant">
+                            {new Date(m.startDate).toLocaleDateString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })}
+                          </td>
+                          <td className="py-3.5 px-4 text-on-surface-variant font-medium">
+                            {new Date(m.endDate).toLocaleDateString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                            })}
+                          </td>
+                          <td className="py-3.5 px-4 text-right">
+                            {m.status === 'active' && (
+                              <button
+                                type="button"
+                                onClick={() => handleCancelMembership(m._id)}
+                                className="px-2.5 py-1 rounded bg-error/10 hover:bg-error/20 text-error font-heading text-[10px] uppercase font-bold tracking-wider transition-colors"
+                              >
+                                Cancel Tier
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         )}
@@ -1227,12 +1420,12 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* 3. Order Outcomes Breakdown */}
-                <div className="p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high">
+                <div className="p-5 sm:p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high">
                   <h3 className="font-heading text-lg uppercase font-bold text-on-surface mb-4">
                     Transaction Outcome Ratio
                   </h3>
                   {analytics?.orderStatusBreakdown ? (
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {analytics.orderStatusBreakdown.map((item, idx) => (
                         <div key={idx} className="p-3 rounded-xl bg-surface-container border border-surface-container-highest">
                           <span className="font-heading text-[10px] uppercase text-on-surface-variant block">
@@ -1282,13 +1475,13 @@ export default function AdminDashboardPage() {
         {activeSection === 'emails' && (
           <div className="flex flex-col gap-space-lg">
             {/* Active Provider Indicator Banner */}
-            <div className="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container border border-surface-container-high">
+            <div className="p-4 sm:p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3 min-w-0 w-full md:w-auto">
+                <div className="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container border border-surface-container-high shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-heading text-xs font-bold uppercase tracking-wider text-on-surface">
                       Active Email Provider:
                     </span>
@@ -1317,18 +1510,18 @@ export default function AdminDashboardPage() {
                       {emailProvider.configured ? 'Configured' : 'Credentials Missing'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-on-surface-variant font-sans mt-0.5 max-w-xl">
+                  <p className="text-[11px] text-on-surface-variant font-sans mt-1 max-w-xl break-words">
                     <span className="text-on-surface font-semibold">Sender:</span> {emailProvider.sender || 'Not configured'} &bull; {emailProvider.details || 'Provider status initialized.'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 self-stretch md:self-auto justify-end">
+              <div className="flex items-center gap-2 w-full md:w-auto justify-end shrink-0">
                 <button
                   type="button"
                   onClick={handleTestProviderConnection}
                   disabled={testingConnection}
-                  className="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface border border-surface-container-high font-heading text-[10px] uppercase font-bold rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
+                  className="w-full md:w-auto justify-center px-3 py-2 md:py-1.5 bg-surface-container hover:bg-surface-container-high text-on-surface border border-surface-container-high font-heading text-[10px] uppercase font-bold rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
                   title="Test SMTP Authentication or Provider API Readiness without sending an email"
                 >
                   <RefreshCw className={`w-3 h-3 ${testingConnection ? 'animate-spin' : ''}`} />
@@ -1488,95 +1681,172 @@ export default function AdminDashboardPage() {
                   No email notifications match the selected criteria.
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left font-sans text-xs">
-                    <thead>
-                      <tr className="border-b border-surface-container-high bg-surface-container font-heading text-[10px] uppercase text-on-surface-variant tracking-wider">
-                        <th className="py-3 px-4">Recipient</th>
-                        <th className="py-3 px-4">Subject &amp; Type</th>
-                        <th className="py-3 px-4">Event Key</th>
-                        <th className="py-3 px-4">Status</th>
-                        <th className="py-3 px-4">Attempts</th>
-                        <th className="py-3 px-4">Timestamp</th>
-                        <th className="py-3 px-4 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-surface-container-high/50">
-                      {emails.map((item) => (
-                        <tr key={item._id} className="hover:bg-surface-container/50 transition">
-                          <td className="py-3 px-4">
-                            <div className="font-bold text-on-surface">{item.recipient}</div>
+                <>
+                  {/* Mobile Card View */}
+                  <div className="md:hidden divide-y divide-surface-container-high/50">
+                    {emails.map((item) => (
+                      <div key={item._id} className="p-4 flex flex-col gap-2 text-xs">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-bold text-on-surface break-all">{item.recipient}</div>
                             {item.recipientName && (
                               <div className="text-[10px] text-on-surface-variant">{item.recipientName}</div>
                             )}
-                          </td>
-                          <td className="py-3 px-4">
-                            <div className="font-medium text-on-surface max-w-xs truncate" title={item.subject}>
-                              {item.subject}
-                            </div>
-                            <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[9px] font-heading uppercase font-bold bg-surface-container-high text-on-surface-variant">
-                              {item.notificationType.replace('_', ' ')}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4 font-mono text-[11px] text-on-surface-variant">
-                            <span className="px-1.5 py-0.5 rounded bg-surface-container border border-surface-container-high">
-                              {item.eventKey}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4">
-                            <span
-                              className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold ${
-                                item.status === 'sent'
-                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                  : item.status === 'queued'
-                                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                                  : item.status === 'processing'
-                                  ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30 animate-pulse'
-                                  : item.status === 'failed'
-                                  ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                                  : 'bg-surface-container-highest text-on-surface-variant'
-                              }`}
-                            >
-                              {item.status}
-                            </span>
-                            {item.lastError && (
-                              <div className="text-[10px] text-rose-400 mt-1 max-w-[200px] truncate" title={item.lastError}>
-                                {item.lastError}
-                              </div>
-                            )}
-                          </td>
-                          <td className="py-3 px-4 font-mono text-on-surface-variant">
-                            {item.attempts}/{item.maxAttempts}
-                          </td>
-                          <td className="py-3 px-4 text-on-surface-variant text-[11px]">
+                          </div>
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold shrink-0 ${
+                              item.status === 'sent'
+                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                : item.status === 'queued'
+                                ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                                : item.status === 'processing'
+                                ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30 animate-pulse'
+                                : item.status === 'failed'
+                                ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                : 'bg-surface-container-highest text-on-surface-variant'
+                            }`}
+                          >
+                            {item.status}
+                          </span>
+                        </div>
+
+                        <div className="font-medium text-on-surface">{item.subject}</div>
+
+                        <div className="flex flex-wrap items-center gap-2 text-[10px]">
+                          <span className="px-2 py-0.5 rounded font-heading uppercase font-bold bg-surface-container-high text-on-surface-variant">
+                            {item.notificationType.replace('_', ' ')}
+                          </span>
+                          <span className="font-mono px-1.5 py-0.5 rounded bg-surface-container border border-surface-container-high text-on-surface-variant break-all">
+                            {item.eventKey}
+                          </span>
+                        </div>
+
+                        {item.lastError && (
+                          <div className="text-[10px] text-rose-400 break-words">
+                            {item.lastError}
+                          </div>
+                        )}
+
+                        <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-on-surface-variant">
+                          <span>
+                            Attempts: <strong className="font-mono text-on-surface">{item.attempts}/{item.maxAttempts}</strong> &bull;{' '}
                             {new Date(item.createdAt).toLocaleString('en-IN', {
                               timeZone: 'Asia/Kolkata',
                               dateStyle: 'short',
                               timeStyle: 'short',
                             })}
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            {(item.status === 'failed' || item.status === 'skipped') && (
-                              <button
-                                type="button"
-                                onClick={() => handleRetryEmail(item._id)}
-                                disabled={retryingEmailId === item._id}
-                                className="px-2.5 py-1 rounded bg-primary-container/20 hover:bg-primary-container/30 text-primary-container font-heading text-[10px] uppercase font-bold transition inline-flex items-center gap-1 disabled:opacity-50"
-                              >
-                                {retryingEmailId === item._id ? (
-                                  <Loader2 className="w-3 h-3 animate-spin" />
-                                ) : (
-                                  <RefreshCw className="w-3 h-3" />
-                                )}
-                                <span>Retry</span>
-                              </button>
-                            )}
-                          </td>
+                          </span>
+                          {(item.status === 'failed' || item.status === 'skipped') && (
+                            <button
+                              type="button"
+                              onClick={() => handleRetryEmail(item._id)}
+                              disabled={retryingEmailId === item._id}
+                              className="px-2.5 py-1 rounded bg-primary-container/20 hover:bg-primary-container/30 text-primary-container font-heading text-[10px] uppercase font-bold transition inline-flex items-center gap-1 disabled:opacity-50 shrink-0"
+                            >
+                              {retryingEmailId === item._id ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <RefreshCw className="w-3 h-3" />
+                              )}
+                              <span>Retry</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop Table View */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-left font-sans text-xs">
+                      <thead>
+                        <tr className="border-b border-surface-container-high bg-surface-container font-heading text-[10px] uppercase text-on-surface-variant tracking-wider">
+                          <th className="py-3 px-4">Recipient</th>
+                          <th className="py-3 px-4">Subject &amp; Type</th>
+                          <th className="py-3 px-4">Event Key</th>
+                          <th className="py-3 px-4">Status</th>
+                          <th className="py-3 px-4">Attempts</th>
+                          <th className="py-3 px-4">Timestamp</th>
+                          <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-surface-container-high/50">
+                        {emails.map((item) => (
+                          <tr key={item._id} className="hover:bg-surface-container/50 transition">
+                            <td className="py-3 px-4">
+                              <div className="font-bold text-on-surface">{item.recipient}</div>
+                              {item.recipientName && (
+                                <div className="text-[10px] text-on-surface-variant">{item.recipientName}</div>
+                              )}
+                            </td>
+                            <td className="py-3 px-4">
+                              <div className="font-medium text-on-surface max-w-xs truncate" title={item.subject}>
+                                {item.subject}
+                              </div>
+                              <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[9px] font-heading uppercase font-bold bg-surface-container-high text-on-surface-variant">
+                                {item.notificationType.replace('_', ' ')}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 font-mono text-[11px] text-on-surface-variant">
+                              <span className="px-1.5 py-0.5 rounded bg-surface-container border border-surface-container-high">
+                                {item.eventKey}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4">
+                              <span
+                                className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-heading uppercase font-bold ${
+                                  item.status === 'sent'
+                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                    : item.status === 'queued'
+                                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                                    : item.status === 'processing'
+                                    ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30 animate-pulse'
+                                    : item.status === 'failed'
+                                    ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                    : 'bg-surface-container-highest text-on-surface-variant'
+                                }`}
+                              >
+                                {item.status}
+                              </span>
+                              {item.lastError && (
+                                <div className="text-[10px] text-rose-400 mt-1 max-w-[200px] truncate" title={item.lastError}>
+                                  {item.lastError}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-3 px-4 font-mono text-on-surface-variant">
+                              {item.attempts}/{item.maxAttempts}
+                            </td>
+                            <td className="py-3 px-4 text-on-surface-variant text-[11px]">
+                              {new Date(item.createdAt).toLocaleString('en-IN', {
+                                timeZone: 'Asia/Kolkata',
+                                dateStyle: 'short',
+                                timeStyle: 'short',
+                              })}
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              {(item.status === 'failed' || item.status === 'skipped') && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleRetryEmail(item._id)}
+                                  disabled={retryingEmailId === item._id}
+                                  className="px-2.5 py-1 rounded bg-primary-container/20 hover:bg-primary-container/30 text-primary-container font-heading text-[10px] uppercase font-bold transition inline-flex items-center gap-1 disabled:opacity-50"
+                                >
+                                  {retryingEmailId === item._id ? (
+                                    <Loader2 className="w-3 h-3 animate-spin" />
+                                  ) : (
+                                    <RefreshCw className="w-3 h-3" />
+                                  )}
+                                  <span>Retry</span>
+                                </button>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               )}
 
               {/* Pagination Footer */}
@@ -1613,7 +1883,7 @@ export default function AdminDashboardPage() {
             SECTION 7: SYSTEM SETTINGS & AUDIT
         ========================================================================= */}
         {activeSection === 'settings' && (
-          <div className="p-space-lg md:p-space-xl rounded-2xl bg-surface-container-low border border-surface-container-high max-w-2xl">
+          <div className="p-5 sm:p-space-lg md:p-space-xl rounded-2xl bg-surface-container-low border border-surface-container-high max-w-2xl">
             <h3 className="font-heading text-xl uppercase font-bold text-on-surface mb-2">
               System Configuration &amp; Gateway Security
             </h3>
@@ -1622,7 +1892,7 @@ export default function AdminDashboardPage() {
             </p>
 
             <div className="space-y-4 font-sans text-xs">
-              <div className="p-3 rounded-xl bg-surface-container border border-surface-container-high flex justify-between items-center">
+              <div className="p-3.5 rounded-xl bg-surface-container border border-surface-container-high flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                   <span className="font-heading font-bold uppercase text-on-surface block">
                     Payment Gateway Mode
@@ -1631,12 +1901,12 @@ export default function AdminDashboardPage() {
                     Configured via Razorpay API Keys
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded bg-primary-container/20 text-primary-container font-heading text-[10px] uppercase font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-primary-container/20 text-primary-container font-heading text-[10px] uppercase font-bold shrink-0">
                   TEST MODE ACTIVE
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-surface-container border border-surface-container-high flex justify-between items-center">
+              <div className="p-3.5 rounded-xl bg-surface-container border border-surface-container-high flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                   <span className="font-heading font-bold uppercase text-on-surface block">
                     Authentication Protocol
@@ -1645,12 +1915,12 @@ export default function AdminDashboardPage() {
                     JSON Web Tokens &bull; Secure HTTP-only Cookie
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold shrink-0">
                   ENFORCED
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-surface-container border border-surface-container-high flex justify-between items-center">
+              <div className="p-3.5 rounded-xl bg-surface-container border border-surface-container-high flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                   <span className="font-heading font-bold uppercase text-on-surface block">
                     Database Host
@@ -1659,7 +1929,7 @@ export default function AdminDashboardPage() {
                     MongoDB Atlas Sharded Cluster
                   </span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-heading text-[10px] uppercase font-bold shrink-0">
                   CONNECTED
                 </span>
               </div>
@@ -1672,7 +1942,7 @@ export default function AdminDashboardPage() {
         ========================================================================= */}
         {isPlanModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-            <div className="w-full max-w-lg rounded-2xl bg-surface-container-low border border-surface-container-high p-space-lg shadow-2xl relative">
+            <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-container-low border border-surface-container-high p-5 sm:p-space-lg shadow-2xl relative">
               <div className="flex items-center justify-between pb-3 border-b border-surface-container-high mb-4">
                 <h3 className="font-heading text-xl uppercase font-bold text-on-surface">
                   {editingPlan ? 'Edit Membership Plan' : 'Create New Membership Plan'}
@@ -1723,7 +1993,7 @@ export default function AdminDashboardPage() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-on-surface-variant font-heading uppercase text-[10px] mb-1">
                       Price (INR Integer)
@@ -1805,25 +2075,25 @@ export default function AdminDashboardPage() {
         ========================================================================= */}
         {selectedUserDetail && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-            <div className="w-full max-w-2xl rounded-2xl bg-surface-container-low border border-surface-container-high p-space-lg shadow-2xl relative max-h-[85vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-surface-container-high mb-4">
-                <h3 className="font-heading text-xl uppercase font-bold text-on-surface">
+            <div className="w-full max-w-2xl rounded-2xl bg-surface-container-low border border-surface-container-high p-5 sm:p-space-lg shadow-2xl relative max-h-[85vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-surface-container-high mb-4 gap-2">
+                <h3 className="font-heading text-lg sm:text-xl uppercase font-bold text-on-surface truncate">
                   Athlete Dossier: {selectedUserDetail.user?.name}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setSelectedUserDetail(null)}
-                  className="p-1 hover:text-primary-container"
+                  className="p-1 hover:text-primary-container shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* User Bio */}
-              <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-surface-container text-xs font-sans mb-4">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-surface-container text-xs font-sans mb-4">
+                <div className="min-w-0">
                   <span className="text-on-surface-variant text-[10px] font-heading uppercase block">Email</span>
-                  <span className="text-on-surface font-semibold">{selectedUserDetail.user?.email}</span>
+                  <span className="text-on-surface font-semibold break-all">{selectedUserDetail.user?.email}</span>
                 </div>
                 <div>
                   <span className="text-on-surface-variant text-[10px] font-heading uppercase block">Phone</span>
